@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | My Profile</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green-dark: #174d3a;
+            --green: #207345;
+            --green-light: #eaf5ed;
+            --text: #25342b;
+            --muted: #819087;
+            --border: #e3ebe6;
+            --background: #f1f6f2;
+            --orange: #f29a38;
+            --white: #ffffff;
+            --danger: #b42318;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* HEADER */
+
+        .site-shell {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: var(--white);
+        }
+
+        .site-header {
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 76px;
+            margin: 0 auto;
+            padding: 12px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: var(--green-dark);
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .brand-subtitle {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .signout-btn {
+            min-height: 40px;
+            padding: 9px 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--green);
+            border-radius: 30px;
+            background: var(--white);
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .2s ease;
+        }
+
+        .signout-btn:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .signout-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .signout-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* NAVIGATION */
+
+        .main-nav {
+            width: 100%;
+            background: var(--green-dark);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 52px;
+            margin: 0 auto;
+            padding: 0 35px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: stretch;
+        }
+
+        .nav-link {
+            position: relative;
+            min-width: 0;
+            min-height: 52px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .2s ease;
+        }
+
+        .nav-link svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-link:hover {
+            color: #c8f0d4;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            right: 15%;
+            height: 3px;
+            border-radius: 4px 4px 0 0;
+            background: var(--orange);
+        }
+
+        /* MAIN CONTENT */
+
+        .page-main {
+            width: 100%;
+            max-width: 1280px;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 32px 35px 38px;
+            flex: 1;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .page-title {
+            margin-top: 7px;
+            color: var(--text);
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .page-description {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            width: 100%;
+            min-width: 0;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--white);
+            box-shadow: 0 3px 12px rgba(25, 70, 43, .05);
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar {
+            width: 62px;
+            height: 62px;
+            min-width: 62px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            color: var(--green-dark);
+            font-size: 20px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-role {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .section-title {
+            margin-bottom: 18px;
+            color: var(--green-dark);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px 22px;
+            align-items: start;
+        }
+
+        .field {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            margin-bottom: 8px;
+            color: #35443a;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #dce5de;
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s ease;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(32, 115, 69, .10);
+        }
+
+        .field input:disabled {
+            background: #f2f5f2;
+            color: #68756c;
+            cursor: not-allowed;
+        }
+
+        .field textarea {
+            height: 45px;
+            min-height: 45px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        /* BUTTONS AND MESSAGES */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            margin-top: 22px;
+        }
+
+        .save-btn {
+            min-height: 43px;
+            padding: 10px 23px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            border-radius: 8px;
+            background: var(--green);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .save-btn:hover {
+            background: var(--green-dark);
+        }
+
+        .save-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .save-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        #message {
+            margin-top: 13px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        #message:empty {
+            display: none;
+        }
+
+        .success {
+            color: #237747;
+        }
+
+        .error {
+            color: var(--danger);
+        }
+
+        .loading {
+            color: var(--muted);
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 20px 16px;
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 760px) {
+            .header-container {
+                padding: 12px 20px;
+            }
+
+            .nav-container {
+                padding: 0 12px;
+            }
+
+            .nav-link {
+                gap: 5px;
+                font-size: 11px;
+            }
+
+            .nav-link svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .page-main {
+                padding: 26px 20px 32px;
+            }
+
+            .profile-card {
+                padding: 22px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .page-main {
+                padding: 22px 15px 28px;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .profile-name {
+                font-size: 18px;
+            }
+
+            .nav-link {
+                flex-direction: column;
+                gap: 3px;
+                font-size: 10px;
+            }
+
+            .nav-link svg {
+                width: 15px;
+                height: 15px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header-container {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+
+            .logo-img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .brand-subtitle {
+                font-size: 9px;
+            }
+
+            .signout-btn {
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+
+            .nav-container {
+                padding: 0 5px;
+            }
+
+            .nav-link {
+                padding: 7px 2px;
+                white-space: normal;
+                text-align: center;
+            }
+
+            .profile-top {
+                gap: 12px;
+            }
+
+            .avatar {
+                width: 54px;
+                height: 54px;
+                min-width: 54px;
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="site-shell">
+
+        <header class="site-header">
+            <div class="header-container">
+
+                <a class="brand" href="customer-home.html">
+                    <img
+                        src="kantobites-logo.png"
+                        alt="KantoBites Logo"
+                        class="logo-img"
+                        onerror="this.style.display='none'"
+                    >
+
+                    <div>
+                        <h1 class="brand-name">KantoBites</h1>
+                        <p class="brand-subtitle">
+                            Street Food Products · Organization 3
+                        </p>
+                    </div>
+                </a>
+
+                <button id="signOutBtn" type="button" class="signout-btn">
+                    <i data-lucide="log-out"></i>
+                    <span>Sign Out</span>
+                </button>
+
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <div class="nav-container">
+
+                <a href="customer-home.html" class="nav-link">
+                    <i data-lucide="house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="product-catalog.html" class="nav-link">
+                    <i data-lucide="utensils"></i>
+                    <span>Products</span>
+                </a>
+
+                <a href="shopping-cart.html" class="nav-link">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>My Cart</span>
+                </a>
+
+                <a href="my-orders.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>My Orders</span>
+                </a>
+
+                <a href="customer-profile.html" class="nav-link active">
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+                </a>
+
+            </div>
+        </nav>
+
+    </div>
+
+    <main class="page-main">
+
+        <section class="page-heading">
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2 class="page-title">My Profile</h2>
+            <p class="page-description">
+                View and update your customer information.
+            </p>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-top">
+                <div class="avatar" id="avatar">K</div>
+
+                <div>
+                    <h3 class="profile-name" id="displayName">
+                        Loading profile...
+                    </h3>
+                    <p class="profile-role">KantoBites Customer</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">Personal Information</h3>
+
+            <form id="profileForm">
+
+                <div class="form-grid">
+
+                    <div class="field full">
+                        <label for="customerName">Full Name</label>
+                        <input
+                            id="customerName"
+                            type="text"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            disabled
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Contact Number</label>
+                        <input
+                            id="phone"
+                            type="tel"
+                            placeholder="Enter your contact number"
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="customerType">Customer Type</label>
+                        <select id="customerType" required>
+                            <option value="1">Walk-in Customer</option>
+                            <option value="2">Restaurant</option>
+                            <option value="3">Reseller</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Address</label>
+                        <textarea
+                            id="address"
+                            placeholder="Enter your complete address"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="save-btn" id="saveBtn">
+                        <i data-lucide="save"></i>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+
+                <div id="message" role="status" aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © 2026 KantoBites — Organization 3: Street Food Products
+    </footer>
+
+    <script>
+        /* SUPABASE CONFIGURATION */
+
+        const SUPABASE_URL =
+            "https://hmrhkacojocdntbgfinm.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY =
+            "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+        const client = supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        let currentCustomerId = null;
+
+        const form = document.getElementById("profileForm");
+        const message = document.getElementById("message");
+        const saveBtn = document.getElementById("saveBtn");
+        const signOutBtn = document.getElementById("signOutBtn");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+        }
+
+        /* LOAD CUSTOMER PROFILE */
+
+        async function loadProfile() {
+            showMessage("Loading your profile...", "loading");
+
+            try {
+                const { data: userData, error: userError } =
+                    await client.auth.getUser();
+
+                if (userError || !userData.user) {
+                    window.location.href = "customer-login.html";
+                    return;
+                }
+
+                const user = userData.user;
+
+                document.getElementById("email").value =
+                    user.email || "";
+
+                const { data: customer, error } = await client
+                    .from("customer")
+                    .select(`
+                        customer_id,
+                        customer_name,
+                        customer_type_id,
+                        contact_number,
+                        address
+                    `)
+                    .eq("user_id", user.id)
+                    .maybeSingle();
+
+                if (error) {
+                    console.error("Profile loading error:", error);
+
+                    document.getElementById("displayName").textContent =
+                        "Profile unavailable";
+
+                    showMessage(
+                        "Unable to load your profile: " + error.message,
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (!customer) {
+                    document.getElementById("displayName").textContent =
+                        "Profile not linked";
+
+                    showMessage(
+                        "No customer profile is linked to this signed-in account. Please check your customer account.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                currentCustomerId = customer.customer_id;
+
+                document.getElementById("customerName").value =
+                    customer.customer_name || "";
+
+                document.getElementById("phone").value =
+                    customer.contact_number || "";
+
+                document.getElementById("address").value =
+                    customer.address || "";
+
+                document.getElementById("customerType").value =
+                    String(customer.customer_type_id || 1);
+
+                document.getElementById("displayName").textContent =
+                    customer.customer_name || "KantoBites Customer";
+
+                document.getElementById("avatar").textContent =
+                    (customer.customer_name || "K")
+                        .trim()
+                        .charAt(0)
+                        .toUpperCase();
+
+                showMessage("", "");
+
+            } catch (error) {
+                console.error("Unexpected profile error:", error);
+
+                showMessage(
+                    "Unable to load your profile. Please refresh the page.",
+                    "error"
+                );
+            }
+        }
+
+        /* SAVE PROFILE */
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            if (!currentCustomerId) {
+                showMessage(
+                    "No customer profile is available to update.",
+                    "error"
+                );
+                return;
+            }
+
+            const updatedProfile = {
+                customer_name: document
+                    .getElementById("customerName")
+                    .value.trim(),
+
+                contact_number: document
+                    .getElementById("phone")
+                    .value.trim() || null,
+
+                address: document
+                    .getElementById("address")
+                    .value.trim() || null,
+
+                customer_type_id: Number(
+                    document.getElementById("customerType").value
+                )
+            };
+
+            if (!updatedProfile.customer_name) {
+                showMessage("Please enter your full name.", "error");
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.querySelector("span").textContent = "Saving...";
+
+            try {
+                const { data, error } = await client
+                    .from("customer")
+                    .update(updatedProfile)
+                    .eq("customer_id", currentCustomerId)
+                    .select("customer_id")
+                    .maybeSingle();
+
+                if (error) {
+                    showMessage(
+                        "Unable to save changes: " + error.message,
+                        "error"
+                    );
+                    return;
+                }
+
+                if (!data) {
+                    showMessage(
+                        "No profile was updated. Please check your customer permissions.",
+                        "error"
+                    );
+                    return;
+                }
+
+                document.getElementById("displayName").textContent =
+                    updatedProfile.customer_name;
+
+                document.getElementById("avatar").textContent =
+                    updatedProfile.customer_name
+                        .trim()
+                        .charAt(0)
+                        .toUpperCase();
+
+                showMessage(
+                    "Profile updated successfully!",
+                    "success"
+                );
+
+            } catch (error) {
+                console.error("Profile update error:", error);
+
+                showMessage(
+                    "Something went wrong: " + error.message,
+                    "error"
+                );
+
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.querySelector("span").textContent =
+                    "Save Changes";
+            }
+        });
+
+        /* SIGN OUT */
+
+        signOutBtn.addEventListener("click", async function() {
+            const confirmed = confirm(
+                "Are you sure you want to sign out?"
+            );
+
+            if (!confirmed) return;
+
+            signOutBtn.disabled = true;
+            signOutBtn.querySelector("span").textContent =
+                "Signing Out...";
+
+            try {
+                const { error } = await client.auth.signOut();
+
+                if (error) {
+                    alert("Unable to sign out: " + error.message);
+
+                    signOutBtn.disabled = false;
+                    signOutBtn.querySelector("span").textContent =
+                        "Sign Out";
+
+                    return;
+                }
+
+                window.location.href = "customer-login.html";
+
+            } catch (error) {
+                alert("Something went wrong while signing out.");
+
+                signOutBtn.disabled = false;
+                signOutBtn.querySelector("span").textContent =
+                    "Sign Out";
+            }
+        });
+
+        /* INITIALIZE PAGE */
+
+        lucide.createIcons();
+        loadProfile();
+    </script>
+
+</body>
+</html>

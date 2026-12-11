@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Customer Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* MATCHING DASHBOARD LOGO */
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 17px;
+            box-shadow: 0 5px 14px rgba(13,49,35,.18),
+                        inset 0 1px 0 rgba(255,255,255,.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .dashboard-body .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dashboard-body .sidebar nav a i,
+        .dashboard-body .logout-button i {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .module-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding-bottom: 30px;
+        }
+
+        .module-card {
+            background: #fff;
+            border: 1px solid #e5ebe6;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(20, 60, 35, 0.05);
+            min-width: 0;
+        }
+
+        .module-card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174b32;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .module-card h2 i {
+            width: 22px;
+            height: 22px;
+            color: #26945b;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #344b3d;
+            margin-bottom: 8px;
+        }
+
+        .form-grid input,
+        .form-grid select {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid #d7e1d9;
+            border-radius: 8px;
+            background: #fff;
+            color: #26382d;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-grid input:focus,
+        .form-grid select:focus {
+            outline: none;
+            border-color: #29945a;
+            box-shadow: 0 0 0 3px rgba(41, 148, 90, 0.12);
+        }
+
+        .primary-button,
+        .secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-button {
+            background: #21834e;
+            color: #fff;
+            border: 1px solid #21834e;
+        }
+
+        .primary-button:hover {
+            background: #17683d;
+        }
+
+        .secondary {
+            background: #f0f4f1;
+            color: #345342;
+            border: 1px solid #d7e1d9;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5ebe6;
+            border-radius: 10px;
+        }
+
+        .table-wrap table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .table-wrap th {
+            background: #edf5ef;
+            color: #24583a;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 14px 15px;
+            white-space: nowrap;
+        }
+
+        .table-wrap td {
+            padding: 13px 15px;
+            border-top: 1px solid #edf0ed;
+            color: #425348;
+            font-size: 14px;
+        }
+
+        .table-wrap tbody tr:hover {
+            background: #f8fbf8;
+        }
+
+        #message {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .kb-logo-badge {
+                width: 58px;
+                height: 58px;
+                min-width: 58px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .module-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="kb-logo-badge">
+                <img src="kantobites-logo.png"
+                     alt="KantoBites Logo"
+                     class="kb-logo-image">
+            </div>
+            <span>KantoBites</span>
+        </div>
+
+        <div class="organization-box">
+            <small>Organization 3</small>
+            <strong>Street Food Products</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+            <a href="products.html"><i data-lucide="package"></i>Products</a>
+            <a href="customers.html" class="active"><i data-lucide="users"></i>Customer Management</a>
+            <a href="orders.html"><i data-lucide="shopping-cart"></i>Sales & Orders</a>
+            <a href="payments.html"><i data-lucide="credit-card"></i>Payments</a>
+            <a href="inventory.html"><i data-lucide="warehouse"></i>Inventory & Stock</a>
+            <a href="suppliers.html"><i data-lucide="truck"></i>Suppliers</a>
+            <a href="purchases.html"><i data-lucide="shopping-bag"></i>Purchases</a>
+            <a href="reports.html"><i data-lucide="chart-no-axes-combined"></i>Reports & Monitoring</a>
+            <a href="profile.html"><i data-lucide="user-round-cog"></i>Admin Profile & Settings</a>
+        </nav>
+
+        <a href="index.html" id="logoutLink" class="logout-button">
+            <i data-lucide="log-out"></i>Sign Out
+        </a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
+                <h1>Customer Management</h1>
+                <p>Manage walk-in customers, restaurants, and resellers.</p>
+            </div>
+
+            <div class="admin-info">Organization Admin</div>
+        </header>
+
+        <section class="module-content">
+
+            <section class="module-card">
+                <h2 id="formTitle">
+                    <i data-lucide="user-plus"></i>
+                    Add New Customer
+                </h2>
+
+                <form id="customerForm">
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="customerName">Customer Name</label>
+                            <input id="customerName" required
+                                placeholder="Enter customer name">
+                        </div>
+
+                        <div>
+                            <label for="customerType">Customer Type</label>
+                            <select id="customerType" required>
+                                <option value="">Loading customer types...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="contactNumber">Contact Number</label>
+                            <input id="contactNumber"
+                                placeholder="Enter contact number">
+                        </div>
+
+                        <div>
+                            <label for="address">Address</label>
+                            <input id="address"
+                                placeholder="Enter address">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button" type="submit" id="saveButton">
+                        <i data-lucide="save"></i>
+                        Save Customer
+                    </button>
+
+                    <button class="secondary" type="button" id="cancelButton" hidden>
+                        <i data-lucide="x"></i>
+                        Cancel Edit
+                    </button>
+                </form>
+
+                <p id="message"></p>
+            </section>
+
+            <section class="module-card">
+                <h2>
+                    <i data-lucide="contact-round"></i>
+                    Customer List
+                </h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer Name</th>
+                                <th>Customer Type</th>
+                                <th>Contact Number</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTable">
+                            <tr>
+                                <td colspan="6">Loading customers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="customers.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

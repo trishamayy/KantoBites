@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174d3a">
+    <title>KantoBites | Choose Your Portal</title>
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+    <main class="portal-page">
+
+        <header class="portal-header">
+            <img
+                class="portal-logo"
+                src="kantobites-logo.png"
+                alt="KantoBites logo"
+            >
+            <p class="business-name">KantoBites</p>
+        </header>
+
+        <section class="portal-content" aria-labelledby="welcome-heading">
+
+            <div class="welcome-copy">
+                <p class="eyebrow">ORGANIZATION 3 · STREET FOOD PRODUCTS</p>
+                <h1 id="welcome-heading">Welcome to KantoBites!</h1>
+                <p class="subtitle">Choose your portal to continue.</p>
+            </div>
+
+            <div class="portal-options">
+
+                <!-- CUSTOMER PORTAL -->
+                <article class="portal-card customer-card">
+
+                    <div class="portal-icon customer-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M8 17h32l-2.5 23h-27L8 17Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M17 18v-4a7 7 0 0 1 14 0v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M18 27c1.4 2 3.4 3 6 3s4.6-1 6-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <p class="card-label">SHOP ONLINE</p>
+                    <h2>Customer Portal</h2>
+
+                    <p class="card-description">
+                        Browse products, shop, and place your orders online.
+                    </p>
+
+                    <a class="portal-button customer-button" href="customer-login.html">
+                        Continue as Customer
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <p class="register-prompt">
+                        New to KantoBites?
+                        <a href="customer-register.html">Create an account</a>
+                    </p>
+
+                </article>
+
+                <!-- ADMIN PORTAL -->
+                <article class="portal-card admin-card">
+
+                    <div class="portal-icon admin-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 5 39 11v11c0 10-6.2 17.2-15 21-8.8-3.8-15-11-15-21V11l15-6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="m17.5 23.5 4.5 4.5 9-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <p class="card-label">BUSINESS MANAGEMENT</p>
+                    <h2>Admin Portal</h2>
+
+                    <p class="card-description">
+                        Manage products, inventory, customers, orders, and business operations.
+                    </p>
+
+                    <a class="portal-button admin-button" href="admin-login.html">
+                        Continue as Admin
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <p class="admin-note">Authorized administrators only</p>
+
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="portal-footer">
+            © 2026 KantoBites. All rights reserved.
+        </footer>
+
+    </main>
+</body>
+</html>

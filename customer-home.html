@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Customer Home</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green-dark: #174d35;
+            --green: #207345;
+            --green-light: #eaf5ed;
+            --orange: #f29a38;
+            --text: #25342b;
+            --muted: #758279;
+            --background: #f5f7f5;
+            --border: #e5ebe6;
+            --content-width: 1280px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 140px;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Instrument Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .heading {
+            font-family: 'Mulish', sans-serif;
+        }
+
+        /* HEADER */
+
+        .site-shell {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background: white;
+            box-shadow: 0 3px 12px rgba(23, 77, 53, .06);
+        }
+
+        .site-header {
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: var(--content-width);
+            min-height: 76px;
+            margin: 0 auto;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--green-dark);
+        }
+
+        .brand-subtitle {
+            margin: 4px 0 0;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        .sign-out-button {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1.5px solid var(--green-dark);
+            color: var(--green-dark);
+            background: white;
+            border-radius: 999px;
+            padding: 10px 21px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .sign-out-button i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .sign-out-button:hover {
+            background: var(--green-dark);
+            color: white;
+        }
+
+        .sign-out-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        /* NAVIGATION */
+
+        .site-nav {
+            width: 100%;
+            background: var(--green-dark);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: var(--content-width);
+            min-height: 50px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: center;
+        }
+
+        .nav-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 0;
+            min-height: 50px;
+            padding: 0 5px;
+            color: #e8f3eb;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color .2s ease;
+        }
+
+        .nav-link i {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            stroke-width: 2;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+
+        .nav-link.active {
+            font-weight: 800;
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 15%;
+            right: 15%;
+            bottom: 0;
+            height: 3px;
+            border-radius: 5px 5px 0 0;
+            background: var(--orange);
+        }
+
+        /* MAIN CONTENT */
+
+        .home-main {
+            width: 100%;
+            max-width: var(--content-width);
+            margin: 0 auto;
+            padding: 25px 28px 42px;
+            flex: 1;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #174d35, #216b46);
+            border-radius: 18px;
+            padding: 32px 40px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 30px rgba(23, 77, 53, .12);
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -80px;
+            top: -100px;
+            border: 42px solid rgba(255,255,255,.055);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .hero-eyebrow {
+            color: #c6e8d0;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin: 0 0 11px;
+        }
+
+        .hero-title {
+            font-family: 'Mulish', sans-serif;
+            font-size: clamp(28px, 3.5vw, 39px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+
+        .hero-description {
+            max-width: 570px;
+            color: #e1f0e5;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 20px;
+        }
+
+        .primary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--orange);
+            color: #263329;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .primary-link:hover {
+            background: #ffb75f;
+            transform: translateY(-2px);
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 13px;
+        }
+
+        .section-eyebrow {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            margin: 0 0 6px;
+        }
+
+        .section-title {
+            color: var(--green-dark);
+            font-family: 'Mulish', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 5px 0 0;
+        }
+
+        .view-all-link {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            padding-bottom: 4px;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        #productStatus {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .product-card {
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(23, 77, 53, .09);
+        }
+
+        .product-image-area {
+            height: 145px;
+            width: 100%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--green-light);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-fallback {
+            text-align: center;
+            color: var(--green);
+            padding: 15px;
+        }
+
+        .image-fallback span {
+            display: block;
+            font-size: 43px;
+        }
+
+        .image-fallback p {
+            margin: 8px 0 0;
+            font-size: 11px;
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 14px;
+        }
+
+        .product-category {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 0;
+        }
+
+        .product-name {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.4;
+            min-height: 42px;
+            margin: 7px 0 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-price {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin: auto 0 0;
+        }
+
+        .product-price strong {
+            color: var(--green-dark);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .product-unit {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .product-status {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-top: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-available {
+            color: #17663b;
+            background: #e8f6ec;
+        }
+
+        .status-unavailable {
+            color: #a33a35;
+            background: #fcebea;
+        }
+
+        /* SHOPPING SECTION */
+
+        .shopping-section {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 27px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .shopping-copy {
+            max-width: 650px;
+        }
+
+        .shopping-title {
+            color: var(--green-dark);
+            font-family: 'Mulish', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 7px 0 9px;
+        }
+
+        .shopping-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .shopping-link {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 23px;
+            background: var(--green-dark);
+            color: white;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .shopping-link:hover {
+            background: var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 23px 16px;
+            background: white;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .nav-container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+                gap: 6px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            html {
+                scroll-padding-top: 125px;
+            }
+
+            .header-container {
+                min-height: 68px;
+                padding: 10px 18px;
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+            }
+
+            .sign-out-button {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+            .nav-container {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                padding: 0 8px;
+                min-height: 46px;
+            }
+
+            .nav-link {
+                min-height: 46px;
+                gap: 4px;
+                padding: 0 2px;
+                font-size: 10px;
+            }
+
+            .nav-link i {
+                width: 14px;
+                height: 14px;
+            }
+
+            .home-main {
+                padding: 20px 18px 35px;
+            }
+
+            .hero-section {
+                padding: 28px 23px;
+                border-radius: 16px;
+                margin-bottom: 25px;
+            }
+
+            .hero-title {
+                font-size: 29px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+            .product-image-area {
+                height: 130px;
+            }
+
+            .product-details {
+                padding: 13px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+
+            .shopping-section {
+                padding: 24px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header-container {
+                gap: 10px;
+            }
+
+            .brand-subtitle {
+                max-width: 170px;
+            }
+
+            .sign-out-button {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .nav-container {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                padding: 0 4px;
+            }
+
+            .nav-link {
+                flex-direction: column;
+                gap: 3px;
+                font-size: 9px;
+            }
+
+            .hero-section {
+                padding: 25px 19px;
+            }
+
+            .hero-title {
+                font-size: 26px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .product-grid {
+                gap: 11px;
+            }
+
+            .product-image-area {
+                height: 120px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-price strong {
+                font-size: 15px;
+            }
+
+            .shopping-section {
+                padding: 21px;
+            }
+
+            .shopping-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="site-shell">
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="customer-home.html" class="brand-link">
+                <img
+                    src="kantobites-logo.png"
+                    alt="KantoBites Logo"
+                    class="brand-logo"
+                >
+
+                <div>
+                    <h1 class="brand-name heading">KantoBites</h1>
+                    <p class="brand-subtitle">
+                        Street Food Products · Organization 3
+                    </p>
+                </div>
+            </a>
+
+            <button
+                id="signOutButton"
+                type="button"
+                class="sign-out-button"
+            >
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </button>
+
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Customer navigation">
+        <div class="nav-container">
+
+            <a href="customer-home.html" class="nav-link active" aria-current="page">
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="product-catalog.html" class="nav-link">
+                <i data-lucide="shopping-bag"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="shopping-cart.html" class="nav-link">
+                <i data-lucide="shopping-cart"></i>
+                <span>My Cart</span>
+            </a>
+
+            <a href="my-orders.html" class="nav-link">
+                <i data-lucide="receipt-text"></i>
+                <span>My Orders</span>
+            </a>
+
+            <a href="customer-profile.html" class="nav-link">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </div>
+    </nav>
+
+</div>
+
+<main class="home-main">
+
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <p class="hero-eyebrow">WELCOME TO KANTOBITES</p>
+
+            <h2 class="hero-title">
+                Your Favorite Street Food,<br>
+                Just a Click Away!
+            </h2>
+
+            <p class="hero-description">
+                Discover your favorite Filipino street food products
+                and order conveniently online.
+            </p>
+
+            <a href="product-catalog.html" class="primary-link">
+                Browse Products <span>→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="products-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-eyebrow">OUR MENU</p>
+
+                <h2 class="section-title">Our Products</h2>
+
+                <p class="section-description">
+                    Fresh Filipino street food favorites.
+                </p>
+            </div>
+
+            <a href="product-catalog.html" class="view-all-link">
+                View All Products →
+            </a>
+        </div>
+
+        <p id="productStatus" aria-live="polite">
+            Loading products...
+        </p>
+
+        <div id="homeProductList" class="product-grid"></div>
+
+    </section>
+
+    <section class="shopping-section">
+
+        <div class="shopping-copy">
+
+            <p class="section-eyebrow">ORDER ONLINE</p>
+
+            <h2 class="shopping-title">Shop with KantoBites</h2>
+
+            <p class="shopping-description">
+                Browse our available products, add your favorites
+                to your cart, and place your order online.
+            </p>
+
+        </div>
+
+        <a href="product-catalog.html" class="shopping-link">
+            Start Shopping →
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="page-footer">
+    © 2026 KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const categoryNames = {
+    1: "Fish-Based Street Foods",
+    2: "Meat-Based Street Foods",
+    3: "Fried Snacks",
+    4: "Skewered Foods"
+};
+
+const productImages = {
+    "Chicken Balls": "product-images/chicken-balls.jpg",
+    "Fish Balls": "product-images/fish-balls.jpg",
+    "Fried Siomai": "product-images/fried-siomai.jpg",
+    "Hotdog on Stick": "product-images/hotdog-on-stick.jpg",
+    "Kikiam": "product-images/kikiam.jpg",
+    "Kwek-Kwek": "product-images/kwek-kwek.jpg",
+    "Squid Balls": "product-images/squid-balls.jpg"
+};
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function money(value) {
+    return Number(value ?? 0).toFixed(2);
+}
+
+async function checkCustomerSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "customer-login.html";
+        return false;
+    }
+
+    return true;
+}
+
+async function loadHomeProducts() {
+    const status = document.getElementById("productStatus");
+    const container = document.getElementById("homeProductList");
+
+    const { data, error } = await supabaseClient
+        .from("product")
+        .select("product_id, category_id, product_name, unit_of_measurement, retail_price, bulk_price, availability_status")
+        .order("product_id", { ascending: true });
+
+    if (error) {
+        console.error("Home product loading error:", error);
+        status.textContent = "Unable to load products. Please refresh the page.";
+        return;
+    }
+
+    const products = data || [];
+
+    status.textContent = products.length
+        ? products.length + " products listed."
+        : "No products are currently listed.";
+
+    if (!products.length) {
+        container.innerHTML = `
+            <p style="grid-column:1/-1;text-align:center;color:#758279;padding:35px 10px;">
+                No products available at the moment.
+            </p>`;
+        return;
+    }
+
+    container.innerHTML = products.map(product => {
+        const name = product.product_name || "";
+        const imagePath = productImages[name];
+
+        const available =
+            String(product.availability_status || "").toLowerCase() === "available";
+
+        const category =
+            categoryNames[product.category_id] || "Other Products";
+
+        return `
+            <article class="product-card">
+
+                <div class="product-image-area">
+                    ${
+                        imagePath
+                        ? `
+                            <img
+                                src="${imagePath}"
+                                alt="${escapeHTML(name)}"
+                                class="product-image"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                            >
+                            <div class="image-fallback" style="display:none;">
+                                <span>🍢</span>
+                                <p>Product image unavailable</p>
+                            </div>
+                        `
+                        : `
+                            <div class="image-fallback">
+                                <span>🍢</span>
+                                <p>Product image unavailable</p>
+                            </div>
+                        `
+                    }
+                </div>
+
+                <div class="product-details">
+
+                    <p class="product-category">
+                        ${escapeHTML(category)}
+                    </p>
+
+                    <h3 class="product-name">
+                        ${escapeHTML(name)}
+                    </h3>
+
+                    <p class="product-price">
+                        Retail Price:<br>
+                        <strong>₱${money(product.retail_price)}</strong>
+                        <span class="product-unit">
+                            / ${escapeHTML(product.unit_of_measurement)}
+                        </span>
+                    </p>
+
+                    <span class="product-status ${
+                        available ? "status-available" : "status-unavailable"
+                    }">
+                        ${escapeHTML(product.availability_status || "Unavailable")}
+                    </span>
+
+                </div>
+
+            </article>
+        `;
+    }).join("");
+}
+
+document.getElementById("signOutButton").addEventListener("click", async function() {
+    const button = this;
+
+    button.disabled = true;
+    button.innerHTML = '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        button.disabled = false;
+        button.innerHTML = '<i data-lucide="log-out"></i><span>Sign Out</span>';
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        return;
+    }
+
+    window.location.href = "customer-login.html";
+});
+
+async function initializeHome() {
+    const signedIn = await checkCustomerSession();
+
+    if (signedIn) {
+        await loadHomeProducts();
+    }
+}
+
+if (window.lucide) {
+    lucide.createIcons();
+}
+
+initializeHome();
+</script>
+
+</body>
+</html>

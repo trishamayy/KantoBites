@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Purchases</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .purchases-page,
+        .purchases-page * {
+            box-sizing: border-box;
+        }
+
+        .purchases-page {
+            min-width: 0;
+            min-height: 100vh;
+            overflow: visible;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 20px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 17px;
+            box-shadow: 0 5px 14px rgba(13,49,35,.18),
+                        inset 0 1px 0 rgba(255,255,255,.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .sidebar nav {
+            flex: 0 0 auto;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar nav a i,
+        .sidebar nav a svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .sidebar nav a span {
+            line-height: 1.4;
+        }
+
+        .sidebar > .logout-button {
+            display: flex !important;
+            align-items: center;
+            gap: 12px;
+            width: calc(100% - 30px);
+            min-height: 44px;
+            margin: auto 15px 15px !important;
+            padding: 12px 14px;
+            flex-shrink: 0;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 8px;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .sidebar > .logout-button span,
+        .sidebar > .logout-button i,
+        .sidebar > .logout-button svg {
+            color: #ffffff !important;
+        }
+
+        .sidebar > .logout-button span {
+            display: inline-block !important;
+        }
+
+        .sidebar > .logout-button i,
+        .sidebar > .logout-button svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .sidebar > .logout-button:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        /* HEADER */
+        .purchases-page .dashboard-header {
+            min-height: 110px;
+        }
+
+        .purchases-page .dashboard-header h1 {
+            margin-bottom: 7px;
+            color: #183d2a;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .purchases-page .dashboard-header p {
+            line-height: 1.6;
+        }
+
+        .purchases-page .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .purchases-page .admin-info svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* PAGE CONTENT */
+        .purchases-page .dashboard-content {
+            width: 100%;
+            min-width: 0;
+            padding: 30px 38px 65px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow: visible;
+        }
+
+        /* CARDS */
+        .purchases-page .form-card,
+        .purchases-page .table-card {
+            width: 100%;
+            min-width: 0;
+            padding: 26px;
+            background: #ffffff;
+            border: 1px solid #e6ece8;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+        }
+
+        .purchases-page .form-card h2,
+        .purchases-page .table-card h2 {
+            margin: 0 0 8px;
+            color: #183d2a;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .purchases-page .form-card > p,
+        .purchases-page .table-card > p:not(#loadingMessage) {
+            margin: 0 0 22px;
+            color: #64756b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* PURCHASE FORM */
+        .purchases-page .purchase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px 22px;
+            margin-bottom: 22px;
+        }
+
+        .purchases-page .purchase-grid > div {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 9px;
+        }
+
+        .purchases-page label {
+            display: block;
+            color: #344d3d;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .purchases-page input,
+        .purchases-page select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            height: 45px;
+            min-height: 45px;
+            padding: 11px 14px;
+            border: 1px solid #d9e2dc;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #263b2e;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .purchases-page input::placeholder {
+            color: #9aa89e;
+        }
+
+        .purchases-page input:focus,
+        .purchases-page select:focus {
+            border-color: #328052;
+            box-shadow: 0 0 0 3px rgba(50,128,82,.10);
+        }
+
+        /* SUBMIT BUTTON */
+        .purchases-page #submitButton {
+            min-height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: #216b42;
+            color: #ffffff;
+            border: 1px solid #216b42;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+        .purchases-page #submitButton:hover {
+            background: #185735;
+            border-color: #185735;
+        }
+
+        .purchases-page #submitButton:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .purchases-page #submitButton svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .purchases-page #formMessage {
+            margin: 13px 0 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* PURCHASE RECORDS */
+        .purchases-page #loadingMessage {
+            margin: -7px 0 16px;
+            color: #64756b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .purchases-page .table-wrap {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+            border: 1px solid #e2e9e4;
+            border-radius: 9px;
+            background: #ffffff;
+        }
+
+        .purchases-page table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .purchases-page thead {
+            background: #f1f6f2;
+        }
+
+        .purchases-page th {
+            padding: 15px 15px;
+            background: #f1f6f2;
+            color: #345744;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e9e4;
+        }
+
+        .purchases-page td {
+            padding: 15px;
+            border-top: 1px solid #edf0ed;
+            color: #46564c;
+            text-align: left;
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: middle;
+        }
+
+        .purchases-page tbody tr:first-child td {
+            border-top: none;
+        }
+
+        .purchases-page tbody tr:hover {
+            background: #fafcfb;
+        }
+
+        .purchases-page .verify-button {
+            min-height: 34px;
+            padding: 8px 12px;
+            border: 1px solid #216b42;
+            border-radius: 6px;
+            background: #216b42;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .purchases-page .verify-button:hover {
+            background: #185735;
+        }
+
+        .purchases-page .verify-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .purchases-page .detail-line {
+            display: block;
+            margin: 2px 0;
+            white-space: nowrap;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .purchases-page .dashboard-content {
+                padding: 25px 20px 55px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                height: auto;
+                min-height: auto;
+                overflow: visible;
+            }
+
+            .sidebar nav {
+                flex: initial;
+            }
+
+            .sidebar > .logout-button {
+                margin: 18px 15px 15px !important;
+            }
+
+            .purchases-page .dashboard-header {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .purchases-page .dashboard-header h1 {
+                font-size: 23px;
+            }
+
+            .purchases-page .dashboard-content {
+                padding: 22px 16px 45px;
+                gap: 18px;
+            }
+
+            .purchases-page .purchase-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .purchases-page .form-card,
+            .purchases-page .table-card {
+                padding: 19px;
+            }
+
+            .purchases-page .form-card h2,
+            .purchases-page .table-card h2 {
+                margin-bottom: 8px;
+            }
+
+            .purchases-page #submitButton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="kb-logo-badge">
+                <img src="kantobites-logo.png"
+                     alt="KantoBites Logo"
+                     class="kb-logo-image">
+            </div>
+            <span>KantoBites</span>
+        </div>
+
+        <div class="organization-box">
+            <small>Organization 3</small>
+            <strong>Street Food Products</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html">
+                <i data-lucide="package"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="customers.html">
+                <i data-lucide="users"></i>
+                <span>Customer Management</span>
+            </a>
+
+            <a href="orders.html">
+                <i data-lucide="shopping-cart"></i>
+                <span>Sales & Orders</span>
+            </a>
+
+            <a href="payments.html">
+                <i data-lucide="credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="inventory.html">
+                <i data-lucide="boxes"></i>
+                <span>Inventory & Stock</span>
+            </a>
+
+            <a href="suppliers.html">
+                <i data-lucide="truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="purchases.html" class="active">
+                <i data-lucide="clipboard-list"></i>
+                <span>Purchases</span>
+            </a>
+
+            <a href="reports.html">
+                <i data-lucide="chart-no-axes-column"></i>
+                <span>Reports & Monitoring</span>
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="settings"></i>
+                <span>Admin Profile & Settings</span>
+            </a>
+        </nav>
+
+        <a href="index.html" id="logoutLink" class="logout-button">
+            <i data-lucide="log-out"></i>
+            <span>Sign Out</span>
+        </a>
+
+    </aside>
+
+    <main class="dashboard-main purchases-page">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
+                <h1>Purchases Management</h1>
+                <p>Manage supplier purchases and received finished products.</p>
+            </div>
+
+            <div class="admin-info">
+                <i data-lucide="shield-check"></i>
+                <span>Organization Admin</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="form-card">
+                <h2>Create Purchase</h2>
+                <p>Enter the supplier and finished product details for a new purchase.</p>
+
+                <form id="purchaseForm">
+
+                    <div class="purchase-grid">
+
+                        <div>
+                            <label for="supplierSelect">Supplier</label>
+                            <select id="supplierSelect" required>
+                                <option value="">Loading suppliers...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="productSelect">Finished Product</label>
+                            <select id="productSelect" required>
+                                <option value="">Loading products...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="quantityReceived">Quantity Received</label>
+                            <input type="number"
+                                   id="quantityReceived"
+                                   min="1"
+                                   step="1"
+                                   placeholder="Enter quantity"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="unitCost">Unit Cost (₱)</label>
+                            <input type="number"
+                                   id="unitCost"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Enter unit cost"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="submitButton">
+                        <i data-lucide="plus-circle"></i>
+                        Create Purchase
+                    </button>
+
+                    <p id="formMessage" class="message"></p>
+
+                </form>
+            </div>
+
+            <div class="table-card">
+                <h2>Purchase Records</h2>
+                <p>View supplier purchases, received products, quantities, and costs.</p>
+
+                <p id="loadingMessage">Loading purchases...</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Purchase ID</th>
+                                <th>Supplier</th>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity Received</th>
+                                <th>Unit Cost</th>
+                                <th>Subtotal</th>
+                                <th>Status</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="purchasesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="purchases.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener("pageshow", function () {
+            window.scrollTo(0, 0);
+
+            const sidebar = document.querySelector(".sidebar");
+
+            if (sidebar) {
+                sidebar.scrollTop = 0;
+            }
+
+            lucide.createIcons();
+        });
+    </script>
+
+</body>
+</html>

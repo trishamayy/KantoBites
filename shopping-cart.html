@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KantoBites | My Cart</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green-dark: #174d35;
+    --green: #207345;
+    --green-light: #eaf5ed;
+    --orange: #f29a38;
+    --text: #25342b;
+    --muted: #758279;
+    --background: #f5f7f5;
+    --border: #e5ebe6;
+    --white: #ffffff;
+    --red: #dc4545;
+    --content-width: 1280px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 145px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Mulish', sans-serif;
+}
+
+/* HEADER */
+
+.site-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: white;
+    box-shadow: 0 3px 12px rgba(23,77,53,.06);
+}
+
+.site-header {
+    width: 100%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    width: 100%;
+    max-width: var(--content-width);
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.signout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border: 1.5px solid var(--green-dark);
+    border-radius: 999px;
+    background: white;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.signout-btn:hover {
+    background: var(--green-dark);
+    color: white;
+}
+
+.signout-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.signout-btn i {
+    width: 15px;
+    height: 15px;
+}
+
+/* NAVIGATION */
+
+.site-nav {
+    width: 100%;
+    background: var(--green-dark);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: var(--content-width);
+    min-height: 50px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 5px;
+    color: #e8f3eb;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.nav-link i {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+}
+
+.nav-link.active {
+    font-weight: 800;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: var(--orange);
+}
+
+/* MAIN CONTENT */
+
+.page-main {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 38px 28px 55px;
+    flex: 1;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.page-title {
+    margin: 7px 0 0;
+    color: var(--green-dark);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.page-description {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CART LAYOUT */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: start;
+    gap: 28px;
+}
+
+.cart-section {
+    min-width: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.section-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.cart-count {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-card {
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(20,50,30,.035);
+    transition: box-shadow .2s ease;
+}
+
+.cart-card:hover {
+    box-shadow: 0 7px 20px rgba(20,50,30,.07);
+}
+
+.cart-item-layout {
+    display: grid;
+    grid-template-columns: 100px minmax(130px, 1fr) auto auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.product-image {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--green-light);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-fallback {
+    color: var(--green);
+    font-size: 35px;
+}
+
+.item-name {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.item-price {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.remove-button {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.remove-button:hover {
+    text-decoration: underline;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--green-dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.quantity-btn:hover {
+    border-color: var(--green);
+    background: var(--green-light);
+}
+
+.quantity-number {
+    min-width: 22px;
+    color: var(--text);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.item-total {
+    min-width: 105px;
+    text-align: right;
+}
+
+.item-total-label {
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.item-total-price {
+    margin: 0;
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* EMPTY CART */
+
+.empty-cart {
+    padding: 55px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(20,50,30,.035);
+}
+
+.empty-cart-icon {
+    margin-bottom: 15px;
+    color: var(--green);
+}
+
+.empty-cart-icon i {
+    width: 48px;
+    height: 48px;
+}
+
+.empty-cart h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.empty-cart p {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+}
+
+.browse-button {
+    margin-top: 22px;
+}
+
+.primary-button:disabled {
+    background: #aeb8b1;
+    cursor: not-allowed;
+}
+
+/* ORDER SUMMARY */
+
+.summary-card {
+    position: sticky;
+    top: 145px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(20,50,30,.04);
+}
+
+.summary-eyebrow {
+    margin: 0;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.summary-title {
+    margin: 7px 0 0;
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.summary-divider {
+    height: 1px;
+    margin-top: 19px;
+    background: var(--border);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: #647268;
+    font-size: 13px;
+}
+
+.summary-value {
+    color: var(--text);
+    font-weight: 800;
+}
+
+.subtotal-row {
+    margin-top: 19px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.subtotal-value {
+    color: var(--green);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.price-note {
+    margin-top: 19px;
+    padding: 13px;
+    border-radius: 9px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.checkout-button,
+.clear-button {
+    width: 100%;
+    min-height: 45px;
+    margin-top: 18px;
+}
+
+.clear-button {
+    border: 1px solid #f1d3d3;
+    border-radius: 9px;
+    background: white;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.clear-button:hover {
+    background: #fff5f5;
+}
+
+.continue-link {
+    display: block;
+    margin-top: 19px;
+    color: var(--green);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.continue-link:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+.page-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 23px 16px;
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .cart-layout {
+        grid-template-columns: minmax(0, 1fr) 310px;
+        gap: 20px;
+    }
+
+    .cart-item-layout {
+        grid-template-columns: 85px minmax(110px, 1fr) auto;
+        gap: 14px;
+    }
+
+    .product-image {
+        width: 85px;
+        height: 85px;
+    }
+
+    .item-total {
+        grid-column: 2 / 4;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding-top: 11px;
+        border-top: 1px solid var(--border);
+    }
+
+    .item-total-label {
+        margin: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .header-container {
+        padding: 10px 18px;
+    }
+
+    .nav-container {
+        padding: 0 8px;
+    }
+
+    .nav-link {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        position: static;
+    }
+
+    .page-main {
+        padding: 25px 18px 40px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        gap: 10px;
+    }
+
+    .logo-img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+    }
+
+    .signout-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .nav-container {
+        min-height: 52px;
+    }
+
+    .nav-link {
+        min-height: 52px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 1px;
+        font-size: 9px;
+    }
+
+    .nav-link i {
+        width: 16px;
+        height: 16px;
+    }
+
+    .page-main {
+        padding: 25px 15px 35px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .cart-card {
+        padding: 14px;
+    }
+
+    .cart-item-layout {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .product-image {
+        width: 72px;
+        height: 72px;
+    }
+
+    .item-name {
+        font-size: 14px;
+    }
+
+    .quantity-control {
+        grid-column: 1 / 2;
+        grid-row: 2;
+    }
+
+    .item-total {
+        grid-column: 2 / 3;
+        grid-row: 2;
+        padding-top: 0;
+        border-top: 0;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .item-total-label {
+        font-size: 10px;
+    }
+
+    .item-total-price {
+        font-size: 14px;
+    }
+
+    .quantity-btn {
+        width: 31px;
+        height: 31px;
+    }
+
+    .summary-card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="site-shell">
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="customer-home.html" class="brand">
+                <img
+                    src="kantobites-logo.png"
+                    alt="KantoBites Logo"
+                    class="logo-img"
+                    onerror="this.style.display='none'"
+                >
+
+                <div>
+                    <h1 class="brand-name">KantoBites</h1>
+                    <p class="brand-subtitle">
+                        Street Food Products · Organization 3
+                    </p>
+                </div>
+            </a>
+
+            <button
+                id="sign-out-button"
+                type="button"
+                class="signout-btn"
+            >
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </button>
+
+        </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Customer navigation">
+        <div class="nav-container">
+
+            <a href="customer-home.html" class="nav-link">
+                <i data-lucide="house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="product-catalog.html" class="nav-link">
+                <i data-lucide="utensils"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="shopping-cart.html" class="nav-link active" aria-current="page">
+                <i data-lucide="shopping-cart"></i>
+                <span>My Cart</span>
+            </a>
+
+            <a href="my-orders.html" class="nav-link">
+                <i data-lucide="package"></i>
+                <span>My Orders</span>
+            </a>
+
+            <a href="customer-profile.html" class="nav-link">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </div>
+    </nav>
+
+</div>
+
+<main class="page-main">
+
+    <section class="page-heading">
+        <p class="eyebrow">YOUR SELECTION</p>
+
+        <h2 class="page-title">My Shopping Cart</h2>
+
+        <p class="page-description">
+            Review your selected street food products before checkout.
+        </p>
+    </section>
+
+    <div class="cart-layout">
+
+        <section class="cart-section">
+
+            <div class="section-heading">
+                <h3 class="section-title">Cart Items</h3>
+
+                <span id="cart-count-label" class="cart-count">
+                    0 items
+                </span>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+        </section>
+
+        <aside class="summary-card">
+
+            <p class="summary-eyebrow">ORDER DETAILS</p>
+
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+                <span>Total Items</span>
+                <span id="total-items" class="summary-value">0</span>
+            </div>
+
+            <div class="summary-row subtotal-row">
+                <span>Subtotal</span>
+                <span id="subtotal" class="subtotal-value">₱0.00</span>
+            </div>
+
+            <div class="price-note">
+                Prices shown are retail prices. Final prices will be verified using the database during checkout.
+            </div>
+
+            <button
+                id="checkout-button"
+                onclick="goToCheckout()"
+                class="primary-button checkout-button"
+                type="button"
+                disabled
+            >
+                Proceed to Checkout
+            </button>
+
+            <button
+                onclick="clearCart()"
+                class="clear-button"
+                type="button"
+            >
+                Clear Cart
+            </button>
+
+            <a href="product-catalog.html" class="continue-link">
+                ← Continue Shopping
+            </a>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="page-footer">
+    © 2026 KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const client = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const productImages = {
+    "Chicken Balls": "product-images/chicken-balls.jpg",
+    "Fish Balls": "product-images/fish-balls.jpg",
+    "Fried Siomai": "product-images/fried-siomai.jpg",
+    "Hotdog on Stick": "product-images/hotdog-on-stick.jpg",
+    "Kikiam": "product-images/kikiam.jpg",
+    "Kwek-Kwek": "product-images/kwek-kwek.jpg",
+    "Squid Balls": "product-images/squid-balls.jpg"
+};
+
+function getCart() {
+    try {
+        const cart = JSON.parse(
+            localStorage.getItem("kantobites_cart") || "[]"
+        );
+
+        return Array.isArray(cart) ? cart : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(
+        "kantobites_cart",
+        JSON.stringify(cart)
+    );
+
+    renderCart();
+}
+
+function money(value) {
+    return "₱" + Number(value || 0).toFixed(2);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function changeQuantity(index, amount) {
+    const cart = getCart();
+
+    if (!cart[index]) return;
+
+    cart[index].quantity =
+        Number(cart[index].quantity || 0) + amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart(cart);
+}
+
+function removeItem(index) {
+    const cart = getCart();
+
+    if (!cart[index]) return;
+
+    cart.splice(index, 1);
+    saveCart(cart);
+}
+
+function clearCart() {
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        alert("Your cart is already empty.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to clear your cart?"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem("kantobites_cart");
+    renderCart();
+}
+
+function renderCart() {
+    const cart = getCart();
+    const container = document.getElementById("cart-items");
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i data-lucide="shopping-basket"></i>
+                </div>
+
+                <h3>Your cart is empty</h3>
+
+                <p>
+                    Add some delicious products to get started.
+                </p>
+
+                <a
+                    href="product-catalog.html"
+                    class="primary-button browse-button"
+                >
+                    Browse Products
+                </a>
+            </div>
+        `;
+    } else {
+        container.innerHTML = cart.map((item, index) => {
+            const imagePath = productImages[item.name];
+            const quantity = Math.max(
+                0,
+                Number(item.quantity) || 0
+            );
+            const price = Number(item.retail) || 0;
+
+            return `
+                <article class="cart-card">
+
+                    <div class="cart-item-layout">
+
+                        <div class="product-image">
+                            ${
+                                imagePath
+                                    ? `
+                                        <img
+                                            src="${imagePath}"
+                                            alt="${escapeHTML(item.name)}"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                        >
+                                        <span
+                                            class="product-fallback"
+                                            style="display:none;"
+                                        >🍢</span>
+                                    `
+                                    : `
+                                        <span class="product-fallback">🍢</span>
+                                    `
+                            }
+                        </div>
+
+                        <div>
+                            <h3 class="item-name">
+                                ${escapeHTML(item.name)}
+                            </h3>
+
+                            <p class="item-price">
+                                ${money(price)} / piece
+                            </p>
+
+                            <button
+                                onclick="removeItem(${index})"
+                                class="remove-button"
+                                type="button"
+                            >
+                                Remove
+                            </button>
+                        </div>
+
+                        <div class="quantity-control">
+
+                            <button
+                                onclick="changeQuantity(${index}, -1)"
+                                class="quantity-btn"
+                                aria-label="Decrease quantity"
+                                type="button"
+                            >
+                                −
+                            </button>
+
+                            <span class="quantity-number">
+                                ${quantity}
+                            </span>
+
+                            <button
+                                onclick="changeQuantity(${index}, 1)"
+                                class="quantity-btn"
+                                aria-label="Increase quantity"
+                                type="button"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                        <div class="item-total">
+                            <p class="item-total-label">Item Total</p>
+
+                            <p class="item-total-price">
+                                ${money(price * quantity)}
+                            </p>
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+        }).join("");
+    }
+
+    const count = cart.reduce(
+        (sum, item) =>
+            sum + Math.max(0, Number(item.quantity) || 0),
+        0
+    );
+
+    const total = cart.reduce(
+        (sum, item) =>
+            sum +
+            (Number(item.retail) || 0) *
+            Math.max(0, Number(item.quantity) || 0),
+        0
+    );
+
+    document.getElementById("total-items").textContent = count;
+
+    document.getElementById("cart-count-label").textContent =
+        count + (count === 1 ? " item" : " items");
+
+    document.getElementById("subtotal").textContent =
+        money(total);
+
+    document.getElementById("checkout-button").disabled =
+        cart.length === 0;
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+async function checkCustomerSession() {
+    const { data, error } = await client.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "customer-login.html";
+        return false;
+    }
+
+    return true;
+}
+
+async function goToCheckout() {
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add products first.");
+        return;
+    }
+
+    const invalidItem = cart.some(item =>
+        !Number.isInteger(Number(item.product_id)) ||
+        Number(item.product_id) <= 0
+    );
+
+    if (invalidItem) {
+        alert(
+            "Please remove old cart items and add the products again from the catalog."
+        );
+        return;
+    }
+
+    const signedIn = await checkCustomerSession();
+
+    if (!signedIn) return;
+
+    window.location.href = "checkout.html";
+}
+
+async function signOutCustomer() {
+    const confirmed = confirm(
+        "Are you sure you want to sign out?"
+    );
+
+    if (!confirmed) return;
+
+    const button = document.getElementById("sign-out-button");
+
+    button.disabled = true;
+    button.innerHTML = '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
+
+    lucide.createIcons();
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+        alert("Unable to sign out. Please try again.");
+
+        button.disabled = false;
+        button.innerHTML = '<i data-lucide="log-out"></i><span>Sign Out</span>';
+
+        lucide.createIcons();
+        return;
+    }
+
+    window.location.href = "customer-login.html";
+}
+
+document
+    .getElementById("sign-out-button")
+    .addEventListener("click", signOutCustomer);
+
+async function initializeCart() {
+    lucide.createIcons();
+
+    const signedIn = await checkCustomerSession();
+
+    if (signedIn) {
+        renderCart();
+    }
+}
+
+initializeCart();
+</script>
+
+</body>
+</html>

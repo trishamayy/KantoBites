@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KantoBites | Checkout</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 125px;
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: #f5f7f5;
+      margin: 0;
+    }
+
+    .heading {
+      font-family: 'Mulish', sans-serif;
+    }
+
+    .green {
+      color: #174d35;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 76px;
+      z-index: 999;
+      background: #174d35;
+    }
+
+    .nav-link {
+      display: inline-block;
+      position: relative;
+      padding: 10px 0;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .2s;
+    }
+
+    .nav-link:hover {
+      color: #bbf7d0;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 5px;
+      background: #f29a38;
+    }
+
+    .sign-out-button {
+      border: 1.5px solid #174d35;
+      color: #174d35;
+      background: white;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .2s, color .2s;
+      cursor: pointer;
+    }
+
+    .sign-out-button:hover {
+      background: #174d35;
+      color: white;
+    }
+
+    .btn-primary {
+      background: #174d35;
+      color: white;
+      transition: .2s;
+    }
+
+    .btn-primary:hover {
+      background: #105535;
+    }
+
+    .btn-primary:disabled {
+      background: #aeb8b1;
+      cursor: not-allowed;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 145px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+
+    .payment-option:hover {
+      border-color: #174d35;
+      background: #f7faf8;
+    }
+
+    .payment-option:has(input:checked) {
+      border: 2px solid #174d35;
+      background: #f0f7f2;
+      padding: 13px;
+    }
+
+    .payment-option input {
+      margin-top: 4px;
+      accent-color: #174d35;
+    }
+
+    .page-footer {
+      margin-top: 48px;
+      padding: 24px 16px;
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 150px;
+      }
+
+      .site-nav {
+        top: 76px;
+      }
+
+      .nav-container {
+        gap: 18px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+      }
+
+      .nav-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-link {
+        font-size: 13px;
+      }
+
+      .checkout-main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      .page-footer {
+        margin-top: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-gray-800 min-h-screen flex flex-col">
+
+<header class="site-header border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+
+    <a href="customer-home.html" class="flex items-center gap-3">
+      <img
+        src="kantobites-logo.png"
+        alt="KantoBites Logo"
+        class="w-11 h-11 object-contain"
+      >
+
+      <div>
+        <h1 class="text-xl font-extrabold green heading">KantoBites</h1>
+        <p class="text-xs text-gray-500">Street Food Products · Organization 3</p>
+      </div>
+    </a>
+
+    <button
+      id="sign-out-button"
+      type="button"
+      class="sign-out-button"
+    >
+      Sign Out
+    </button>
+
+  </div>
+</header>
+
+<nav class="site-nav text-white">
+  <div class="nav-container max-w-7xl mx-auto px-6 flex gap-7 text-sm font-semibold">
+    <a href="customer-home.html" class="nav-link">Home</a>
+    <a href="product-catalog.html" class="nav-link">Products</a>
+    <a href="shopping-cart.html" class="nav-link">My Cart</a>
+    <a href="checkout.html" class="nav-link active" aria-current="page">Checkout</a>
+    <a href="my-orders.html" class="nav-link">My Orders</a>
+    <a href="customer-profile.html" class="nav-link">My Profile</a>
+  </div>
+</nav>
+
+<main class="checkout-main flex-1 w-full max-w-7xl mx-auto px-6 py-10">
+
+  <section class="mb-9">
+    <p class="text-sm font-bold green tracking-widest">
+      COMPLETE YOUR PURCHASE
+    </p>
+
+    <h2 class="heading text-3xl md:text-4xl font-extrabold green mt-2">
+      Checkout
+    </h2>
+
+    <p class="text-gray-500 mt-3">
+      Review your selected products and confirm your order.
+    </p>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <section class="lg:col-span-2 space-y-6">
+
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
+
+        <div class="border-b border-gray-200 pb-5 mb-6">
+          <p class="text-xs font-bold green tracking-widest">
+            ORDER REVIEW
+          </p>
+
+          <h3 class="heading text-2xl font-extrabold green mt-2">
+            Order Items
+          </h3>
+
+          <p class="text-sm text-gray-500 mt-2">
+            Check the quantities and prices of your selected products.
+          </p>
+        </div>
+
+        <div id="checkout-items" class="space-y-5 max-h-[420px] overflow-y-auto pr-2"></div>
+
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 md:p-8">
+
+        <div class="border-b border-gray-200 pb-5 mb-6">
+          <p class="text-xs font-bold green tracking-widest">
+            PAYMENT
+          </p>
+
+          <h3 class="heading text-2xl font-extrabold green mt-2">
+            Payment Method
+          </h3>
+
+          <p class="text-sm text-gray-500 mt-2">
+            Choose how you want to pay for your order.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment_method"
+              value="Cash on Delivery"
+            >
+
+            <span>
+              <span class="block font-bold text-gray-800">
+                Cash on Delivery
+              </span>
+              <span class="block text-sm text-gray-500 mt-1">
+                Pay when your order is delivered.
+              </span>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment_method"
+              value="Cash Payment"
+            >
+
+            <span>
+              <span class="block font-bold text-gray-800">
+                Cash Payment
+              </span>
+              <span class="block text-sm text-gray-500 mt-1">
+                Pay in cash when picking up your order.
+              </span>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment_method"
+              value="GCash"
+            >
+
+            <span>
+              <span class="block font-bold text-gray-800">
+                GCash
+              </span>
+              <span class="block text-sm text-gray-500 mt-1">
+                Select GCash as your preferred payment method.
+              </span>
+            </span>
+          </label>
+
+        </div>
+
+        <p class="text-xs text-gray-500 mt-4 leading-relaxed">
+          Note: GCash is currently recorded as a selected payment method.
+          Online payment processing and payment verification are not yet enabled.
+        </p>
+
+      </div>
+
+    </section>
+
+    <aside class="summary-card bg-white rounded-xl border border-gray-200 shadow-sm p-6 h-fit">
+
+      <div class="border-b border-gray-200 pb-5">
+        <p class="text-xs font-bold green tracking-widest">
+          ORDER DETAILS
+        </p>
+
+        <h3 class="heading text-2xl font-extrabold green mt-2">
+          Order Summary
+        </h3>
+      </div>
+
+      <div class="flex justify-between mt-6 text-gray-600">
+        <span>Total Items</span>
+        <span id="total-items" class="font-bold text-gray-800">0</span>
+      </div>
+
+      <div class="flex justify-between mt-5 text-lg font-bold border-t border-gray-200 pt-5">
+        <span class="text-gray-800">Total Amount</span>
+        <span id="total-amount" class="green text-xl">₱0.00</span>
+      </div>
+
+      <div class="bg-green-50 rounded-xl p-4 mt-5">
+        <p class="text-xs text-green-800 leading-relaxed">
+          Product prices are verified using the KantoBites database.
+          Your selected payment method will be saved with your order.
+        </p>
+      </div>
+
+      <div id="message" class="text-sm mt-5" role="status"></div>
+
+      <button
+        id="place-order-button"
+        onclick="placeOrder()"
+        class="btn-primary w-full rounded-full py-3.5 mt-5 font-bold shadow-sm"
+        type="button"
+        disabled
+      >
+        Place Order
+      </button>
+
+      <a
+        href="shopping-cart.html"
+        class="block text-center green font-semibold mt-6 hover:underline"
+      >
+        ← Back to Cart
+      </a>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  © 2026 KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let checkoutProducts = [];
+let submitting = false;
+let checkoutReady = false;
+
+function getCart() {
+  try {
+    const cart = JSON.parse(localStorage.getItem("kantobites_cart") || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
+}
+
+function money(value) {
+  return "₱" + Number(value || 0).toFixed(2);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function getSelectedPaymentMethod() {
+  const selected = document.querySelector(
+    'input[name="payment_method"]:checked'
+  );
+
+  return selected ? selected.value : "";
+}
+
+function updatePlaceOrderButton() {
+  const button = document.getElementById("place-order-button");
+
+  button.disabled =
+    !checkoutReady ||
+    !getSelectedPaymentMethod() ||
+    submitting;
+}
+
+function showMessage(message, isError = false) {
+  const element = document.getElementById("message");
+
+  element.textContent = message;
+  element.className = isError
+    ? "text-sm mt-5 text-red-600"
+    : "text-sm mt-5 text-green-700";
+}
+
+async function checkCustomerSession() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "customer-login.html";
+    return false;
+  }
+
+  return true;
+}
+
+async function loadCheckout() {
+  checkoutReady = false;
+  updatePlaceOrderButton();
+
+  const cart = getCart();
+  const container = document.getElementById("checkout-items");
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="text-center py-10">
+        <div class="text-5xl mb-4">🛒</div>
+        <h3 class="text-xl font-bold text-gray-800">Your cart is empty</h3>
+        <p class="text-gray-500 mt-2">Add products before proceeding to checkout.</p>
+        <a href="product-catalog.html"
+          class="inline-block btn-primary rounded-full px-7 py-3 mt-6 font-bold">
+          Browse Products
+        </a>
+      </div>`;
+
+    showMessage("Please add products before checkout.", true);
+    return;
+  }
+
+  const invalidItem = cart.some(item =>
+    !Number.isInteger(Number(item.product_id)) ||
+    Number(item.product_id) <= 0 ||
+    !Number.isInteger(Number(item.quantity)) ||
+    Number(item.quantity) < 1
+  );
+
+  if (invalidItem) {
+    container.innerHTML = `
+      <p class="text-red-600">
+        Your cart contains an invalid item. Return to your cart and add the products again.
+      </p>`;
+
+    showMessage("Please correct your cart before checkout.", true);
+    return;
+  }
+
+  const productIds = [...new Set(cart.map(item => Number(item.product_id)))];
+
+  const { data: products, error } = await client
+    .from("product")
+    .select("product_id, product_name, unit_of_measurement, retail_price, availability_status")
+    .in("product_id", productIds);
+
+  if (error) {
+    console.error(error);
+    showMessage("Unable to verify product prices. Please try again.", true);
+    return;
+  }
+
+  checkoutProducts = products || [];
+
+  const missingProduct = cart.some(item =>
+    !checkoutProducts.some(product =>
+      Number(product.product_id) === Number(item.product_id)
+    )
+  );
+
+  if (missingProduct) {
+    showMessage("One or more products are no longer available.", true);
+    return;
+  }
+
+  const unavailable = cart.some(item => {
+    const product = checkoutProducts.find(product =>
+      Number(product.product_id) === Number(item.product_id)
+    );
+
+    return String(product.availability_status).toLowerCase() !== "available";
+  });
+
+  if (unavailable) {
+    showMessage("One or more products are currently unavailable. Please update your cart.", true);
+    return;
+  }
+
+  const missingPrice = cart.some(item => {
+    const product = checkoutProducts.find(product =>
+      Number(product.product_id) === Number(item.product_id)
+    );
+
+    return !product || product.retail_price == null ||
+      !Number.isFinite(Number(product.retail_price));
+  });
+
+  if (missingPrice) {
+    showMessage("A product price is missing. Please contact the administrator.", true);
+    return;
+  }
+
+  renderCheckout();
+}
+
+function renderCheckout() {
+  const cart = getCart();
+  const container = document.getElementById("checkout-items");
+
+  let totalItems = 0;
+  let totalAmount = 0;
+
+  container.innerHTML = cart.map(item => {
+    const product = checkoutProducts.find(product =>
+      Number(product.product_id) === Number(item.product_id)
+    );
+
+    if (!product) return "";
+
+    const quantity = Number(item.quantity);
+    const price = Number(product.retail_price);
+    const lineTotal = price * quantity;
+
+    totalItems += quantity;
+    totalAmount += lineTotal;
+
+    return `
+      <article class="flex flex-wrap justify-between items-center gap-4 border-b border-gray-100 pb-5">
+
+        <div class="flex-1 min-w-40">
+          <h4 class="font-bold text-lg text-gray-800">
+            ${escapeHTML(product.product_name)}
+          </h4>
+
+          <p class="text-sm text-gray-500 mt-2">
+            ${money(price)} / ${escapeHTML(product.unit_of_measurement)}
+          </p>
+
+          <p class="text-sm text-gray-500 mt-1">
+            Quantity: ${quantity}
+          </p>
+        </div>
+
+        <div class="text-right">
+          <p class="text-xs text-gray-400 mb-1">Item Total</p>
+          <strong class="text-lg green">
+            ${money(lineTotal)}
+          </strong>
+        </div>
+
+      </article>`;
+  }).join("");
+
+  document.getElementById("total-items").textContent = totalItems;
+  document.getElementById("total-amount").textContent = money(totalAmount);
+
+  checkoutReady = totalItems > 0;
+  updatePlaceOrderButton();
+}
+
+async function placeOrder() {
+  if (submitting) return;
+
+  const cart = getCart();
+  const paymentMethod = getSelectedPaymentMethod();
+
+  if (!cart.length) {
+    showMessage("Your cart is empty.", true);
+    return;
+  }
+
+  if (!paymentMethod) {
+    showMessage("Please select a payment method before placing your order.", true);
+    return;
+  }
+
+  if (!checkoutReady) {
+    showMessage("Please wait until your products are verified.", true);
+    return;
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to place this order using " +
+    paymentMethod + "?"
+  );
+
+  if (!confirmed) return;
+
+  submitting = true;
+
+  const button = document.getElementById("place-order-button");
+  button.disabled = true;
+  button.textContent = "Submitting Order...";
+
+  showMessage("Submitting your order. Please wait.");
+
+  const cartItems = cart.map(item => ({
+    product_id: Number(item.product_id),
+    quantity: Number(item.quantity)
+  }));
+
+  const { data: orderId, error } = await client.rpc(
+    "place_customer_order",
+    {
+      cart_items: cartItems,
+      p_payment_method: paymentMethod
+    }
+  );
+
+  if (error) {
+    console.error("Checkout error:", error);
+    showMessage(error.message || "Unable to submit your order.", true);
+
+    submitting = false;
+    button.textContent = "Place Order";
+    updatePlaceOrderButton();
+    return;
+  }
+
+  localStorage.removeItem("kantobites_cart");
+
+  checkoutReady = false;
+
+  document.getElementById("checkout-items").innerHTML = `
+    <div class="text-center py-10">
+      <div class="text-5xl mb-4">✅</div>
+
+      <h3 class="text-2xl font-bold text-green-700">
+        Order Submitted Successfully!
+      </h3>
+
+      <p class="text-gray-600 mt-3">
+        Your Order ID is #${escapeHTML(orderId)}.
+      </p>
+
+      <p class="text-gray-500 text-sm mt-2">
+        Payment Method: ${escapeHTML(paymentMethod)}
+      </p>
+
+      <p class="text-gray-500 text-sm mt-2">
+        Your order is now pending confirmation.
+      </p>
+    </div>`;
+
+  document.getElementById("total-items").textContent = "0";
+  document.getElementById("total-amount").textContent = "₱0.00";
+
+  button.textContent = "Order Submitted";
+  button.disabled = true;
+
+  showMessage("Your order and selected payment method have been saved successfully.");
+
+  const backLink = document.createElement("a");
+  backLink.href = "my-orders.html";
+  backLink.textContent = "View My Orders";
+  backLink.className =
+    "block text-center btn-primary rounded-full py-3.5 mt-4 font-bold";
+
+  button.insertAdjacentElement("afterend", backLink);
+}
+
+async function signOutCustomer() {
+  const confirmed = confirm("Are you sure you want to sign out?");
+  if (!confirmed) return;
+
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    alert("Unable to sign out. Please try again.");
+    return;
+  }
+
+  window.location.href = "customer-login.html";
+}
+
+document
+  .getElementById("sign-out-button")
+  .addEventListener("click", signOutCustomer);
+
+document
+  .querySelectorAll('input[name="payment_method"]')
+  .forEach(input => {
+    input.addEventListener("change", () => {
+      showMessage("");
+      updatePlaceOrderButton();
+    });
+  });
+
+async function initializeCheckout() {
+  const signedIn = await checkCustomerSession();
+
+  if (signedIn) {
+    await loadCheckout();
+  }
+}
+
+initializeCheckout();
+</script>
+
+</body>
+</html>

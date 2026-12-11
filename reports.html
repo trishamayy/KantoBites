@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Reports & Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .reports-page,
+        .reports-page * {
+            box-sizing: border-box;
+        }
+
+        .reports-page {
+            min-width: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 20px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 17px;
+            box-shadow: 0 5px 14px rgba(13,49,35,.18),
+                        inset 0 1px 0 rgba(255,255,255,.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .sidebar nav {
+            flex: 0 0 auto;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar nav a i,
+        .sidebar nav a svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            stroke-width: 1.9;
+        }
+
+        .sidebar nav a span {
+            line-height: 1.4;
+        }
+
+        .sidebar > .logout-button {
+            display: flex !important;
+            align-items: center;
+            gap: 12px;
+            width: calc(100% - 30px);
+            min-height: 44px;
+            margin: auto 15px 15px !important;
+            padding: 12px 14px;
+            flex-shrink: 0;
+            color: #ffffff !important;
+            border-radius: 8px;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .sidebar > .logout-button span,
+        .sidebar > .logout-button i,
+        .sidebar > .logout-button svg {
+            color: #ffffff !important;
+        }
+
+        .sidebar > .logout-button span {
+            display: inline-block !important;
+            line-height: 1.4;
+        }
+
+        .sidebar > .logout-button i,
+        .sidebar > .logout-button svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .sidebar > .logout-button:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        /* PAGE HEADER */
+        .reports-page .dashboard-header {
+            min-height: 110px;
+        }
+
+        .reports-page .dashboard-header h1 {
+            margin-bottom: 7px;
+            color: #183d2a;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .reports-page .dashboard-header p {
+            line-height: 1.6;
+        }
+
+        .reports-page .dashboard-header .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        /* MAIN CONTENT */
+        .reports-page .dashboard-content {
+            width: 100%;
+            min-width: 0;
+            padding: 30px 38px 65px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .reports-page #reportMessage {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* REPORT SUMMARY CARDS */
+        .reports-page .report-cards {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin: 0;
+        }
+
+        .reports-page .report-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            min-height: 132px;
+            padding: 21px;
+            background: #ffffff;
+            border: 1px solid #e3ebe5;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+            text-decoration: none;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .reports-page .report-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(20,60,35,.09);
+            border-color: #cbded0;
+        }
+
+        .reports-page .report-card p {
+            margin: 0 0 13px;
+            color: #64756b;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .reports-page .report-card h2 {
+            margin: 0;
+            color: #216b42;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .reports-page .report-card small {
+            display: block;
+            margin-top: 10px;
+            color: #89978e;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* REPORT NOTE */
+        .reports-page .report-note {
+            width: 100%;
+            padding: 15px 18px;
+            margin: 0;
+            background: #f5f9f6;
+            border: 1px solid #e1ebe4;
+            border-left: 4px solid #328052;
+            border-radius: 8px;
+            color: #586c5e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* REPORT PANELS */
+        .reports-page .dashboard-panel {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 25px;
+            background: #ffffff;
+            border: 1px solid #e6ece8;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+        }
+
+        .reports-page .dashboard-panel h2 {
+            margin: 0 0 7px;
+            color: #183d2a;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .reports-page .dashboard-panel .subtitle {
+            margin: 0 0 19px;
+            color: #64756b;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* TABLES */
+        .reports-page .table-wrap {
+            width: 100%;
+            min-width: 0;
+            overflow-x: auto;
+            overflow-y: visible;
+            border: 1px solid #e2e9e4;
+            border-radius: 9px;
+            background: #ffffff;
+        }
+
+        .reports-page .dashboard-panel table {
+            width: 100%;
+            min-width: 520px;
+            border-collapse: collapse;
+            border-spacing: 0;
+            margin: 0;
+        }
+
+        .reports-page .dashboard-panel table th {
+            padding: 15px 18px;
+            background: #f1f6f2;
+            color: #345744;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e9e4;
+        }
+
+        .reports-page .dashboard-panel table td {
+            padding: 15px 18px;
+            border-top: 1px solid #edf0ed;
+            color: #46564c;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: left;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .reports-page .dashboard-panel table tbody tr:first-child td {
+            border-top: none;
+        }
+
+        .reports-page .dashboard-panel table tbody tr:hover {
+            background: #fafcfb;
+        }
+
+        /* REPORT LINKS */
+        .reports-page .report-link {
+            color: #216b42;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .reports-page .report-link:hover {
+            text-decoration: underline;
+        }
+
+        /* REFRESH BUTTON */
+        .reports-page .report-refresh {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            margin: 0 0 5px;
+            padding: 11px 19px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        /* TABLET */
+        @media (max-width: 1100px) {
+            .reports-page .report-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .reports-page .dashboard-content {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            .sidebar {
+                height: auto;
+                min-height: auto;
+                overflow: visible;
+            }
+
+            .sidebar nav {
+                flex: initial;
+            }
+
+            .sidebar > .logout-button {
+                margin: 18px 15px 15px !important;
+            }
+
+            .reports-page .dashboard-header {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .reports-page .dashboard-header h1 {
+                font-size: 23px;
+            }
+
+            .reports-page .dashboard-content {
+                padding: 22px 16px 45px;
+                gap: 18px;
+            }
+
+            .reports-page .report-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 11px;
+            }
+
+            .reports-page .report-card {
+                min-height: 120px;
+                padding: 15px;
+            }
+
+            .reports-page .report-card h2 {
+                font-size: 20px;
+            }
+
+            .reports-page .report-card p {
+                font-size: 12px;
+            }
+
+            .reports-page .dashboard-panel {
+                padding: 18px;
+            }
+
+            .reports-page .dashboard-panel h2 {
+                font-size: 17px;
+            }
+
+            .reports-page .report-refresh {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .reports-page .report-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="kb-logo-badge">
+                <img src="kantobites-logo.png"
+                     alt="KantoBites Logo"
+                     class="kb-logo-image">
+            </div>
+            <span>KantoBites</span>
+        </div>
+
+        <div class="organization-box">
+            <small>Organization 3</small>
+            <strong>Street Food Products</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html">
+                <i data-lucide="package"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="customers.html">
+                <i data-lucide="users"></i>
+                <span>Customer Management</span>
+            </a>
+
+            <a href="orders.html">
+                <i data-lucide="shopping-cart"></i>
+                <span>Sales & Orders</span>
+            </a>
+
+            <a href="payments.html">
+                <i data-lucide="wallet"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="inventory.html">
+                <i data-lucide="boxes"></i>
+                <span>Inventory & Stock</span>
+            </a>
+
+            <a href="suppliers.html">
+                <i data-lucide="truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="purchases.html">
+                <i data-lucide="clipboard-list"></i>
+                <span>Purchases</span>
+            </a>
+
+            <a href="reports.html" class="active">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reports & Monitoring</span>
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="settings"></i>
+                <span>Admin Profile & Settings</span>
+            </a>
+        </nav>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            <i data-lucide="log-out"></i>
+            <span>Sign Out</span>
+        </button>
+
+    </aside>
+
+    <main class="dashboard-main reports-page">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
+                <h1>Reports & Monitoring</h1>
+                <p>Monitor business performance, sales, orders, payments, and inventory.</p>
+            </div>
+
+            <div class="admin-info">Organization Admin</div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div id="reportMessage" class="message">
+                Loading reports...
+            </div>
+
+            <div class="report-cards">
+
+                <a class="report-card" href="orders.html?status=Completed">
+                    <p>Completed Order Sales</p>
+                    <h2 id="totalSales">₱0.00</h2>
+                    <small>View completed orders</small>
+                </a>
+
+                <a class="report-card" href="payments.html">
+                    <p>Payments Recorded</p>
+                    <h2 id="paymentsRecorded">₱0.00</h2>
+                    <small>View payment records</small>
+                </a>
+
+                <a class="report-card" href="payments.html?filter=outstanding">
+                    <p>Outstanding Balance</p>
+                    <h2 id="outstandingBalance">₱0.00</h2>
+                    <small>View outstanding balances</small>
+                </a>
+
+                <a class="report-card" href="orders.html?status=Completed">
+                    <p>Completed Orders</p>
+                    <h2 id="completedOrders">0</h2>
+                    <small>View completed orders</small>
+                </a>
+
+                <a class="report-card" href="customers.html">
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>View customer records</small>
+                </a>
+
+                <a class="report-card" href="products.html">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                    <small>View product records</small>
+                </a>
+
+                <a class="report-card" href="inventory.html">
+                    <p>Total Inventory Units</p>
+                    <h2 id="totalInventory">0</h2>
+                    <small>View inventory records</small>
+                </a>
+
+                <a class="report-card" href="inventory.html?filter=low-stock">
+                    <p>Low-Stock Products</p>
+                    <h2 id="lowStockProducts">0</h2>
+                    <small>View low-stock items</small>
+                </a>
+
+            </div>
+
+            <div class="report-note">
+                Financial figures are based on recorded order and payment data.
+                Payments linked to cancelled orders are included in Payments Recorded
+                and should be reviewed separately.
+            </div>
+
+            <section class="dashboard-panel">
+                <h2>Order Status Summary</h2>
+                <p class="subtitle">Select a status to view its orders.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order Status</th>
+                                <th>Number of Orders</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderStatusBody">
+                            <tr>
+                                <td colspan="2">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <h2>Product Sales Performance</h2>
+
+                <p class="subtitle">
+                    Based on completed orders. Select a product to view its record.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Quantity Sold</th>
+                                <th>Total Sales</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productSalesBody">
+                            <tr>
+                                <td colspan="3">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <h2>Inventory Monitoring</h2>
+
+                <p class="subtitle">
+                    Select a product to view its inventory record.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity Available</th>
+                                <th>Low-Stock Level</th>
+                                <th>Stock Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryBody">
+                            <tr>
+                                <td colspan="4">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <button type="button" id="refreshReports" class="primary-button report-refresh">
+                Refresh Reports
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="reports.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener("pageshow", function () {
+            const sidebar = document.querySelector(".sidebar");
+            const main = document.querySelector(".dashboard-main");
+
+            if (sidebar) {
+                sidebar.scrollTop = 0;
+            }
+
+            if (main) {
+                main.scrollTop = 0;
+            }
+
+            lucide.createIcons();
+        });
+    </script>
+
+</body>
+</html>

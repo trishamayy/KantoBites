@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KantoBites | My Orders</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green-dark: #174d3a;
+    --green: #207345;
+    --green-light: #eaf5ed;
+    --text: #25342b;
+    --muted: #819087;
+    --border: #e5ebe6;
+    --background: #f5f7f5;
+    --white: #ffffff;
+    --orange: #f29a38;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 140px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Mulish', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* HEADER AND NAVIGATION */
+
+.site-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.site-header {
+    width: 100%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    color: var(--green-dark);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+.brand-subtitle {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.signout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--green);
+    border-radius: 30px;
+    background: white;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.signout-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+.signout-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.signout-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.main-nav {
+    width: 100%;
+    background: var(--green-dark);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 50px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 50px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.nav-link svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    color: #c8f0d4;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 15%;
+    right: 15%;
+    height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: var(--orange);
+}
+
+/* MAIN CONTENT */
+
+.page-main {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 38px 28px 55px;
+    flex: 1;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.page-title {
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+.page-description {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ORDERS PANEL */
+
+.orders-panel {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(20, 50, 30, .035);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 19px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.section-description {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.order-count {
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.order-card {
+    margin-bottom: 18px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+    transition: box-shadow .2s;
+}
+
+.order-card:last-child {
+    margin-bottom: 0;
+}
+
+.order-card:hover {
+    box-shadow: 0 7px 20px rgba(20, 50, 30, .06);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.order-number {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.order-date {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-pending {
+    background: #fff3d8;
+    color: #946200;
+}
+
+.status-confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-preparing {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.status-ready {
+    background: #cffafe;
+    color: #0e7490;
+}
+
+.status-delivery {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-default {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.payment-section {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.subheading {
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.payment-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #d4e6d8;
+    border-radius: 8px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.items-section {
+    padding-top: 18px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f3f0;
+}
+
+.item-name {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.item-details {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.item-subtotal {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    margin-top: 8px;
+}
+
+.order-total-label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.order-total-value {
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* EMPTY AND MESSAGE STATES */
+
+.empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: var(--green);
+}
+
+.empty-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+.empty-title {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.empty-description {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    margin-top: 22px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+}
+
+.message-state {
+    padding: 35px 15px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.error-state {
+    color: #b91c1c;
+}
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 21px 16px;
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .header-container {
+        padding: 12px 18px;
+    }
+
+    .nav-container {
+        padding: 0 12px;
+    }
+
+    .nav-link {
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    .nav-link svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .page-main {
+        padding: 30px 18px 42px;
+    }
+
+    .orders-panel {
+        padding: 19px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-subtitle {
+        font-size: 9px;
+    }
+
+    .signout-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .signout-btn svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .nav-container {
+        padding: 0 7px;
+    }
+
+    .nav-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        font-size: 10px;
+    }
+
+    .nav-link svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .page-main {
+        padding: 25px 15px 35px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .orders-panel {
+        padding: 15px;
+    }
+
+    .order-card {
+        padding: 16px;
+    }
+
+    .order-total-value {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="site-shell">
+
+<header class="site-header">
+    <div class="header-container">
+
+        <a href="customer-home.html" class="brand">
+            <img
+                src="kantobites-logo.png"
+                alt="KantoBites Logo"
+                class="logo-img"
+                onerror="this.style.display='none'"
+            >
+
+            <div>
+                <h1 class="brand-name">KantoBites</h1>
+                <p class="brand-subtitle">
+                    Street Food Products · Organization 3
+                </p>
+            </div>
+        </a>
+
+        <button id="signOutBtn" type="button" class="signout-btn">
+            <i data-lucide="log-out"></i>
+            <span>Sign Out</span>
+        </button>
+
+    </div>
+</header>
+
+<nav class="main-nav">
+    <div class="nav-container">
+
+        <a href="customer-home.html" class="nav-link">
+            <i data-lucide="house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="product-catalog.html" class="nav-link">
+            <i data-lucide="utensils"></i>
+            <span>Products</span>
+        </a>
+
+        <a href="shopping-cart.html" class="nav-link">
+            <i data-lucide="shopping-cart"></i>
+            <span>My Cart</span>
+        </a>
+
+        <a href="my-orders.html" class="nav-link active">
+            <i data-lucide="clipboard-list"></i>
+            <span>My Orders</span>
+        </a>
+
+        <a href="customer-profile.html" class="nav-link">
+            <i data-lucide="user-round"></i>
+            <span>My Profile</span>
+        </a>
+
+    </div>
+</nav>
+
+</div>
+
+<main class="page-main">
+
+    <section class="page-heading">
+        <p class="eyebrow">YOUR TRANSACTIONS</p>
+
+        <h2 class="page-title">My Orders</h2>
+
+        <p class="page-description">
+            View your order history, purchased products, and order status.
+        </p>
+    </section>
+
+    <section class="orders-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3 class="section-title">Order History</h3>
+                <p class="section-description">
+                    Your submitted orders are listed below.
+                </p>
+            </div>
+
+            <span id="order-count" class="order-count">
+                Loading...
+            </span>
+        </div>
+
+        <div id="ordersContainer">
+            <div class="message-state">
+                Loading your orders...
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const client = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const container = document.getElementById("ordersContainer");
+const orderCount = document.getElementById("order-count");
+
+function peso(value) {
+    return "₱" + Number(value || 0).toFixed(2);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getStatusClass(status) {
+    const value = String(status || "").toLowerCase();
+
+    const statusClasses = {
+        "pending": "status-pending",
+        "confirmed": "status-confirmed",
+        "preparing": "status-preparing",
+        "ready for pickup": "status-ready",
+        "out for delivery": "status-delivery",
+        "completed": "status-completed",
+        "cancelled": "status-cancelled"
+    };
+
+    return statusClasses[value] || "status-default";
+}
+
+async function loadOrders() {
+    container.innerHTML = `
+        <div class="message-state">
+            Loading your orders...
+        </div>
+    `;
+
+    const { data: sessionData, error: sessionError } =
+        await client.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "customer-login.html";
+        return;
+    }
+
+    const userId = sessionData.session.user.id;
+
+    const { data: customer, error: customerError } = await client
+        .from("customer")
+        .select("customer_id")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+    if (customerError || !customer) {
+        console.error(customerError);
+
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i data-lucide="user-round"></i>
+                </div>
+
+                <h3 class="empty-title">
+                    Customer profile not found
+                </h3>
+
+                <p class="empty-description">
+                    Please sign out and sign in again to refresh your customer profile.
+                </p>
+            </div>
+        `;
+
+        orderCount.textContent = "0 orders";
+        lucide.createIcons();
+        return;
+    }
+
+    const { data: orders, error } = await client
+        .from("orders")
+        .select("*")
+        .eq("customer_id", customer.customer_id)
+        .order("order_id", { ascending: false });
+
+    if (error) {
+        console.error(error);
+
+        container.innerHTML = `
+            <div class="message-state error-state">
+                Unable to load orders. Please refresh the page.
+            </div>
+        `;
+
+        orderCount.textContent = "Unavailable";
+        return;
+    }
+
+    if (!orders || orders.length === 0) {
+        orderCount.textContent = "0 orders";
+
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i data-lucide="package-open"></i>
+                </div>
+
+                <h3 class="empty-title">
+                    No orders yet
+                </h3>
+
+                <p class="empty-description">
+                    Your submitted orders will appear here.
+                </p>
+
+                <a href="product-catalog.html" class="primary-button">
+                    Browse Products
+                </a>
+            </div>
+        `;
+
+        lucide.createIcons();
+        return;
+    }
+
+    orderCount.textContent =
+        orders.length + (orders.length === 1 ? " order" : " orders");
+
+    const orderIds = orders.map(order => order.order_id);
+
+    const { data: details, error: detailError } = await client
+        .from("order_details")
+        .select("*")
+        .in("order_id", orderIds);
+
+    if (detailError) {
+        console.error(detailError);
+
+        container.innerHTML = `
+            <div class="message-state error-state">
+                Unable to load order items. Please refresh the page.
+            </div>
+        `;
+
+        return;
+    }
+
+    const productIds = [...new Set(
+        (details || []).map(item => item.product_id)
+    )];
+
+    let products = [];
+
+    if (productIds.length > 0) {
+        const { data, error: productError } = await client
+            .from("product")
+            .select("product_id, product_name")
+            .in("product_id", productIds);
+
+        if (productError) {
+            console.error(productError);
+
+            container.innerHTML = `
+                <div class="message-state error-state">
+                    Unable to load product names. Please refresh the page.
+                </div>
+            `;
+
+            return;
+        }
+
+        products = data || [];
+    }
+
+    const productMap = {};
+
+    products.forEach(product => {
+        productMap[product.product_id] = product.product_name;
+    });
+
+    container.innerHTML = orders.map(order => {
+        const items = (details || []).filter(
+            item => String(item.order_id) === String(order.order_id)
+        );
+
+        const status = order.order_status || order.status || "Pending";
+
+        const dateValue = order.order_date ||
+                          order.created_at ||
+                          order.created_on;
+
+        const dateText = dateValue
+            ? new Date(dateValue).toLocaleString()
+            : "Date not available";
+
+        const paymentMethod = order.payment_method || "Not recorded";
+
+        const itemHTML = items.map(item => `
+            <div class="item-row">
+
+                <div>
+                    <h4 class="item-name">
+                        ${escapeHTML(productMap[item.product_id] || "Product")}
+                    </h4>
+
+                    <p class="item-details">
+                        Quantity: ${escapeHTML(item.quantity)}
+                        <br>
+                        Unit Price: ${peso(item.unit_price)}
+                    </p>
+                </div>
+
+                <strong class="item-subtotal">
+                    ${peso(item.subtotal)}
+                </strong>
+
+            </div>
+        `).join("");
+
+        const total = order.total_amount ?? order.subtotal;
+
+        return `
+            <article class="order-card">
+
+                <div class="order-top">
+
+                    <div>
+                        <p class="order-label">ORDER NUMBER</p>
+
+                        <h3 class="order-number">
+                            #${escapeHTML(order.order_id)}
+                        </h3>
+
+                        <p class="order-date">
+                            ${escapeHTML(dateText)}
+                        </p>
+                    </div>
+
+                    <span class="status ${getStatusClass(status)}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                </div>
+
+                <div class="payment-section">
+                    <p class="subheading">PAYMENT METHOD</p>
+
+                    <span class="payment-badge">
+                        ${escapeHTML(paymentMethod)}
+                    </span>
+                </div>
+
+                <div class="items-section">
+                    <p class="subheading">ORDER ITEMS</p>
+
+                    ${itemHTML || '<p class="message-state">No item details found.</p>'}
+                </div>
+
+                <div class="order-total">
+                    <span class="order-total-label">Order Total</span>
+
+                    <strong class="order-total-value">
+                        ${peso(total)}
+                    </strong>
+                </div>
+
+            </article>
+        `;
+    }).join("");
+}
+
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+    const confirmed = confirm("Are you sure you want to sign out?");
+
+    if (!confirmed) return;
+
+    const button = document.getElementById("signOutBtn");
+
+    button.disabled = true;
+    button.querySelector("span").textContent = "Signing Out...";
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+        alert("Unable to sign out. Please try again.");
+
+        button.disabled = false;
+        button.querySelector("span").textContent = "Sign Out";
+        return;
+    }
+
+    window.location.href = "customer-login.html";
+});
+
+lucide.createIcons();
+loadOrders();
+</script>
+
+</body>
+</html>

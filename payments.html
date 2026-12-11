@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Payments</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* =====================================
+           PAYMENTS PAGE
+        ===================================== */
+
+        .dashboard-main.payments-page {
+            min-width: 0;
+            overflow-x: hidden;
+            background: #f6f8f6;
+        }
+
+        /* SIDEBAR LOGO */
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 17px;
+            box-shadow:
+                0 5px 14px rgba(13,49,35,.18),
+                inset 0 1px 0 rgba(255,255,255,.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        /* HEADER */
+
+        .payments-page .dashboard-header {
+            margin-bottom: 0;
+            padding: 27px 38px 24px;
+            border-bottom: 1px solid #e9eee9;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .payments-page .welcome-label {
+            color: #398456;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            margin: 0 0 8px;
+        }
+
+        .payments-page .dashboard-header h1 {
+            margin: 0 0 7px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            color: #194b31;
+            letter-spacing: -0.7px;
+        }
+
+        .payments-page .dashboard-header p:last-child {
+            color: #7a887f;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .payments-page .admin-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            flex-shrink: 0;
+            background: #f1f7f2;
+            color: #286343;
+            border: 1px solid #dceade;
+            padding: 11px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .payments-page .admin-info i {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* MAIN CONTENT */
+
+        .payments-page .module-content {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 30px 38px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+        }
+
+        /* CARDS */
+
+        .payments-page .module-card {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 25px 27px;
+            background: #ffffff;
+            border: 1px solid #e7ede8;
+            border-radius: 15px;
+            box-shadow: 0 3px 13px rgba(25,70,43,0.045);
+        }
+
+        .payments-page .module-card h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #244c34;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            margin: 0 0 23px;
+        }
+
+        .payments-page .module-card h2 i {
+            width: 21px;
+            height: 21px;
+            color: #328056;
+            flex-shrink: 0;
+        }
+
+        /* FORM */
+
+        .payments-page .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px 24px;
+            margin-bottom: 23px;
+        }
+
+        .payments-page .form-grid > div {
+            min-width: 0;
+        }
+
+        .payments-page label {
+            display: block;
+            color: #34483b;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .payments-page input,
+        .payments-page select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 46px;
+            box-sizing: border-box;
+            padding: 11px 14px;
+            border: 1px solid #dce6df;
+            border-radius: 9px;
+            background: #fbfdfb;
+            color: #263a2e;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .payments-page input:focus,
+        .payments-page select:focus {
+            border-color: #398261;
+            box-shadow: 0 0 0 3px rgba(57,130,97,.10);
+            background: #ffffff;
+        }
+
+        .payments-page input::placeholder {
+            color: #a2ada5;
+        }
+
+        .payments-page #paymentMethod:disabled {
+            background: #f1f5f2;
+            color: #64746a;
+            cursor: not-allowed;
+        }
+
+        .payments-page .payment-hint {
+            display: block;
+            margin-top: 8px;
+            color: #89958c;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* BUTTON */
+
+        .payments-page .primary-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            min-height: 45px;
+            padding: 11px 23px;
+            border: none !important;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #174d3a, #2f7d5b) !important;
+            color: #ffffff !important;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .payments-page .primary-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(23,77,58,.17);
+        }
+
+        .payments-page .primary-button:active {
+            transform: translateY(0);
+        }
+
+        .payments-page .primary-button i {
+            width: 17px;
+            height: 17px;
+        }
+
+        .payments-page .message {
+            margin-top: 13px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* TABLES */
+
+        .payments-page .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            margin-top: 5px;
+            border: 1px solid #e9efea;
+            border-radius: 10px;
+        }
+
+        .payments-page table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        .payments-page th {
+            background: #f2f7f3;
+            color: #315b40;
+            text-align: left;
+            padding: 15px 16px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2ebe4;
+        }
+
+        .payments-page td {
+            padding: 14px 16px;
+            color: #596b60;
+            font-size: 12px;
+            border-bottom: 1px solid #edf1ee;
+            white-space: nowrap;
+        }
+
+        .payments-page tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .payments-page tbody tr:hover {
+            background: #f8fbf8;
+        }
+
+        .payments-page #loadingMessage,
+        .payments-page #outstandingMessage {
+            color: #819087;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: -9px 0 14px;
+        }
+
+        .payments-page #outstandingSection[hidden] {
+            display: none !important;
+        }
+
+        .payments-page .section-description {
+            color: #819087;
+            font-size: 12px;
+            margin: -12px 0 17px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .payments-page .dashboard-header {
+                padding-left: 27px;
+                padding-right: 27px;
+            }
+
+            .payments-page .module-content {
+                padding: 25px 27px 35px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .kb-logo-badge {
+                width: 58px;
+                height: 58px;
+                min-width: 58px;
+            }
+
+            .payments-page .dashboard-header {
+                padding: 22px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .payments-page .dashboard-header h1 {
+                font-size: 25px;
+            }
+
+            .payments-page .module-content {
+                padding: 20px;
+                gap: 18px;
+            }
+
+            .payments-page .module-card {
+                padding: 20px 18px;
+            }
+
+            .payments-page .module-card h2 {
+                font-size: 16px;
+            }
+
+            .payments-page .form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .payments-page .primary-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="kb-logo-badge">
+                <img src="kantobites-logo.png"
+                     alt="KantoBites Logo"
+                     class="kb-logo-image">
+            </div>
+            <span>KantoBites</span>
+        </div>
+
+        <div class="organization-box">
+            <small>Organization 3</small>
+            <strong>Street Food Products</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="products.html">
+                <i data-lucide="package"></i>
+                Products
+            </a>
+
+            <a href="customers.html">
+                <i data-lucide="users"></i>
+                Customer Management
+            </a>
+
+            <a href="orders.html">
+                <i data-lucide="shopping-cart"></i>
+                Sales &amp; Orders
+            </a>
+
+            <a href="payments.html" class="active">
+                <i data-lucide="credit-card"></i>
+                Payments
+            </a>
+
+            <a href="inventory.html">
+                <i data-lucide="boxes"></i>
+                Inventory &amp; Stock
+            </a>
+
+            <a href="suppliers.html">
+                <i data-lucide="truck"></i>
+                Suppliers
+            </a>
+
+            <a href="purchases.html">
+                <i data-lucide="clipboard-list"></i>
+                Purchases
+            </a>
+
+            <a href="reports.html">
+                <i data-lucide="chart-no-axes-column"></i>
+                Reports &amp; Monitoring
+            </a>
+
+            <a href="profile.html">
+                <i data-lucide="settings"></i>
+                Admin Profile &amp; Settings
+            </a>
+        </nav>
+
+        <a href="index.html" class="logout-button" id="logoutLink">
+            <i data-lucide="log-out"></i>
+            Sign Out
+        </a>
+
+    </aside>
+
+    <main class="dashboard-main payments-page">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="welcome-label">
+                    KANTOBITES BUSINESS MANAGEMENT
+                </p>
+
+                <h1>Payments</h1>
+
+                <p>Record and monitor customer payments.</p>
+            </div>
+
+            <div class="admin-info">
+                <i data-lucide="shield-check"></i>
+                <span>Organization Admin</span>
+            </div>
+
+        </header>
+
+        <section class="module-content">
+
+            <!-- RECORD PAYMENT -->
+
+            <section class="module-card">
+
+                <h2>
+                    <i data-lucide="wallet"></i>
+                    Record Payment
+                </h2>
+
+                <form id="paymentForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="orderSelect">Order</label>
+
+                            <select id="orderSelect" required>
+                                <option value="">Loading orders...</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="paymentMethod">
+                                Payment Method
+                            </label>
+
+                            <select id="paymentMethod" required>
+                                <option value="">
+                                    Select an order first
+                                </option>
+                                <option value="Cash">Cash</option>
+                                <option value="GCash">GCash</option>
+                            </select>
+
+                            <small id="paymentMethodHint"
+                                   class="payment-hint">
+                                Select an order to view its payment method.
+                            </small>
+                        </div>
+
+                        <div>
+                            <label for="amountPaid">
+                                Amount Paid (₱)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="amountPaid"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="paymentStatus">
+                                Payment Status
+                            </label>
+
+                            <select id="paymentStatus" required>
+                                <option value="Paid">Paid</option>
+                                <option value="Partially Paid">
+                                    Partially Paid
+                                </option>
+                                <option value="Pending Verification">
+                                    Pending Verification
+                                </option>
+                                <option value="Unpaid">Unpaid</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button" type="submit">
+                        <i data-lucide="save"></i>
+                        Save Payment
+                    </button>
+
+                    <p id="formMessage" class="message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- OUTSTANDING BALANCES -->
+
+            <section class="module-card"
+                     id="outstandingSection"
+                     hidden>
+
+                <h2>
+                    <i data-lucide="wallet-cards"></i>
+                    Outstanding Balances
+                </h2>
+
+                <p id="outstandingMessage">
+                    Loading outstanding balances...
+                </p>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Order Total</th>
+                                <th>Confirmed Payments</th>
+                                <th>Remaining Balance</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="outstandingTableBody"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- PAYMENT RECORDS -->
+
+            <section class="module-card"
+                     id="paymentRecordsSection">
+
+                <h2>
+                    <i data-lucide="receipt-text"></i>
+                    Payment Records
+                </h2>
+
+                <p id="loadingMessage">
+                    Loading payment records...
+                </p>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Method</th>
+                                <th>Amount Paid</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentsTableBody"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="payments.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

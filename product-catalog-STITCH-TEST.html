@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KantoBites | Product Catalog</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8f5;
+  color: #24352b;
+}
+
+.green {
+  background: #176b43;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #e5ece6;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.product-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #edf3ed;
+}
+
+.btn {
+  background: #176b43;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #105333;
+}
+</style>
+</head>
+
+<body>
+
+<header class="green text-white px-5 py-5">
+  <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+
+    <div>
+      <h1 class="text-2xl font-bold">KantoBites</h1>
+      <p class="text-sm text-green-100">STREET FOOD PRODUCTS</p>
+    </div>
+
+    <nav class="flex flex-wrap gap-4 text-sm">
+      <a href="customer-home.html">Home</a>
+      <a href="product-catalog-STITCH-TEST.html">Products</a>
+      <a href="shopping-cart.html">
+        My Cart (<span id="cartCount">0</span>)
+      </a>
+      <a href="my-orders.html">My Orders</a>
+      <a href="customer-profile.html">My Profile</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-5 py-8">
+
+  <div class="mb-7">
+    <p class="text-sm text-green-700 font-semibold">CUSTOMER PORTAL</p>
+    <h2 class="text-3xl font-bold mt-2">Our Products</h2>
+    <p class="text-gray-600 mt-2">
+      Discover and order your favorite KantoBites street foods.
+    </p>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-3 mb-7">
+
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search products..."
+      class="border rounded-lg p-3 flex-1 bg-white"
+    >
+
+    <select
+      id="categoryFilter"
+      class="border rounded-lg p-3 bg-white"
+    >
+      <option value="all">All Categories</option>
+      <option value="Fish-Based Street Foods">Fish-Based Street Foods</option>
+      <option value="Meat-Based Street Foods">Meat-Based Street Foods</option>
+      <option value="Fried Snacks">Fried Snacks</option>
+      <option value="Skewered Foods">Skewered Foods</option>
+    </select>
+
+  </div>
+
+  <div
+    id="productGrid"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+  ></div>
+
+  <p
+    id="emptyMessage"
+    class="hidden text-center text-gray-500 py-10"
+  >
+    No products found.
+  </p>
+
+</main>
+
+<div
+  id="toast"
+  class="hidden fixed bottom-5 right-5 green text-white px-5 py-3 rounded-lg shadow-lg"
+>
+  Added to cart!
+</div>
+
+<script>
+
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+// PRODUCT LIST AND LOCAL IMAGE FILES
+const products = [
+
+  {
+    id: 1,
+    name: "Fish Balls",
+    category: "Fish-Based Street Foods",
+    retail: 5,
+    bulk: 4,
+    image: "product-images/fish-balls.jpg",
+    alt: "Fish balls"
+  },
+
+  {
+    id: 2,
+    name: "Squid Balls",
+    category: "Fish-Based Street Foods",
+    retail: 7,
+    bulk: 6,
+    image: "product-images/squid-balls.jpg",
+    alt: "Squid balls"
+  },
+
+  {
+    id: 3,
+    name: "Kikiam",
+    category: "Meat-Based Street Foods",
+    retail: 6,
+    bulk: 5,
+    image: "product-images/kikiam.jpg",
+    alt: "Kikiam"
+  },
+
+  {
+    id: 4,
+    name: "Kwek-Kwek",
+    category: "Fried Snacks",
+    retail: 15,
+    bulk: 12,
+    image: "product-images/kwek-kwek.jpg",
+    alt: "Kwek-kwek"
+  },
+
+  {
+    id: 5,
+    name: "Chicken Balls",
+    category: "Meat-Based Street Foods",
+    retail: 7,
+    bulk: 6,
+    image: "product-images/chicken-balls.jpg",
+    alt: "Chicken balls"
+  },
+
+  {
+    id: 6,
+    name: "Fried Siomai",
+    category: "Fried Snacks",
+    retail: 10,
+    bulk: 8,
+    image: "product-images/fried-siomai.jpg",
+    alt: "Fried siomai"
+  },
+
+  {
+    id: 7,
+    name: "Hotdog on Stick",
+    category: "Skewered Foods",
+    retail: 15,
+    bulk: 12,
+    image: "product-images/hotdog-on-stick.jpg",
+    alt: "Hotdog on stick"
+  }
+
+];
+
+
+// GET CART
+function getCart() {
+
+  try {
+    return JSON.parse(
+      localStorage.getItem("kantobites_cart")
+    ) || [];
+  }
+
+  catch (error) {
+    return [];
+  }
+
+}
+
+
+// UPDATE CART COUNT
+function updateCartCount() {
+
+  const count = getCart().reduce(
+    (total, item) => total + Number(item.quantity || 0),
+    0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+
+}
+
+
+// ADD PRODUCT TO CART
+function addToCart(id) {
+
+  const product = products.find(
+    item => item.id === id
+  );
+
+  if (!product) return;
+
+  const cart = getCart();
+
+  const existing = cart.find(
+    item => item.name === product.name
+  );
+
+  if (existing) {
+
+    existing.quantity =
+      Number(existing.quantity || 0) + 1;
+
+  } else {
+
+    cart.push({
+
+      id: product.id,
+      name: product.name,
+      category: product.category,
+
+      retail: product.retail,
+      bulk: product.bulk,
+
+      retailPrice: product.retail,
+      bulkPrice: product.bulk,
+
+      price: product.retail,
+      image: product.image,
+
+      quantity: 1
+
+    });
+
+  }
+
+  localStorage.setItem(
+    "kantobites_cart",
+    JSON.stringify(cart)
+  );
+
+  updateCartCount();
+
+  showToast(product.name + " added to cart!");
+
+}
+
+
+// TOAST MESSAGE
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+
+  toast.classList.remove("hidden");
+
+  setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 2200);
+
+}
+
+
+// DISPLAY PRODUCTS
+function renderProducts() {
+
+  const search = document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+  const category = document
+    .getElementById("categoryFilter")
+    .value;
+
+  const filtered = products.filter(product => {
+
+    const matchesName =
+      product.name.toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" ||
+      product.category === category;
+
+    return matchesName && matchesCategory;
+
+  });
+
+  const grid = document.getElementById("productGrid");
+
+  grid.innerHTML = "";
+
+  document
+    .getElementById("emptyMessage")
+    .classList.toggle("hidden", filtered.length !== 0);
+
+
+  filtered.forEach(product => {
+
+    const card = document.createElement("article");
+
+    card.className = "product-card";
+
+
+    // PRODUCT IMAGE
+    const image = document.createElement("img");
+
+    image.src = product.image;
+
+    image.alt = product.alt;
+
+    image.onerror = () => {
+
+      image.alt = "Image not found: " + product.name;
+
+      image.style.display = "none";
+
+    };
+
+
+    // PRODUCT DETAILS
+    const content = document.createElement("div");
+
+    content.className = "p-5";
+
+
+    const title = document.createElement("h3");
+
+    title.className = "text-xl font-bold";
+
+    title.textContent = product.name;
+
+
+    const cat = document.createElement("p");
+
+    cat.className = "text-sm text-gray-500 mt-1";
+
+    cat.textContent = product.category;
+
+
+    // PRODUCT PRICES
+    const prices = document.createElement("div");
+
+    prices.className =
+      "flex justify-between text-sm mt-4 mb-4";
+
+    prices.innerHTML = `
+      <span>Retail: <b>₱${product.retail}</b></span>
+      <span>Bulk: <b>₱${product.bulk}</b></span>
+    `;
+
+
+    // ADD TO CART BUTTON
+    const button = document.createElement("button");
+
+    button.className = "btn w-full";
+
+    button.textContent = "Add to Cart";
+
+    button.addEventListener("click", () => {
+      addToCart(product.id);
+    });
+
+
+    content.append(
+      title,
+      cat,
+      prices,
+      button
+    );
+
+    card.append(
+      image,
+      content
+    );
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+
+// CHECK CUSTOMER LOGIN SESSION
+async function checkCustomerSession() {
+
+  const { data, error } =
+    await client.auth.getSession();
+
+  if (error || !data.session) {
+
+    window.location.href = "customer-login.html";
+
+    return false;
+
+  }
+
+  return true;
+
+}
+
+
+// SEARCH AND CATEGORY FILTER
+document
+  .getElementById("searchInput")
+  .addEventListener("input", renderProducts);
+
+document
+  .getElementById("categoryFilter")
+  .addEventListener("change", renderProducts);
+
+
+// INITIAL DISPLAY
+updateCartCount();
+
+renderProducts();
+
+checkCustomerSession();
+
+</script>
+
+</body>
+</html>

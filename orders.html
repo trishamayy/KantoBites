@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Sales & Orders</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* =====================================
+           KANTOBITES PROFESSIONAL ORDERS PAGE
+        ===================================== */
+
+        /* SIDEBAR BRAND */
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 17px;
+            box-shadow: 0 5px 14px rgba(13,49,35,.18),
+                        inset 0 1px 0 rgba(255,255,255,.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .dashboard-body .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dashboard-body .sidebar nav a i,
+        .dashboard-body .logout-button i {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* MAIN PAGE */
+        .orders-page {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            min-width: 0;
+            padding: 26px 28px 38px;
+            box-sizing: border-box;
+        }
+
+        .orders-page .dashboard-header {
+            margin-bottom: 0;
+        }
+
+        .orders-page .dashboard-header h1 {
+            color: #174b32;
+            margin: 5px 0 8px;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+        }
+
+        .orders-page .welcome-label {
+            color: #21834e;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+        }
+
+        .orders-page .dashboard-header p:last-child {
+            color: #758278;
+            font-size: 14px;
+        }
+
+        /* CARDS */
+        .orders-page .module-card {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 26px;
+            background: #ffffff;
+            border: 1px solid #e5ece6;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(25, 65, 40, .045);
+        }
+
+        .orders-page .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .orders-page .heading-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf5ed;
+            color: #21834e;
+            flex-shrink: 0;
+        }
+
+        .orders-page .heading-icon i {
+            width: 21px;
+            height: 21px;
+        }
+
+        .orders-page .card-heading h2 {
+            margin: 0 0 5px;
+            color: #174b32;
+            font-size: 18px;
+            font-weight: 750;
+        }
+
+        .orders-page .card-heading p {
+            margin: 0;
+            color: #849087;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* CREATE ORDER FORM */
+        #orderForm {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        #orderForm > div {
+            min-width: 0;
+        }
+
+        #orderForm label {
+            display: block;
+            margin-bottom: 9px;
+            color: #344b3d;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        #orderForm input,
+        #orderForm select {
+            width: 100%;
+            min-height: 47px;
+            padding: 11px 13px;
+            box-sizing: border-box;
+            border: 1px solid #dce5dd;
+            border-radius: 9px;
+            background: #fbfdfb;
+            color: #293a30;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        #orderForm input:focus,
+        #orderForm select:focus {
+            outline: none;
+            border-color: #26945b;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(38, 148, 91, .11);
+        }
+
+        #orderForm input::placeholder {
+            color: #a0aaa2;
+        }
+
+        .orders-page .primary-button {
+            grid-column: 1 / -1;
+            min-height: 45px;
+            width: fit-content;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 20px;
+            border: 1px solid #21834e;
+            border-radius: 9px;
+            background: #21834e;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, transform .2s, box-shadow .2s;
+        }
+
+        .orders-page .primary-button:hover {
+            background: #17683d;
+            box-shadow: 0 4px 10px rgba(33, 131, 78, .16);
+            transform: translateY(-1px);
+        }
+
+        .orders-page .primary-button i {
+            width: 17px;
+            height: 17px;
+        }
+
+        #message {
+            min-height: 18px;
+            margin: 15px 0 0;
+            color: #405247;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ORDER HISTORY HEADER */
+        .orders-history-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .orders-history-heading .card-heading {
+            margin-bottom: 0;
+        }
+
+        #refreshButton {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border: 1px solid #d8e5da;
+            border-radius: 9px;
+            background: #f0f6f1;
+            color: #24583a;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+        #refreshButton:hover {
+            background: #e4efe6;
+            border-color: #c6dacb;
+        }
+
+        #refreshButton i {
+            width: 16px;
+            height: 16px;
+        }
+
+        .orders-history-description {
+            margin: 0 0 17px;
+            color: #849087;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* TABLE */
+        .orders-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e6ece7;
+            border-radius: 11px;
+            margin-top: 17px;
+        }
+
+        .orders-table-wrap table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        .orders-table-wrap thead th {
+            padding: 15px 16px;
+            background: #edf5ef;
+            color: #24583a;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+            letter-spacing: .2px;
+        }
+
+        .orders-table-wrap tbody td {
+            padding: 15px 16px;
+            border-top: 1px solid #edf1ed;
+            color: #46564b;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .orders-table-wrap tbody tr {
+            transition: background .15s;
+        }
+
+        .orders-table-wrap tbody tr:hover {
+            background: #f7faf7;
+        }
+
+        .orders-table-wrap tbody td:first-child {
+            color: #246a43;
+            font-weight: 750;
+        }
+
+        .orders-table-wrap tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .payment-method {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #eaf5ed;
+            color: #24583a;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* STATUS CONTROLS */
+        #ordersTable select.status-select {
+            display: inline-block !important;
+            appearance: auto !important;
+            -webkit-appearance: menulist !important;
+            width: 145px !important;
+            min-width: 145px !important;
+            height: 39px !important;
+            padding: 7px 9px !important;
+            margin: 3px 5px 3px 0 !important;
+            border: 1px solid #d6e2d8 !important;
+            border-radius: 8px !important;
+            background: #ffffff !important;
+            color: #35473b !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 12px !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            cursor: pointer !important;
+        }
+
+        #ordersTable select.status-select:focus {
+            outline: none;
+            border-color: #21834e !important;
+            box-shadow: 0 0 0 3px rgba(33, 131, 78, .10);
+        }
+
+        #ordersTable select.status-select:disabled {
+            cursor: not-allowed !important;
+            opacity: .55 !important;
+        }
+
+        #ordersTable .update-status-button {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            min-width: 75px;
+            min-height: 39px;
+            padding: 8px 12px;
+            margin: 3px 0;
+            border: 1px solid #21834e;
+            border-radius: 8px;
+            background: #21834e;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        #ordersTable .update-status-button:hover {
+            background: #17683d;
+        }
+
+        #ordersTable .update-status-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #ordersTable td:last-child {
+            min-width: 245px;
+            white-space: nowrap;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 950px) {
+            #orderForm {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .orders-page {
+                padding: 22px 18px 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .kb-logo-badge {
+                width: 58px;
+                height: 58px;
+                min-width: 58px;
+            }
+
+            .orders-page {
+                gap: 18px;
+                padding: 18px 12px 26px;
+            }
+
+            .orders-page .module-card {
+                padding: 18px;
+            }
+
+            .orders-page .dashboard-header h1 {
+                font-size: 24px;
+            }
+
+            #orderForm {
+                grid-template-columns: 1fr;
+            }
+
+            .orders-page .primary-button {
+                width: 100%;
+            }
+
+            .orders-history-heading {
+                align-items: flex-start;
+            }
+
+            #refreshButton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="kb-logo-badge">
+                <img src="kantobites-logo.png"
+                     alt="KantoBites Logo"
+                     class="kb-logo-image">
+            </div>
+            <span>KantoBites</span>
+        </div>
+
+        <div class="organization-box">
+            <small>Organization 3</small>
+            <strong>Street Food Products</strong>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+            <a href="products.html"><i data-lucide="package"></i>Products</a>
+            <a href="customers.html"><i data-lucide="users"></i>Customer Management</a>
+            <a href="orders.html" class="active"><i data-lucide="shopping-cart"></i>Sales & Orders</a>
+            <a href="payments.html"><i data-lucide="credit-card"></i>Payments</a>
+            <a href="inventory.html"><i data-lucide="warehouse"></i>Inventory & Stock</a>
+            <a href="suppliers.html"><i data-lucide="truck"></i>Suppliers</a>
+            <a href="purchases.html"><i data-lucide="shopping-bag"></i>Purchases</a>
+            <a href="reports.html"><i data-lucide="chart-no-axes-combined"></i>Reports & Monitoring</a>
+            <a href="profile.html"><i data-lucide="user-round-cog"></i>Admin Profile & Settings</a>
+        </nav>
+
+        <button id="signOutButton" class="logout-button" type="button">
+            <i data-lucide="log-out"></i>Sign Out
+        </button>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
+                <h1>Sales & Orders</h1>
+                <p>Create customer orders and monitor their status.</p>
+            </div>
+
+            <div class="admin-info">Organization Admin</div>
+        </header>
+
+        <section class="orders-page">
+
+            <!-- CREATE ORDER -->
+            <section class="module-card">
+
+                <div class="card-heading">
+                    <div class="heading-icon">
+                        <i data-lucide="shopping-cart"></i>
+                    </div>
+                    <div>
+                        <h2>Create Order</h2>
+                        <p>Enter customer and product details to create a new order.</p>
+                    </div>
+                </div>
+
+                <form id="orderForm">
+
+                    <div>
+                        <label for="customer">Customer</label>
+                        <select id="customer" required>
+                            <option value="">Select customer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="product">Product</label>
+                        <select id="product" required>
+                            <option value="">Select product</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="quantity">Quantity</label>
+                        <input
+                            id="quantity"
+                            type="number"
+                            min="1"
+                            step="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+                    </div>
+
+                    <button class="primary-button" type="submit">
+                        <i data-lucide="plus-circle"></i>
+                        Create Pending Order
+                    </button>
+
+                </form>
+
+                <p id="message" role="status"></p>
+
+            </section>
+
+            <!-- ORDER HISTORY -->
+            <section class="module-card">
+
+                <div class="orders-history-heading">
+
+                    <div class="card-heading">
+                        <div class="heading-icon">
+                            <i data-lucide="clipboard-list"></i>
+                        </div>
+                        <div>
+                            <h2>Order History</h2>
+                            <p>Review and manage customer orders.</p>
+                        </div>
+                    </div>
+
+                    <button id="refreshButton" type="button">
+                        <i data-lucide="refresh-cw"></i>
+                        Refresh Orders
+                    </button>
+
+                </div>
+
+                <p class="orders-history-description">
+                    View orders, payment methods, and update order status.
+                </p>
+
+                <div class="orders-table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Payment Method</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="orders.js"></script>
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Customer Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Instrument Sans', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-[#F4F6F4] flex flex-col">
+
+<header class="bg-white border-b border-gray-200 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center gap-3">
+        <img src="kantobites-logo.png" alt="KantoBites Logo" class="w-12 h-12 object-contain">
+        <div>
+            <h1 class="text-xl font-extrabold text-[#174D35]" style="font-family:Mulish,sans-serif">KantoBites</h1>
+            <p class="text-xs text-gray-500">Street Food Products · Organization 3</p>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 flex items-center justify-center px-5 py-12">
+    <section class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-extrabold text-[#174D35]" style="font-family:Mulish,sans-serif">Welcome Back!</h2>
+            <p class="text-gray-500 mt-2">Sign in to your customer account.</p>
+        </div>
+
+        <form id="customerLoginForm" class="space-y-5">
+            <div>
+                <label for="email" class="block text-sm font-semibold mb-2">Email Address</label>
+                <input id="email" type="email" required autocomplete="email"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-700"
+                    placeholder="Enter your email">
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-semibold mb-2">Password</label>
+                <input id="password" type="password" required autocomplete="current-password"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-700"
+                    placeholder="Enter your password">
+            </div>
+
+            <p id="loginMessage" class="text-sm text-center" role="status"></p>
+
+            <button type="submit"
+                class="w-full bg-[#174D35] text-white py-3 rounded-full font-bold hover:bg-green-900">
+                Sign In
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-600 mt-6">
+            Don't have an account?
+            <a href="customer-register.html" class="font-bold text-[#174D35]">Create Account</a>
+        </p>
+
+        <p class="text-center text-sm mt-5">
+            <a href="portal-selection.html" class="text-gray-500 hover:text-[#174D35]">← Back to Portal Selection</a>
+        </p>
+    </section>
+</main>
+
+<footer class="text-center text-sm text-gray-500 py-5">
+    KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginForm = document.getElementById("customerLoginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    loginMessage.textContent = "Signing in...";
+    loginMessage.className = "text-sm text-center text-gray-500";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        loginMessage.textContent = error.message;
+        loginMessage.className = "text-sm text-center text-red-600";
+        return;
+    }
+
+    loginMessage.textContent = "Login successful!";
+    loginMessage.className = "text-sm text-center text-green-700";
+
+    window.location.href = "customer-home.html";
+});
+</script>
+</body>
+</html>

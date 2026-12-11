@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Customer Registration</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green-dark: #174d3a;
+            --green: #207345;
+            --background: #f1f6f2;
+            --border: #e3ebe5;
+            --text: #25342b;
+            --muted: #819087;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            width: 100%;
+            min-height: 88px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            width: min(1180px, calc(100% - 48px));
+            min-height: 88px;
+            margin: 0 auto;
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            flex-shrink: 0;
+            padding: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 5px 14px rgba(13,49,35,.10);
+            overflow: hidden;
+        }
+
+        .brand-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .brand-name {
+            margin: 0;
+            color: var(--green-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            padding: 48px 20px 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 610px;
+            margin: 0 auto;
+            padding: 38px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(25,70,43,.06);
+        }
+
+        .form-heading {
+            margin-bottom: 27px;
+            text-align: center;
+        }
+
+        .form-heading h2 {
+            margin: 0;
+            color: var(--green-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .form-heading p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FORM FIELDS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px 16px;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #34463b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 44px;
+            padding: 0 13px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid #dce5de;
+            border-radius: 8px;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-control::placeholder {
+            color: #a1aaa4;
+        }
+
+        .form-control:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(32,115,69,.10);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        /* MESSAGE AND BUTTON */
+
+        .register-message {
+            min-height: 20px;
+            margin: 18px 0 12px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .register-message.success {
+            color: #207345;
+        }
+
+        .register-message.error {
+            color: #dc2626;
+        }
+
+        .register-message.info {
+            color: #64748b;
+        }
+
+        .register-button {
+            width: 100%;
+            min-height: 46px;
+            color: #fff;
+            background: var(--green-dark);
+            border: 0;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .register-button:hover {
+            background: #103b2c;
+        }
+
+        .register-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* LINKS */
+
+        .form-links {
+            margin-top: 23px;
+            text-align: center;
+            color: #68756d;
+            font-size: 12px;
+        }
+
+        .form-links a {
+            color: var(--green-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 19px;
+            color: var(--muted) !important;
+            font-weight: 500 !important;
+        }
+
+        /* FOOTER */
+
+        footer {
+            width: 100%;
+            padding: 20px 15px;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+            .header-container {
+                width: calc(100% - 30px);
+                min-height: 78px;
+                padding: 10px 0;
+            }
+
+            .brand-logo {
+                width: 50px;
+                height: 50px;
+                min-width: 50px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+
+            main {
+                padding: 30px 14px 38px;
+                align-items: flex-start;
+            }
+
+            .register-card {
+                padding: 29px 20px;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+
+        <div class="brand-logo">
+            <img src="kantobites-logo.png" alt="KantoBites Logo">
+        </div>
+
+        <div>
+            <h1 class="brand-name">KantoBites</h1>
+            <p class="brand-subtitle">
+                Street Food Products · Organization 3
+            </p>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <section class="register-card">
+
+        <div class="form-heading">
+            <h2>Create Account</h2>
+            <p>Register to start ordering from KantoBites.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input
+                        id="firstName"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter first name"
+                        autocomplete="given-name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input
+                        id="lastName"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter last name"
+                        autocomplete="family-name"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="customerType">Customer Type</label>
+                    <select id="customerType" class="form-control" required>
+                        <option value="">Select customer type</option>
+                        <option value="1">Walk-in Customer</option>
+                        <option value="2">Restaurant</option>
+                        <option value="3">Reseller</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        id="phone"
+                        type="tel"
+                        class="form-control"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="streetAddress">Street / House No.</label>
+                    <input
+                        id="streetAddress"
+                        type="text"
+                        class="form-control"
+                        placeholder="e.g. 123 Rizal St., Blk 4 Lot 5"
+                        autocomplete="address-line1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="barangay">Barangay</label>
+                    <input
+                        id="barangay"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter barangay"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City / Municipality</label>
+                    <input
+                        id="city"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter city or municipality"
+                        autocomplete="address-level2"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="province">Province</label>
+                    <input
+                        id="province"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter province"
+                        autocomplete="address-level1"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="postalCode">Postal Code</label>
+                    <input
+                        id="postalCode"
+                        type="text"
+                        class="form-control"
+                        placeholder="e.g. 1100"
+                        inputmode="numeric"
+                        maxlength="10"
+                        autocomplete="postal-code">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        class="form-control"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        id="confirmPassword"
+                        type="password"
+                        class="form-control"
+                        placeholder="Re-enter password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+            </div>
+
+            <p id="registerMessage"
+               class="register-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <button
+                id="registerButton"
+                type="submit"
+                class="register-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="form-links">
+            Already have an account?
+            <a href="customer-login.html">Sign In</a>
+
+            <br>
+
+            <a href="portal-selection.html" class="back-link">
+                ← Back to Portal Selection
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    KantoBites — Organization 3: Street Food Products
+</footer>
+
+<script>
+const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+const registerForm = document.getElementById("registerForm");
+const registerMessage = document.getElementById("registerMessage");
+const registerButton = document.getElementById("registerButton");
+
+function showMessage(message, type) {
+    registerMessage.textContent = message;
+    registerMessage.className = "register-message " + type;
+}
+
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const customerTypeId = document.getElementById("customerType").value;
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const streetAddress = document.getElementById("streetAddress").value.trim();
+    const barangay = document.getElementById("barangay").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const province = document.getElementById("province").value.trim();
+    const postalCode = document.getElementById("postalCode").value.trim();
+    const address = [streetAddress, barangay, city, province, postalCode]
+        .filter(Boolean)
+        .join(", ");
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!firstName || !lastName || !customerTypeId ||
+        !email || !phone || !streetAddress || !barangay || !city || !province) {
+        showMessage("Please complete all required fields.", "error");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+    }
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Creating Account...";
+
+    showMessage("Creating your account...", "info");
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName,
+                    first_name: firstName,
+                    last_name: lastName,
+                    phone: phone,
+                    address: address,
+                    street_address: streetAddress,
+                    barangay: barangay,
+                    city: city,
+                    province: province,
+                    postal_code: postalCode || null,
+                    customer_type_id: customerTypeId,
+                    account_type: "customer"
+                }
+            }
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.user && data.session) {
+            showMessage(
+                "Account created successfully. You can now continue to the customer portal.",
+                "success"
+            );
+        } else {
+            showMessage(
+                "Registration submitted! Please check your email and confirm your account before signing in.",
+                "success"
+            );
+        }
+
+        registerForm.reset();
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        showMessage(
+            error.message || "Registration failed. Please try again.",
+            "error"
+        );
+
+    } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Account";
+    }
+});
+</script>
+
+</body>
+</html>

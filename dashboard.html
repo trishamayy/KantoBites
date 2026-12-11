@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KantoBites | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* KANTOBITES GLOBAL LOGO STYLE */
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .kb-logo-badge {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 7px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 17px;
+            box-shadow:
+                0 5px 14px rgba(13, 49, 35, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.10);
+            overflow: hidden;
+        }
+
+        .kb-logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .sidebar-brand > span {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .kb-logo-badge {
+                width: 58px;
+                height: 58px;
+                min-width: 58px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<aside class="sidebar">
+
+    <!-- UPDATED KANTOBITES LOGO -->
+    <div class="sidebar-brand">
+        <div class="kb-logo-badge">
+            <img
+                src="kantobites-logo.png"
+                alt="KantoBites Logo"
+                class="kb-logo-image"
+            >
+        </div>
+        <span>KantoBites</span>
+    </div>
+
+    <div class="organization-box">
+        <small>Organization 3</small>
+        <strong>Street Food Products</strong>
+    </div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <nav>
+        <a href="dashboard.html" class="active">
+            <i data-lucide="layout-dashboard"></i> Dashboard
+        </a>
+
+        <a href="products.html">
+            <i data-lucide="package"></i> Products
+        </a>
+
+        <a href="customers.html">
+            <i data-lucide="users"></i> Customer Management
+        </a>
+
+        <a href="orders.html">
+            <i data-lucide="shopping-cart"></i> Sales & Orders
+        </a>
+
+        <a href="payments.html">
+            <i data-lucide="credit-card"></i> Payments
+        </a>
+
+        <a href="inventory.html">
+            <i data-lucide="boxes"></i> Inventory & Stock
+        </a>
+
+        <a href="suppliers.html">
+            <i data-lucide="truck"></i> Suppliers
+        </a>
+
+        <a href="purchases.html">
+            <i data-lucide="clipboard-list"></i> Purchases
+        </a>
+
+        <a href="reports.html">
+            <i data-lucide="chart-no-axes-column"></i> Reports & Monitoring
+        </a>
+
+        <a href="profile.html">
+            <i data-lucide="settings"></i> Admin Profile & Settings
+        </a>
+    </nav>
+
+    <button type="button" id="logoutButton" class="logout-button">
+        <i data-lucide="log-out"></i> Sign Out
+    </button>
+
+</aside>
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+        <div>
+            <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
+            <h1>Dashboard</h1>
+            <p>Welcome to your business workspace.</p>
+        </div>
+
+        <div class="admin-info">
+            <i data-lucide="shield-check"></i>
+            <span>Organization Admin</span>
+        </div>
+    </header>
+
+    <section class="dashboard-content">
+
+        <div class="dashboard-intro">
+            <div>
+                <h2>Business Overview</h2>
+                <p>Monitor your business performance and daily operations.</p>
+            </div>
+
+            <div class="overview-label">
+                <i data-lucide="activity"></i>
+                Live Overview
+            </div>
+        </div>
+
+        <div class="dashboard-cards">
+
+            <article class="dashboard-card">
+                <div class="card-top">
+                    <span>Total Products</span>
+                    <div class="card-icon">
+                        <i data-lucide="package"></i>
+                    </div>
+                </div>
+                <strong id="totalProducts">—</strong>
+                <small>Registered products</small>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-top">
+                    <span>Inventory Items</span>
+                    <div class="card-icon">
+                        <i data-lucide="boxes"></i>
+                    </div>
+                </div>
+                <strong id="inventoryItems">—</strong>
+                <small>Inventory records</small>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-top">
+                    <span>Total Orders</span>
+                    <div class="card-icon">
+                        <i data-lucide="shopping-bag"></i>
+                    </div>
+                </div>
+                <strong id="totalOrders">—</strong>
+                <small>Recorded orders</small>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-top">
+                    <span>Total Customers</span>
+                    <div class="card-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+                <strong id="totalCustomers">—</strong>
+                <small>Registered customers</small>
+            </article>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <section class="dashboard-panel sales-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            Sales Overview
+                        </h2>
+                        <p>Business sales performance</p>
+                    </div>
+                    <span class="panel-tag">Completed Orders</span>
+                </div>
+
+                <div class="chart-placeholder">
+                    <div class="chart-message">
+                        Sales information will appear here.
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            <i data-lucide="trophy"></i>
+                            Best-Selling Products
+                        </h2>
+                        <p>Top-performing products</p>
+                    </div>
+                </div>
+                <div class="empty-state">
+                    Product sales data will appear here.
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            <i data-lucide="receipt"></i>
+                            Recent Orders
+                        </h2>
+                        <p>Latest customer transactions</p>
+                    </div>
+                </div>
+                <div class="empty-state">
+                    No recent orders to display.
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            <i data-lucide="alert-triangle"></i>
+                            Low-Stock Alerts
+                        </h2>
+                        <p>Products that need stock monitoring</p>
+                    </div>
+                </div>
+                <div class="empty-state">
+                    Stock alerts will appear here.
+                </div>
+            </section>
+
+        </div>
+
+        <p id="dashboardMessage"></p>
+
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="dashboard.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
