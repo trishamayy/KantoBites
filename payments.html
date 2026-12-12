@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Payments</title>
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
 
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -18,7 +19,7 @@
         .dashboard-main.payments-page {
             min-width: 0;
             overflow-x: hidden;
-            background: #f6f8f6;
+            background: #faf7f2;
         }
 
         /* SIDEBAR LOGO */
@@ -80,7 +81,7 @@
         }
 
         .payments-page .welcome-label {
-            color: #398456;
+            color: #ea580c;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.3px;
@@ -92,7 +93,7 @@
             font-family: 'Manrope', sans-serif;
             font-size: 29px;
             font-weight: 800;
-            color: #194b31;
+            color: #1c1917;
             letter-spacing: -0.7px;
         }
 
@@ -109,7 +110,7 @@
             gap: 9px;
             flex-shrink: 0;
             background: #f1f7f2;
-            color: #286343;
+            color: #ea580c;
             border: 1px solid #dceade;
             padding: 11px 16px;
             border-radius: 30px;
@@ -152,7 +153,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #244c34;
+            color: #1c1917;
             font-family: 'Manrope', sans-serif;
             font-size: 17px;
             font-weight: 800;
@@ -163,7 +164,7 @@
         .payments-page .module-card h2 i {
             width: 21px;
             height: 21px;
-            color: #328056;
+            color: #ea580c;
             flex-shrink: 0;
         }
 
@@ -182,7 +183,7 @@
 
         .payments-page label {
             display: block;
-            color: #34483b;
+            color: #1c1917;
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 9px;
@@ -199,7 +200,7 @@
             border: 1px solid #dce6df;
             border-radius: 9px;
             background: #fbfdfb;
-            color: #263a2e;
+            color: #1c1917;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             outline: none;
@@ -208,7 +209,7 @@
 
         .payments-page input:focus,
         .payments-page select:focus {
-            border-color: #398261;
+            border-color: #ea580c;
             box-shadow: 0 0 0 3px rgba(57,130,97,.10);
             background: #ffffff;
         }
@@ -242,7 +243,7 @@
             padding: 11px 23px;
             border: none !important;
             border-radius: 9px;
-            background: linear-gradient(110deg, #174d3a, #2f7d5b) !important;
+            background: linear-gradient(110deg, #1c1917, #ea580c) !important;
             color: #ffffff !important;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
@@ -291,7 +292,7 @@
 
         .payments-page th {
             background: #f2f7f3;
-            color: #315b40;
+            color: #1c1917;
             text-align: left;
             padding: 15px 16px;
             font-size: 11px;
@@ -302,7 +303,7 @@
 
         .payments-page td {
             padding: 14px 16px;
-            color: #596b60;
+            color: #ea580c;
             font-size: 12px;
             border-bottom: 1px solid #edf1ee;
             white-space: nowrap;
@@ -318,7 +319,7 @@
 
         .payments-page #loadingMessage,
         .payments-page #outstandingMessage {
-            color: #819087;
+            color: #78716c;
             font-size: 12px;
             line-height: 1.6;
             margin: -9px 0 14px;
@@ -329,7 +330,7 @@
         }
 
         .payments-page .section-description {
-            color: #819087;
+            color: #78716c;
             font-size: 12px;
             margin: -12px 0 17px;
         }
@@ -385,6 +386,20 @@
             .payments-page .primary-button {
                 width: 100%;
             }
+        }
+            /* ADMIN GLOBAL POLISH */
+        tbody tr {
+            transition: background-color .15s ease;
+        }
+        tbody tr:hover {
+            background-color: #f4faf6;
+        }
+        .stat-card, .summary-card, .module-card {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .stat-card:hover, .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
         }
     </style>
 </head>

@@ -1,234 +1,342 @@
 
 const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
 
-const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const form = document.getElementById("customerForm");
-const table = document.getElementById("customerTable");
+const customerForm = document.getElementById("customerForm");
+const customerTable = document.getElementById("customerTable");
 const message = document.getElementById("message");
 const typeSelect = document.getElementById("customerType");
 const cancelButton = document.getElementById("cancelButton");
+const customerName = document.getElementById("customerName");
+const contactNumber = document.getElementById("contactNumber");
+const address = document.getElementById("address");
+const formTitle = document.getElementById("formTitle");
+const saveButton = document.getElementById("saveButton");
+const logoutLink = document.getElementById("logoutLink");
 
 let customerTypes = [];
 let editingId = null;
 
-function showMessage(text, isError = false) {
-  message.textContent = text;
-  message.style.color = isError ? "#b42318" : "#286343";
+function showMessage(text, success = false) {
+    if (!message) return;
+
+    message.textContent = text;
+    message.style.color = success ? "#286044" : "#A93622";
+    message.style.display = "block";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
 }
 
 function getTypeId(type) {
-  return type.customer_type_id ?? type.id;
+    return type?.customer_type_id;
 }
 
 function getTypeName(type) {
-  return type.customer_type_name ??
-    type.type_name ??
-    type.customer_type ??
-    type.type ??
-    type.name ??
-    ("Type " + getTypeId(type));
+    return (
+        type?.customer_type_name ??
+        type?.type_name ??
+        type?.customer_type ??
+        type?.name ??
+        ""
+    );
+}
+
+function findTypeName(typeId) {
+    const found = customerTypes.find(
+        type => String(getTypeId(type)) === String(typeId)
+    );
+
+    return found ? getTypeName(found) : "Unknown";
 }
 
 async function checkSession() {
-  const { data, error } = await client.auth.getSession();
+    const { data, error } = await client.auth.getSession();
 
-  if (error || !data.session) {
-    window.location.href = "index.html";
-    return false;
-  }
+    if (error || !data.session) {
+        window.location.href = "index.html";
+        return false;
+    }
 
-  return true;
+    return true;
 }
 
 async function loadCustomerTypes() {
-  const { data, error } = await client
-    .from("customer_type")
-    .select("*")
-    .order("customer_type_id", { ascending: true });
+    typeSelect.innerHTML =
+        '<option value="">Loading customer types...</option>';
 
-  if (error) {
-    showMessage("Could not load customer types: " + error.message, true);
-    typeSelect.innerHTML = '<option value="">Unable to load types</option>';
-    return false;
-  }
+    const { data, error } = await client
+        .from("customer_type")
+        .select("*")
+        .order("customer_type_id");
 
-  customerTypes = data || [];
-  typeSelect.innerHTML = '<option value="">Select Customer Type</option>';
+    if (error) {
+        typeSelect.innerHTML =
+            '<option value="">Unable to load types</option>';
 
-  customerTypes.forEach(type => {
-    const option = document.createElement("option");
-    option.value = getTypeId(type);
-    option.textContent = getTypeName(type);
-    typeSelect.appendChild(option);
-  });
+        showMessage("Could not load customer types: " + error.message);
+        return false;
+    }
 
-  return true;
-}
+    customerTypes = data || [];
 
-function findTypeName(id) {
-  const type = customerTypes.find(item =>
-    String(getTypeId(item)) === String(id)
-  );
+    const allowedTypes = customerTypes.filter(type => {
+        const name = getTypeName(type).trim().toLowerCase();
+        return name === "restaurant" || name === "reseller";
+    });
 
-  return type ? getTypeName(type) : "Unknown Type";
+    typeSelect.innerHTML =
+        '<option value="">Select Customer Type</option>';
+
+    allowedTypes.forEach(type => {
+        const option = document.createElement("option");
+        option.value = getTypeId(type);
+        option.textContent = getTypeName(type);
+        typeSelect.appendChild(option);
+    });
+
+    return true;
 }
 
 async function loadCustomers() {
-  table.innerHTML = '<tr><td colspan="6">Loading customers...</td></tr>';
+    customerTable.innerHTML =
+        '<tr><td colspan="7">Loading customers...</td></tr>';
 
-  const { data, error } = await client
-    .from("customer")
-    .select("*")
-    .order("customer_id", { ascending: true });
+    const { data, error } = await client
+        .from("customer")
+        .select("*")
+        .order("customer_id");
 
-  if (error) {
-    table.innerHTML = '<tr><td colspan="6">Unable to load customers.</td></tr>';
-    showMessage("Customer loading error: " + error.message, true);
-    return;
-  }
+    if (error) {
+        customerTable.innerHTML =
+            '<tr><td colspan="7">Unable to load customers.</td></tr>';
 
-  if (!data || data.length === 0) {
-    table.innerHTML = '<tr><td colspan="6">No customers found.</td></tr>';
-    return;
-  }
+        showMessage("Could not load customers: " + error.message);
+        return false;
+    }
 
-  table.innerHTML = "";
+    if (!data || data.length === 0) {
+        customerTable.innerHTML =
+            '<tr><td colspan="7">No customers found.</td></tr>';
 
-  data.forEach(customer => {
-    const row = document.createElement("tr");
+        return true;
+    }
 
-    const values = [
-      customer.customer_id,
-      customer.customer_name,
-      findTypeName(customer.customer_type_id),
-      customer.contact_number,
-      customer.address
-    ];
+    customerTable.innerHTML = data.map(customer => `
+        <tr>
+            <td>${escapeHTML(customer.customer_id)}</td>
+            <td>${escapeHTML(customer.customer_name)}</td>
+            <td>${escapeHTML(findTypeName(customer.customer_type_id))}</td>
+            <td>${escapeHTML(customer.email || "")}</td>
+            <td>${escapeHTML(customer.contact_number || "")}</td>
+            <td>${escapeHTML(customer.address || "")}</td>
+            <td>
+                <button type="button"
+                    onclick="editCustomer(${Number(customer.customer_id)})">
+                    Edit
+                </button>
 
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value ?? "—";
-      row.appendChild(cell);
-    });
+                <button type="button"
+                    onclick="deleteCustomer(${Number(customer.customer_id)})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    `).join("");
 
-    const actionCell = document.createElement("td");
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const editButton = document.createElement("button");
-    editButton.textContent = "Edit";
-    editButton.className = "secondary";
-    editButton.addEventListener("click", () => editCustomer(customer));
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-    deleteButton.className = "danger";
-    deleteButton.addEventListener("click", () => deleteCustomer(customer));
-
-    actions.append(editButton, deleteButton);
-    actionCell.appendChild(actions);
-    row.appendChild(actionCell);
-    table.appendChild(row);
-  });
+    return true;
 }
 
-function editCustomer(customer) {
-  editingId = customer.customer_id;
+async function editCustomer(id) {
+    const { data, error } = await client
+        .from("customer")
+        .select("*")
+        .eq("customer_id", id)
+        .single();
 
-  document.getElementById("customerName").value = customer.customer_name || "";
-  typeSelect.value = customer.customer_type_id ?? "";
-  document.getElementById("contactNumber").value = customer.contact_number || "";
-  document.getElementById("address").value = customer.address || "";
+    if (error) {
+        showMessage("Could not load customer: " + error.message);
+        return;
+    }
 
-  document.getElementById("formTitle").textContent = "Edit Customer";
-  document.getElementById("saveButton").textContent = "Update Customer";
-  cancelButton.hidden = false;
+    editingId = id;
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+    customerName.value = data.customer_name || "";
+    typeSelect.value = data.customer_type_id || "";
+    contactNumber.value = data.contact_number || "";
+    address.value = data.address || "";
+
+    formTitle.textContent = "Edit Customer";
+    saveButton.textContent = "Update Customer";
+    cancelButton.hidden = false;
+    cancelButton.style.display = "inline-flex";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function resetForm() {
-  form.reset();
-  editingId = null;
-  document.getElementById("formTitle").textContent = "Add New Customer";
-  document.getElementById("saveButton").textContent = "Save Customer";
-  cancelButton.hidden = true;
+    customerForm.reset();
+    editingId = null;
+
+    formTitle.textContent = "Add New Customer";
+    saveButton.textContent = "Save Customer";
+    cancelButton.hidden = true;
+    cancelButton.style.display = "none";
 }
+
+async function deleteCustomer(id) {
+    if (!confirm("Are you sure you want to delete this customer?")) {
+        return;
+    }
+
+    try {
+        const { data, error } = await client
+            .from("customer")
+            .delete()
+            .eq("customer_id", id)
+            .select("customer_id");
+
+        if (error) {
+            showMessage("Could not delete customer: " + error.message);
+            return;
+        }
+
+        if (!data || data.length === 0) {
+            showMessage(
+                "Customer was not deleted. Check your Supabase DELETE permissions and RLS policies."
+            );
+
+            await loadCustomers();
+            return;
+        }
+
+        if (String(editingId) === String(id)) {
+            resetForm();
+        }
+
+        const refreshed = await loadCustomers();
+
+        if (refreshed) {
+            showMessage("Customer deleted successfully.", true);
+        }
+
+    } catch (error) {
+        showMessage("Delete error: " + error.message);
+        console.error("Delete customer error:", error);
+    }
+}
+
+customerForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const selectedType = customerTypes.find(
+        type => String(getTypeId(type)) === String(typeSelect.value)
+    );
+
+    if (!selectedType) {
+        showMessage("Please select Restaurant or Reseller.");
+        return;
+    }
+
+    const selectedName = getTypeName(selectedType).trim().toLowerCase();
+
+    if (selectedName !== "restaurant" && selectedName !== "reseller") {
+        showMessage("Only Restaurant and Reseller can be selected.");
+        return;
+    }
+
+    const customerData = {
+        customer_name: customerName.value.trim(),
+        customer_type_id: Number(typeSelect.value),
+        contact_number: contactNumber.value.trim() || null,
+        address: address.value.trim() || null
+    };
+
+    if (!customerData.customer_name) {
+        showMessage("Please enter the customer name.");
+        return;
+    }
+
+    saveButton.disabled = true;
+
+    let result;
+
+    try {
+        if (editingId !== null) {
+            result = await client
+                .from("customer")
+                .update(customerData)
+                .eq("customer_id", editingId);
+        } else {
+            result = await client
+                .from("customer")
+                .insert([customerData]);
+        }
+    } catch (error) {
+        saveButton.disabled = false;
+        showMessage("Could not save customer: " + error.message);
+        return;
+    }
+
+    saveButton.disabled = false;
+
+    if (result.error) {
+        showMessage("Could not save customer: " + result.error.message);
+        return;
+    }
+
+    const wasEditing = editingId !== null;
+
+    resetForm();
+
+    const refreshed = await loadCustomers();
+
+    if (refreshed) {
+        showMessage(
+            wasEditing
+                ? "Customer updated successfully."
+                : "Customer added successfully.",
+            true
+        );
+    }
+});
 
 cancelButton.addEventListener("click", resetForm);
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
+if (logoutLink) {
+    logoutLink.addEventListener("click", async event => {
+        event.preventDefault();
 
-  const customerData = {
-    customer_name: document.getElementById("customerName").value.trim(),
-    customer_type_id: Number(typeSelect.value),
-    contact_number: document.getElementById("contactNumber").value.trim(),
-    address: document.getElementById("address").value.trim()
-  };
-
-  if (!customerData.customer_name || !customerData.customer_type_id) {
-    showMessage("Please enter a customer name and select a customer type.", true);
-    return;
-  }
-
-  const saveButton = document.getElementById("saveButton");
-  saveButton.disabled = true;
-  showMessage(editingId ? "Updating customer..." : "Saving customer...");
-
-  const result = editingId
-    ? await client.from("customer").update(customerData).eq("customer_id", editingId)
-    : await client.from("customer").insert([customerData]);
-
-  saveButton.disabled = false;
-
-  if (result.error) {
-    showMessage("Save failed: " + result.error.message, true);
-    return;
-  }
-
-  showMessage(editingId ? "Customer updated successfully." : "Customer added successfully.");
-  resetForm();
-  await loadCustomers();
-});
-
-async function deleteCustomer(customer) {
-  const confirmed = confirm(
-    "Delete " + customer.customer_name + "? This cannot be undone."
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await client
-    .from("customer")
-    .delete()
-    .eq("customer_id", customer.customer_id);
-
-  if (error) {
-    showMessage("Delete failed: " + error.message, true);
-    return;
-  }
-
-  showMessage("Customer deleted successfully.");
-  await loadCustomers();
+        await client.auth.signOut();
+        window.location.href = "index.html";
+    });
 }
 
-document.getElementById("logoutLink").addEventListener("click", async event => {
-  event.preventDefault();
-  await client.auth.signOut();
-  window.location.href = "index.html";
-});
+async function initializePage() {
+    try {
+        const loggedIn = await checkSession();
 
-async function initializeCustomers() {
-  const authenticated = await checkSession();
-  if (!authenticated) return;
+        if (!loggedIn) return;
 
-  const typesLoaded = await loadCustomerTypes();
-  if (!typesLoaded) return;
+        const typesLoaded = await loadCustomerTypes();
 
-  await loadCustomers();
+        if (!typesLoaded) return;
+
+        await loadCustomers();
+
+    } catch (error) {
+        showMessage("Page error: " + error.message);
+        console.error(error);
+    }
 }
 
-initializeCustomers();
+initializePage();

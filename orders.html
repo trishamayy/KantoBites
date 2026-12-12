@@ -5,17 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Sales & Orders</title>
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* =====================================
-           KANTOBITES PROFESSIONAL ORDERS PAGE
-        ===================================== */
-
-        /* SIDEBAR BRAND */
         .sidebar-brand {
             display: flex;
             align-items: center;
@@ -34,8 +30,7 @@
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -71,7 +66,6 @@
             flex-shrink: 0;
         }
 
-        /* MAIN PAGE */
         .orders-page {
             display: flex;
             flex-direction: column;
@@ -87,7 +81,7 @@
         }
 
         .orders-page .dashboard-header h1 {
-            color: #174b32;
+            color: #1c1917;
             margin: 5px 0 8px;
             font-size: 28px;
             font-weight: 800;
@@ -95,7 +89,7 @@
         }
 
         .orders-page .welcome-label {
-            color: #21834e;
+            color: #ea580c;
             font-size: 11px;
             font-weight: 750;
             letter-spacing: 1.2px;
@@ -106,7 +100,6 @@
             font-size: 14px;
         }
 
-        /* CARDS */
         .orders-page .module-card {
             width: 100%;
             min-width: 0;
@@ -132,8 +125,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #eaf5ed;
-            color: #21834e;
+            background: #fff7ed;
+            color: #ea580c;
             flex-shrink: 0;
         }
 
@@ -144,7 +137,7 @@
 
         .orders-page .card-heading h2 {
             margin: 0 0 5px;
-            color: #174b32;
+            color: #1c1917;
             font-size: 18px;
             font-weight: 750;
         }
@@ -156,7 +149,6 @@
             line-height: 1.5;
         }
 
-        /* CREATE ORDER FORM */
         #orderForm {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -171,7 +163,7 @@
         #orderForm label {
             display: block;
             margin-bottom: 9px;
-            color: #344b3d;
+            color: #1c1917;
             font-size: 13px;
             font-weight: 700;
         }
@@ -194,7 +186,7 @@
         #orderForm input:focus,
         #orderForm select:focus {
             outline: none;
-            border-color: #26945b;
+            border-color: #ea580c;
             background: #ffffff;
             box-shadow: 0 0 0 3px rgba(38, 148, 91, .11);
         }
@@ -212,9 +204,9 @@
             justify-content: center;
             gap: 9px;
             padding: 11px 20px;
-            border: 1px solid #21834e;
+            border: 1px solid #ea580c;
             border-radius: 9px;
-            background: #21834e;
+            background: #ea580c;
             color: #ffffff;
             font-family: inherit;
             font-size: 13px;
@@ -224,7 +216,7 @@
         }
 
         .orders-page .primary-button:hover {
-            background: #17683d;
+            background: #ea580c;
             box-shadow: 0 4px 10px rgba(33, 131, 78, .16);
             transform: translateY(-1px);
         }
@@ -237,12 +229,11 @@
         #message {
             min-height: 18px;
             margin: 15px 0 0;
-            color: #405247;
+            color: #1c1917;
             font-size: 13px;
             font-weight: 600;
         }
 
-        /* ORDER HISTORY HEADER */
         .orders-history-heading {
             display: flex;
             align-items: center;
@@ -266,7 +257,7 @@
             border: 1px solid #d8e5da;
             border-radius: 9px;
             background: #f0f6f1;
-            color: #24583a;
+            color: #1c1917;
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
@@ -276,7 +267,7 @@
 
         #refreshButton:hover {
             background: #e4efe6;
-            border-color: #c6dacb;
+            border-color: #ea580c;
         }
 
         #refreshButton i {
@@ -291,7 +282,6 @@
             line-height: 1.5;
         }
 
-        /* TABLE */
         .orders-table-wrap {
             width: 100%;
             overflow-x: auto;
@@ -308,8 +298,8 @@
 
         .orders-table-wrap thead th {
             padding: 15px 16px;
-            background: #edf5ef;
-            color: #24583a;
+            background: #fff7ed;
+            color: #1c1917;
             text-align: left;
             font-size: 12px;
             font-weight: 750;
@@ -320,7 +310,7 @@
         .orders-table-wrap tbody td {
             padding: 15px 16px;
             border-top: 1px solid #edf1ed;
-            color: #46564b;
+            color: #1c1917;
             font-size: 13px;
             vertical-align: middle;
         }
@@ -334,7 +324,7 @@
         }
 
         .orders-table-wrap tbody td:first-child {
-            color: #246a43;
+            color: #ea580c;
             font-weight: 750;
         }
 
@@ -346,14 +336,13 @@
             display: inline-block;
             padding: 6px 10px;
             border-radius: 20px;
-            background: #eaf5ed;
-            color: #24583a;
+            background: #fff7ed;
+            color: #1c1917;
             font-size: 11px;
             font-weight: 700;
             white-space: nowrap;
         }
 
-        /* STATUS CONTROLS */
         #ordersTable select.status-select {
             display: inline-block !important;
             appearance: auto !important;
@@ -366,7 +355,7 @@
             border: 1px solid #d6e2d8 !important;
             border-radius: 8px !important;
             background: #ffffff !important;
-            color: #35473b !important;
+            color: #1c1917 !important;
             font-family: Arial, sans-serif !important;
             font-size: 12px !important;
             visibility: visible !important;
@@ -376,7 +365,7 @@
 
         #ordersTable select.status-select:focus {
             outline: none;
-            border-color: #21834e !important;
+            border-color: #ea580c !important;
             box-shadow: 0 0 0 3px rgba(33, 131, 78, .10);
         }
 
@@ -385,6 +374,7 @@
             opacity: .55 !important;
         }
 
+        /* UPDATE BUTTON - CHILI RED */
         #ordersTable .update-status-button {
             display: inline-flex !important;
             align-items: center;
@@ -393,19 +383,20 @@
             min-height: 39px;
             padding: 8px 12px;
             margin: 3px 0;
-            border: 1px solid #21834e;
+            border: 1px solid #A93622;
             border-radius: 8px;
-            background: #21834e;
+            background: #A93622;
             color: #ffffff;
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: background .2s;
+            transition: background .2s, border-color .2s;
         }
 
         #ordersTable .update-status-button:hover {
-            background: #17683d;
+            background: #8F2D20;
+            border-color: #8F2D20;
         }
 
         #ordersTable .update-status-button:disabled {
@@ -418,7 +409,6 @@
             white-space: nowrap;
         }
 
-        /* RESPONSIVE */
         @media (max-width: 950px) {
             #orderForm {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -464,6 +454,23 @@
             #refreshButton {
                 width: 100%;
             }
+        }
+
+        tbody tr {
+            transition: background-color .15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f4faf6;
+        }
+
+        .stat-card, .summary-card, .module-card {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover, .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
         }
     </style>
 </head>
@@ -521,7 +528,6 @@
 
         <section class="orders-page">
 
-            <!-- CREATE ORDER -->
             <section class="module-card">
 
                 <div class="card-heading">
@@ -573,7 +579,6 @@
 
             </section>
 
-            <!-- ORDER HISTORY -->
             <section class="module-card">
 
                 <div class="orders-history-heading">

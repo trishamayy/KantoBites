@@ -34,7 +34,7 @@ function showMessage(message, isError = false) {
     if (!formMessage) return;
 
     formMessage.textContent = message;
-    formMessage.style.color = isError ? "#dc2626" : "#198754";
+    formMessage.style.color = isError ? "#dc2626" : "#ea580c";
 }
 
 function formatCurrency(amount) {
@@ -77,7 +77,6 @@ async function checkSession() {
             "No active login session. Please log in again.",
             true
         );
-
         return false;
     }
 
@@ -112,36 +111,37 @@ async function verifyAdminSession() {
     return data.user;
 }
 
+/* PAYMENT METHOD FIX */
 function updatePaymentMethod() {
     const selectedOrder = orders.find(
         order => String(order.order_id) === orderSelect.value
     );
 
-    paymentMethod.disabled = false;
-    paymentMethod.value = "";
-
     if (!selectedOrder) {
-        paymentMethodHint.textContent =
-            "Select an order to view its payment method.";
-
+        paymentMethod.value = "";
         paymentMethod.disabled = true;
+
+        paymentMethodHint.textContent =
+            "Select an order to choose a payment method.";
+
         return;
     }
 
     const originalMethod = selectedOrder.payment_method;
     const databaseMethod = getDatabasePaymentMethod(originalMethod);
 
+    paymentMethod.disabled = false;
+
     if (databaseMethod) {
         paymentMethod.value = databaseMethod;
-        paymentMethod.disabled = true;
 
         paymentMethodHint.textContent =
-            `Customer selected: ${originalMethod}. Payment records use ${databaseMethod}.`;
+            `Customer selected: ${originalMethod}. You may change the payment method if necessary.`;
     } else {
-        paymentMethod.disabled = false;
+        paymentMethod.value = "";
 
         paymentMethodHint.textContent =
-            "This older order has no recorded checkout method. Select the method actually used.";
+            "Select the payment method actually used by the customer.";
     }
 }
 
@@ -237,7 +237,6 @@ async function loadOutstandingBalances() {
         if (outstandingOrders.length === 0) {
             outstandingMessage.textContent =
                 "No outstanding balances found. All eligible orders are fully paid.";
-
             return;
         }
 
@@ -360,9 +359,7 @@ paymentForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    const method =
-        getDatabasePaymentMethod(selectedOrder.payment_method) ||
-        paymentMethod.value;
+    const method = paymentMethod.value;
 
     if (!["Cash", "GCash"].includes(method)) {
         showMessage("Please select a valid payment method.", true);
@@ -474,7 +471,12 @@ paymentForm.addEventListener("submit", async function (event) {
 
     } finally {
         submitButton.disabled = false;
-        submitButton.textContent = "Save Payment";
+        submitButton.innerHTML =
+            '<i data-lucide="save"></i> Save Payment';
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
     }
 });
 

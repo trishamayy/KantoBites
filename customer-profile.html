@@ -15,16 +15,18 @@
 
     <style>
         :root {
-            --green-dark: #174d3a;
-            --green: #207345;
-            --green-light: #eaf5ed;
-            --text: #25342b;
-            --muted: #819087;
+            --green-dark: #1c1917;
+            --green: #ea580c;
+            --green-light: #fff7ed;
+            --text: #1c1917;
+            --muted: #78716c;
             --border: #e3ebe6;
-            --background: #f1f6f2;
-            --orange: #f29a38;
+            --background: #faf7f2;
             --white: #ffffff;
             --danger: #b42318;
+            --nav-bg: #292524;
+            --nav-active: #A93622;
+            --nav-hover: #48413D;
         }
 
         * {
@@ -33,9 +35,7 @@
             padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             min-height: 100vh;
@@ -47,22 +47,15 @@
             font-family: 'DM Sans', sans-serif;
         }
 
-        h1, h2, h3 {
-            font-family: 'Manrope', sans-serif;
-        }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
 
         a {
             color: inherit;
             text-decoration: none;
         }
 
-        button, input, select, textarea {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
 
         /* HEADER */
 
@@ -156,62 +149,81 @@
 
         .main-nav {
             width: 100%;
-            background: var(--green-dark);
+            background: var(--nav-bg) !important;
         }
 
         .nav-container {
             width: 100%;
-            max-width: 1280px;
-            min-height: 52px;
+            max-width: 1200px;
+            min-height: 60px;
             margin: 0 auto;
-            padding: 0 35px;
+            padding: 9px 24px;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            align-items: stretch;
+            align-items: center;
+            justify-items: center;
+            column-gap: 12px;
         }
 
         .nav-link {
             position: relative;
+            width: 100%;
+            max-width: 180px;
             min-width: 0;
-            min-height: 52px;
-            padding: 8px 10px;
-            display: flex;
+            min-height: 42px;
+            padding: 10px 8px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            color: #ffffff;
+            gap: 9px;
+            color: #E7E5E4 !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 999px !important;
             font-size: 13px;
             font-weight: 600;
             white-space: nowrap;
-            transition: .2s ease;
+            transition: background-color .2s ease, color .2s ease;
         }
 
+        .nav-link i,
         .nav-link svg {
-            width: 16px;
-            height: 16px;
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
+            color: currentColor !important;
+            stroke: currentColor;
+            stroke-width: 2;
         }
 
         .nav-link:hover {
-            color: #c8f0d4;
+            color: #FFFFFF !important;
+            background: var(--nav-hover) !important;
         }
 
-        .nav-link.active {
-            color: #ffffff;
+        .nav-link.active,
+        .nav-link[aria-current="page"] {
+            color: #FFFFFF !important;
+            background: var(--nav-active) !important;
+            font-weight: 800;
         }
 
-        .nav-link.active::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 15%;
-            right: 15%;
-            height: 3px;
-            border-radius: 4px 4px 0 0;
-            background: var(--orange);
+        .cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: var(--nav-active);
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
         }
 
-        /* MAIN CONTENT */
+        /* MAIN */
 
         .page-main {
             width: 100%;
@@ -222,9 +234,7 @@
             flex: 1;
         }
 
-        .page-heading {
-            margin-bottom: 24px;
-        }
+        .page-heading { margin-bottom: 24px; }
 
         .eyebrow {
             color: var(--green);
@@ -319,10 +329,6 @@
             flex-direction: column;
         }
 
-        .field.full {
-            grid-column: 1 / -1;
-        }
-
         .field label {
             margin-bottom: 8px;
             color: #35443a;
@@ -331,7 +337,6 @@
         }
 
         .field input,
-        .field select,
         .field textarea {
             display: block;
             width: 100%;
@@ -348,7 +353,6 @@
         }
 
         .field input:focus,
-        .field select:focus,
         .field textarea:focus {
             outline: none;
             border-color: var(--green);
@@ -364,11 +368,13 @@
         .field textarea {
             height: 45px;
             min-height: 45px;
-            resize: vertical;
+            max-height: 45px;
+            resize: none;
+            overflow-y: auto;
             line-height: 1.5;
         }
 
-        /* BUTTONS AND MESSAGES */
+        /* BUTTONS */
 
         .form-actions {
             display: flex;
@@ -385,16 +391,14 @@
             gap: 8px;
             border: none;
             border-radius: 8px;
-            background: var(--green);
+            background: #A93622;
             color: #ffffff;
             font-size: 13px;
             font-weight: 700;
             transition: .2s ease;
         }
 
-        .save-btn:hover {
-            background: var(--green-dark);
-        }
+        .save-btn:hover { background: #8F2D20; }
 
         .save-btn:disabled {
             opacity: .6;
@@ -412,21 +416,10 @@
             line-height: 1.6;
         }
 
-        #message:empty {
-            display: none;
-        }
-
-        .success {
-            color: #237747;
-        }
-
-        .error {
-            color: var(--danger);
-        }
-
-        .loading {
-            color: var(--muted);
-        }
+        #message:empty { display: none; }
+        .success { color: #ea580c; }
+        .error { color: var(--danger); }
+        .loading { color: var(--muted); }
 
         /* FOOTER */
 
@@ -441,73 +434,59 @@
             font-size: 12px;
         }
 
-        /* TABLET */
+        /* RESPONSIVE */
 
-        @media (max-width: 760px) {
-            .header-container {
-                padding: 12px 20px;
-            }
-
+        @media (max-width: 1000px) {
             .nav-container {
-                padding: 0 12px;
+                column-gap: 7px;
+                padding: 9px 14px;
             }
 
             .nav-link {
-                gap: 5px;
-                font-size: 11px;
-            }
-
-            .nav-link svg {
-                width: 14px;
-                height: 14px;
-            }
-
-            .page-main {
-                padding: 26px 20px 32px;
-            }
-
-            .profile-card {
-                padding: 22px;
+                padding: 9px 6px;
+                font-size: 12px;
+                gap: 7px;
             }
         }
 
-        /* MOBILE */
+        @media (max-width: 760px) {
+            .header-container { padding: 12px 20px; }
+            .page-main { padding: 26px 20px 32px; }
+            .profile-card { padding: 22px; }
+        }
 
-        @media (max-width: 600px) {
-            .form-grid {
-                grid-template-columns: minmax(0, 1fr);
+        @media (max-width: 700px) {
+            .main-nav {
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scrollbar-width: none;
             }
 
-            .field.full {
-                grid-column: auto;
-            }
+            .main-nav::-webkit-scrollbar { display: none; }
 
-            .page-main {
-                padding: 22px 15px 28px;
-            }
-
-            .profile-card {
-                padding: 18px;
-            }
-
-            .page-title {
-                font-size: 24px;
-            }
-
-            .profile-name {
-                font-size: 18px;
+            .nav-container {
+                display: flex;
+                width: max-content;
+                min-width: 100%;
+                justify-content: flex-start;
+                padding: 9px 14px;
+                gap: 10px;
             }
 
             .nav-link {
-                flex-direction: column;
-                gap: 3px;
-                font-size: 10px;
+                width: auto;
+                max-width: none;
+                min-width: max-content;
+                min-height: 40px;
+                padding: 9px 13px;
+                font-size: 12px;
             }
 
-            .nav-link svg {
-                width: 15px;
-                height: 15px;
-            }
+            .form-grid { grid-template-columns: minmax(0, 1fr); }
+            .page-main { padding: 22px 15px 28px; }
+            .profile-card { padding: 18px; }
+            .page-title { font-size: 24px; }
+            .profile-name { font-size: 18px; }
         }
 
         @media (max-width: 420px) {
@@ -521,17 +500,9 @@
                 height: 42px;
             }
 
-            .brand {
-                gap: 8px;
-            }
-
-            .brand-name {
-                font-size: 18px;
-            }
-
-            .brand-subtitle {
-                font-size: 9px;
-            }
+            .brand { gap: 8px; }
+            .brand-name { font-size: 18px; }
+            .brand-subtitle { font-size: 9px; }
 
             .signout-btn {
                 padding: 8px 11px;
@@ -539,18 +510,24 @@
             }
 
             .nav-container {
-                padding: 0 5px;
+                padding: 9px 10px;
+                gap: 6px;
             }
 
             .nav-link {
-                padding: 7px 2px;
-                white-space: normal;
-                text-align: center;
+                min-height: 39px;
+                padding: 8px 11px;
+                font-size: 11px;
+                gap: 6px;
             }
 
-            .profile-top {
-                gap: 12px;
+            .nav-link i,
+            .nav-link svg {
+                width: 15px;
+                height: 15px;
             }
+
+            .profile-top { gap: 12px; }
 
             .avatar {
                 width: 54px;
@@ -609,6 +586,7 @@
                 <a href="shopping-cart.html" class="nav-link">
                     <i data-lucide="shopping-cart"></i>
                     <span>My Cart</span>
+                    <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
                 </a>
 
                 <a href="my-orders.html" class="nav-link">
@@ -616,7 +594,7 @@
                     <span>My Orders</span>
                 </a>
 
-                <a href="customer-profile.html" class="nav-link active">
+                <a href="customer-profile.html" class="nav-link active" aria-current="page">
                     <i data-lucide="user-round"></i>
                     <span>My Profile</span>
                 </a>
@@ -655,7 +633,7 @@
 
                 <div class="form-grid">
 
-                    <div class="field full">
+                    <div class="field">
                         <label for="customerName">Full Name</label>
                         <input
                             id="customerName"
@@ -667,11 +645,7 @@
 
                     <div class="field">
                         <label for="email">Email Address</label>
-                        <input
-                            id="email"
-                            type="email"
-                            disabled
-                        >
+                        <input id="email" type="email" disabled>
                     </div>
 
                     <div class="field">
@@ -683,16 +657,7 @@
                         >
                     </div>
 
-                    <div class="field full">
-                        <label for="customerType">Customer Type</label>
-                        <select id="customerType" required>
-                            <option value="1">Walk-in Customer</option>
-                            <option value="2">Restaurant</option>
-                            <option value="3">Reseller</option>
-                        </select>
-                    </div>
-
-                    <div class="field full">
+                    <div class="field">
                         <label for="address">Address</label>
                         <textarea
                             id="address"
@@ -742,14 +707,29 @@
         const saveBtn = document.getElementById("saveBtn");
         const signOutBtn = document.getElementById("signOutBtn");
 
+        const customerNameInput = document.getElementById("customerName");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const addressInput = document.getElementById("address");
+        const displayName = document.getElementById("displayName");
+        const avatar = document.getElementById("avatar");
+
         function showMessage(text, type) {
             message.textContent = text;
             message.className = type;
         }
 
-        /* LOAD CUSTOMER PROFILE */
+        function updateProfileHeading(name) {
+            const safeName = name || "KantoBites Customer";
+
+            displayName.textContent = safeName;
+            avatar.textContent = safeName.trim().charAt(0).toUpperCase() || "K";
+        }
+
+        /* LOAD LOGGED-IN CUSTOMER PROFILE */
 
         async function loadProfile() {
+            currentCustomerId = null;
             showMessage("Loading your profile...", "loading");
 
             try {
@@ -763,17 +743,15 @@
 
                 const user = userData.user;
 
-                document.getElementById("email").value =
-                    user.email || "";
-
                 const { data: customer, error } = await client
                     .from("customer")
                     .select(`
                         customer_id,
                         customer_name,
-                        customer_type_id,
+                        email,
                         contact_number,
-                        address
+                        address,
+                        user_id
                     `)
                     .eq("user_id", user.id)
                     .maybeSingle();
@@ -781,8 +759,7 @@
                 if (error) {
                     console.error("Profile loading error:", error);
 
-                    document.getElementById("displayName").textContent =
-                        "Profile unavailable";
+                    updateProfileHeading("Profile unavailable");
 
                     showMessage(
                         "Unable to load your profile: " + error.message,
@@ -793,11 +770,12 @@
                 }
 
                 if (!customer) {
-                    document.getElementById("displayName").textContent =
-                        "Profile not linked";
+                    updateProfileHeading("Profile not linked");
+
+                    emailInput.value = user.email || "";
 
                     showMessage(
-                        "No customer profile is linked to this signed-in account. Please check your customer account.",
+                        "No customer profile is linked to this signed-in account. Please contact the administrator.",
                         "error"
                     );
 
@@ -806,26 +784,19 @@
 
                 currentCustomerId = customer.customer_id;
 
-                document.getElementById("customerName").value =
+                customerNameInput.value =
                     customer.customer_name || "";
 
-                document.getElementById("phone").value =
+                emailInput.value =
+                    customer.email || user.email || "";
+
+                phoneInput.value =
                     customer.contact_number || "";
 
-                document.getElementById("address").value =
+                addressInput.value =
                     customer.address || "";
 
-                document.getElementById("customerType").value =
-                    String(customer.customer_type_id || 1);
-
-                document.getElementById("displayName").textContent =
-                    customer.customer_name || "KantoBites Customer";
-
-                document.getElementById("avatar").textContent =
-                    (customer.customer_name || "K")
-                        .trim()
-                        .charAt(0)
-                        .toUpperCase();
+                updateProfileHeading(customer.customer_name);
 
                 showMessage("", "");
 
@@ -853,21 +824,9 @@
             }
 
             const updatedProfile = {
-                customer_name: document
-                    .getElementById("customerName")
-                    .value.trim(),
-
-                contact_number: document
-                    .getElementById("phone")
-                    .value.trim() || null,
-
-                address: document
-                    .getElementById("address")
-                    .value.trim() || null,
-
-                customer_type_id: Number(
-                    document.getElementById("customerType").value
-                )
+                customer_name: customerNameInput.value.trim(),
+                contact_number: phoneInput.value.trim() || null,
+                address: addressInput.value.trim() || null
             };
 
             if (!updatedProfile.customer_name) {
@@ -887,6 +846,8 @@
                     .maybeSingle();
 
                 if (error) {
+                    console.error("Profile update error:", error);
+
                     showMessage(
                         "Unable to save changes: " + error.message,
                         "error"
@@ -902,14 +863,7 @@
                     return;
                 }
 
-                document.getElementById("displayName").textContent =
-                    updatedProfile.customer_name;
-
-                document.getElementById("avatar").textContent =
-                    updatedProfile.customer_name
-                        .trim()
-                        .charAt(0)
-                        .toUpperCase();
+                updateProfileHeading(updatedProfile.customer_name);
 
                 showMessage(
                     "Profile updated successfully!",
@@ -928,6 +882,8 @@
                 saveBtn.disabled = false;
                 saveBtn.querySelector("span").textContent =
                     "Save Changes";
+
+                lucide.createIcons();
             }
         });
 
@@ -968,10 +924,35 @@
             }
         });
 
-        /* INITIALIZE PAGE */
+        /* INITIALIZE */
 
         lucide.createIcons();
         loadProfile();
+
+        /* UPDATE CART BADGE */
+
+        (function updateCartBadge() {
+            const badge = document.getElementById("cartBadge");
+            if (!badge) return;
+
+            try {
+                const cart = JSON.parse(
+                    localStorage.getItem("kantobites_cart") || "[]"
+                );
+
+                const count = cart.reduce(
+                    (sum, item) => sum + (Number(item.quantity) || 1),
+                    0
+                );
+
+                badge.textContent = count;
+                badge.style.display =
+                    count > 0 ? "inline-flex" : "none";
+
+            } catch (error) {
+                badge.style.display = "none";
+            }
+        })();
     </script>
 
 </body>

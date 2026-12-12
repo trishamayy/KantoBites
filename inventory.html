@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Inventory</title>
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
 
     <link rel="stylesheet" href="style.css">
 
@@ -12,14 +13,12 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* =====================================
-           INVENTORY PAGE
-        ===================================== */
+        /* INVENTORY PAGE */
 
         .inventory-page {
             min-width: 0;
             overflow-x: hidden;
-            background: #f6f8f6;
+            background: #faf7f2;
         }
 
         /* SIDEBAR LOGO */
@@ -42,9 +41,8 @@
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow:
-                0 5px 14px rgba(13,49,35,.18),
-                inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18),
+                        inset 0 1px 0 rgba(255,255,255,.10);
             overflow: hidden;
         }
 
@@ -81,7 +79,7 @@
         }
 
         .inventory-page .welcome-label {
-            color: #398456;
+            color: #ea580c;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.3px;
@@ -90,7 +88,7 @@
 
         .inventory-page .dashboard-header h1 {
             margin: 0 0 7px;
-            color: #194b31;
+            color: #1c1917;
             font-family: 'Manrope', sans-serif;
             font-size: 29px;
             font-weight: 800;
@@ -111,7 +109,7 @@
             flex-shrink: 0;
             padding: 11px 16px;
             background: #f1f7f2;
-            color: #286343;
+            color: #ea580c;
             border: 1px solid #dceade;
             border-radius: 30px;
             font-size: 12px;
@@ -166,7 +164,7 @@
         }
 
         .inventory-page .inventory-card-label {
-            color: #718078;
+            color: #78716c;
             font-size: 12px;
             font-weight: 700;
             line-height: 1.5;
@@ -181,7 +179,7 @@
             flex-shrink: 0;
             border-radius: 12px;
             background: #eaf4ed;
-            color: #247447;
+            color: #ea580c;
         }
 
         .inventory-page .inventory-card-icon svg {
@@ -190,7 +188,7 @@
         }
 
         .inventory-page .inventory-card h2 {
-            color: #183d2a;
+            color: #1c1917;
             font-family: 'Manrope', sans-serif;
             font-size: 29px;
             font-weight: 800;
@@ -221,14 +219,14 @@
 
         .inventory-page .panel-heading h2 {
             margin: 0;
-            color: #244c34;
+            color: #1c1917;
             font-family: 'Manrope', sans-serif;
             font-size: 18px;
             font-weight: 800;
         }
 
         .inventory-page #message {
-            color: #819087;
+            color: #78716c;
             font-size: 12px;
             line-height: 1.6;
             margin: 0 0 14px;
@@ -253,7 +251,7 @@
 
         .inventory-page th {
             background: #f2f7f3;
-            color: #315b40;
+            color: #1c1917;
             font-size: 11px;
             font-weight: 800;
             text-align: left;
@@ -265,7 +263,7 @@
         .inventory-page td {
             padding: 15px 16px;
             border-bottom: 1px solid #edf1ee;
-            color: #596b60;
+            color: #ea580c;
             font-size: 12px;
             white-space: nowrap;
         }
@@ -278,7 +276,7 @@
             background: #f8fbf8;
         }
 
-        /* REFRESH BUTTON */
+        /* REFRESH INVENTORY BUTTON */
 
         .inventory-page #refreshButton {
             display: inline-flex;
@@ -288,7 +286,7 @@
             min-height: 43px;
             margin-top: 20px;
             padding: 11px 18px;
-            background: linear-gradient(110deg, #174d3a, #2f7d5b);
+            background: #A93622;
             color: #ffffff;
             border: none;
             border-radius: 9px;
@@ -300,8 +298,10 @@
         }
 
         .inventory-page #refreshButton:hover {
+            background: #8F2D20;
+            color: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 5px 13px rgba(23,77,58,.16);
+            box-shadow: 0 5px 13px rgba(169,54,34,.18);
         }
 
         .inventory-page #refreshButton:active {
@@ -311,6 +311,7 @@
         .inventory-page #refreshButton svg {
             width: 16px;
             height: 16px;
+            color: #ffffff;
         }
 
         /* RESPONSIVE */
@@ -375,6 +376,28 @@
             .inventory-page #refreshButton {
                 width: 100%;
             }
+        }
+
+        /* ADMIN GLOBAL POLISH */
+
+        tbody tr {
+            transition: background-color .15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f4faf6;
+        }
+
+        .stat-card,
+        .summary-card,
+        .module-card {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover,
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(23,77,58,.08);
         }
     </style>
 </head>

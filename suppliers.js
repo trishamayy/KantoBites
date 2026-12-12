@@ -24,7 +24,7 @@ let suppliers = [];
 
 function showMessage(message, isError = false) {
     formMessage.textContent = message;
-    formMessage.style.color = isError ? "#dc2626" : "#198754";
+    formMessage.style.color = isError ? "#dc2626" : "#ea580c";
 }
 
 async function checkSession() {

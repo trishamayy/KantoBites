@@ -1,16 +1,31 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800&display=swap');
 
+/* =========================================
+   KANTOBITES PORTAL DESIGN SYSTEM
+   CHILI RED + BURNT ORANGE
+   ========================================= */
+
 :root {
     color-scheme: light;
-    --green-dark: #174d35;
-    --green: #207345;
-    --green-pale: #edf5ef;
-    --orange: #e97832;
-    --text: #26352c;
-    --muted: #718078;
-    --line: #e4ebe5;
-    --white: #fff;
+
+    --primary: #A93622;
+    --primary-dark: #8F2D20;
+    --primary-light: #FFF0EB;
+    --accent: #C65A32;
+
+    --text: #292524;
+    --muted: #78716c;
+    --line: #E7E0D6;
+    --white: #FFFFFF;
+    --page-bg: #FAF7F2;
+
+    --green-dark: var(--primary-dark);
+    --green: var(--primary);
+    --green-pale: var(--primary-light);
+    --orange: var(--accent);
+    --chili-red: var(--primary);
+    --chili-dark: var(--primary-dark);
 }
 
 * {
@@ -26,8 +41,8 @@ body {
     margin: 0;
     color: var(--text);
     background:
-        radial-gradient(ellipse at 50% 0, #eaf5ed 0, transparent 48%),
-        #f5f7f5;
+        radial-gradient(ellipse at 50% 0, #FFF0EB 0, transparent 48%),
+        var(--page-bg);
     font-family: 'Instrument Sans', sans-serif;
 }
 
@@ -43,6 +58,8 @@ a {
     padding: 25px 24px 20px;
 }
 
+/* HEADER AND LOGO */
+
 .portal-header {
     display: flex;
     flex-direction: column;
@@ -54,21 +71,25 @@ a {
     display: block;
     width: 82px;
     height: 68px;
-    padding: 8px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--white);
-    box-shadow: 0 6px 18px rgba(27, 62, 42, .06);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
     object-fit: contain;
+    object-position: center;
 }
 
 .business-name {
     margin: 0;
-    color: var(--green-dark);
+    color: var(--chili-dark);
     font-family: 'Mulish', sans-serif;
     font-size: 21px;
     font-weight: 800;
 }
+
+/* WELCOME CONTENT */
 
 .portal-content {
     width: min(100%, 960px);
@@ -84,7 +105,7 @@ a {
 .eyebrow,
 .card-label {
     margin: 0;
-    color: var(--green);
+    color: var(--chili-red);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.3px;
@@ -92,7 +113,7 @@ a {
 
 .welcome-copy h1 {
     margin: 12px 0 9px;
-    color: var(--green-dark);
+    color: var(--chili-dark);
     font-family: 'Mulish', sans-serif;
     font-size: clamp(30px, 5vw, 41px);
     font-weight: 800;
@@ -105,6 +126,8 @@ a {
     color: var(--muted);
     font-size: 15px;
 }
+
+/* PORTAL CARDS */
 
 .portal-options {
     display: grid;
@@ -122,15 +145,17 @@ a {
     border: 1px solid var(--line);
     border-radius: 15px;
     background: var(--white);
-    box-shadow: 0 8px 26px rgba(27, 62, 42, .055);
+    box-shadow: 0 8px 26px rgba(143, 45, 32, .055);
     transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .portal-card:hover {
     transform: translateY(-3px);
-    border-color: #c7d8cd;
-    box-shadow: 0 14px 32px rgba(27, 62, 42, .09);
+    border-color: var(--chili-red);
+    box-shadow: 0 14px 32px rgba(143, 45, 32, .09);
 }
+
+/* PORTAL ICONS */
 
 .portal-icon {
     display: grid;
@@ -146,19 +171,17 @@ a {
     height: 30px;
 }
 
-.customer-icon {
-    color: var(--green);
-    background: var(--green-pale);
+.customer-icon,
+.admin-icon {
+    color: var(--chili-red);
+    background: var(--primary-light);
 }
 
-.admin-icon {
-    color: #b95820;
-    background: #fff2e9;
-}
+/* CARD TEXT */
 
 .portal-card h2 {
     margin: 8px 0 10px;
-    color: var(--green-dark);
+    color: var(--chili-dark);
     font-family: 'Mulish', sans-serif;
     font-size: 22px;
     font-weight: 800;
@@ -172,6 +195,8 @@ a {
     line-height: 1.65;
 }
 
+/* BUTTONS */
+
 .portal-button {
     display: flex;
     width: 100%;
@@ -184,30 +209,30 @@ a {
     border: 0;
     border-radius: 8px;
     color: var(--white);
+    background: var(--chili-red);
     font-size: 14px;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
-    transition: filter .15s ease;
+    transition: filter .15s ease, background .15s ease;
 }
 
 .portal-button:hover {
-    filter: brightness(.94);
+    background: var(--chili-dark);
 }
 
 .portal-button:focus-visible,
 .register-prompt a:focus-visible {
-    outline: 3px solid #e97832;
+    outline: 3px solid #D77B68;
     outline-offset: 3px;
 }
 
-.customer-button {
-    background: var(--green);
+.customer-button,
+.admin-button {
+    background: var(--chili-red);
 }
 
-.admin-button {
-    background: var(--orange);
-}
+/* REGISTER AND ADMIN NOTE */
 
 .register-prompt,
 .admin-note {
@@ -221,22 +246,27 @@ a {
 
 .register-prompt a {
     margin-left: 3px;
-    color: var(--green);
+    color: var(--chili-red);
     font-weight: 700;
     text-decoration: none;
 }
 
 .register-prompt a:hover {
+    color: var(--chili-dark);
     text-decoration: underline;
 }
+
+/* FOOTER */
 
 .portal-footer {
     width: 100%;
     padding-top: 12px;
-    color: #89958c;
+    color: #89958C;
     font-size: 11px;
     text-align: center;
 }
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 620px) {
     .portal-page {
@@ -266,6 +296,8 @@ a {
     }
 }
 
+/* SHORT SCREENS */
+
 @media (max-height: 700px) and (min-width: 621px) {
     .portal-content {
         padding-top: 24px;
@@ -276,6 +308,8 @@ a {
         min-height: 320px;
     }
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     *,

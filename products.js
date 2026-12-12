@@ -20,7 +20,7 @@ function showMessage(text, isError = false) {
     if (!message) return;
 
     message.textContent = text;
-    message.style.color = isError ? "#b42318" : "#286343";
+    message.style.color = isError ? "#b42318" : "#ea580c";
 }
 
 function showTableMessage(text) {

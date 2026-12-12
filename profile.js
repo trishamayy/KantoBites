@@ -25,12 +25,12 @@ const logoutLink = document.getElementById("logoutLink");
 // DISPLAY MESSAGE
 function showProfileMessage(message, isError = false) {
     profileMessage.textContent = message;
-    profileMessage.style.color = isError ? "#b42318" : "#198754";
+    profileMessage.style.color = isError ? "#b42318" : "#ea580c";
 }
 
 function showPasswordMessage(message, isError = false) {
     passwordMessage.textContent = message;
-    passwordMessage.style.color = isError ? "#b42318" : "#198754";
+    passwordMessage.style.color = isError ? "#b42318" : "#ea580c";
 }
 
 // CHECK AUTHENTICATED ADMIN

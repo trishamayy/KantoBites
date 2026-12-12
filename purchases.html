@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Purchases</title>
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -140,7 +141,7 @@
 
         .purchases-page .dashboard-header h1 {
             margin-bottom: 7px;
-            color: #183d2a;
+            color: #1c1917;
             font-size: 27px;
             font-weight: 800;
             line-height: 1.3;
@@ -188,7 +189,7 @@
         .purchases-page .form-card h2,
         .purchases-page .table-card h2 {
             margin: 0 0 8px;
-            color: #183d2a;
+            color: #1c1917;
             font-size: 20px;
             font-weight: 700;
             line-height: 1.4;
@@ -219,7 +220,7 @@
 
         .purchases-page label {
             display: block;
-            color: #344d3d;
+            color: #1c1917;
             font-size: 13px;
             font-weight: 600;
             line-height: 1.5;
@@ -236,7 +237,7 @@
             border: 1px solid #d9e2dc;
             border-radius: 8px;
             background: #ffffff;
-            color: #263b2e;
+            color: #1c1917;
             font-family: inherit;
             font-size: 14px;
             line-height: 1.5;
@@ -250,7 +251,7 @@
 
         .purchases-page input:focus,
         .purchases-page select:focus {
-            border-color: #328052;
+            border-color: #ea580c;
             box-shadow: 0 0 0 3px rgba(50,128,82,.10);
         }
 
@@ -262,9 +263,9 @@
             justify-content: center;
             gap: 8px;
             padding: 11px 18px;
-            background: #216b42;
+            background: #ea580c;
             color: #ffffff;
-            border: 1px solid #216b42;
+            border: 1px solid #ea580c;
             border-radius: 8px;
             font-family: inherit;
             font-size: 13px;
@@ -274,8 +275,8 @@
         }
 
         .purchases-page #submitButton:hover {
-            background: #185735;
-            border-color: #185735;
+            background: #1c1917;
+            border-color: #1c1917;
         }
 
         .purchases-page #submitButton:disabled {
@@ -321,13 +322,13 @@
         }
 
         .purchases-page thead {
-            background: #f1f6f2;
+            background: #faf7f2;
         }
 
         .purchases-page th {
             padding: 15px 15px;
-            background: #f1f6f2;
-            color: #345744;
+            background: #faf7f2;
+            color: #1c1917;
             text-align: left;
             font-size: 12px;
             font-weight: 700;
@@ -357,9 +358,9 @@
         .purchases-page .verify-button {
             min-height: 34px;
             padding: 8px 12px;
-            border: 1px solid #216b42;
+            border: 1px solid #ea580c;
             border-radius: 6px;
-            background: #216b42;
+            background: #ea580c;
             color: #ffffff;
             font-size: 12px;
             font-weight: 600;
@@ -368,7 +369,7 @@
         }
 
         .purchases-page .verify-button:hover {
-            background: #185735;
+            background: #1c1917;
         }
 
         .purchases-page .verify-button:disabled {
@@ -436,6 +437,20 @@
             .purchases-page #submitButton {
                 width: 100%;
             }
+        }
+            /* ADMIN GLOBAL POLISH */
+        tbody tr {
+            transition: background-color .15s ease;
+        }
+        tbody tr:hover {
+            background-color: #f4faf6;
+        }
+        .stat-card, .summary-card, .module-card {
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .stat-card:hover, .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
         }
     </style>
 </head>

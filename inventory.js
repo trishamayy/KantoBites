@@ -79,7 +79,7 @@ function showFilterNotice() {
     const link = document.createElement("a");
     link.href = "inventory.html";
     link.textContent = "View all inventory";
-    link.style.color = "#207345";
+    link.style.color = "#ea580c";
     link.style.fontWeight = "bold";
 
     notice.appendChild(link);

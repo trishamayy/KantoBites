@@ -23,7 +23,7 @@ let products = [];
 
 function showMessage(message, isError = false) {
     formMessage.textContent = message;
-    formMessage.style.color = isError ? "#dc2626" : "#198754";
+    formMessage.style.color = isError ? "#dc2626" : "#ea580c";
 }
 
 function formatCurrency(amount) {

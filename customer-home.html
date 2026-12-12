@@ -13,20 +13,22 @@
 
     <style>
         :root {
-            --green-dark: #174d35;
-            --green: #207345;
-            --green-light: #eaf5ed;
-            --orange: #f29a38;
-            --text: #25342b;
-            --muted: #758279;
-            --background: #f5f7f5;
-            --border: #e5ebe6;
+            --green-dark: #8F2D20;
+            --green: #A93622;
+            --green-light: #FBE9DF;
+            --orange: #C65A32;
+            --text: #292524;
+            --muted: #78716c;
+            --background: #FAF7F2;
+            --border: #E7E0D6;
             --content-width: 1280px;
+
+            --nav-bg: #292524;
+            --nav-active: #A93622;
+            --nav-hover: #48413D;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         html {
             scroll-behavior: smooth;
@@ -44,17 +46,9 @@
             font-family: 'Instrument Sans', sans-serif;
         }
 
-        a {
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-        .heading {
-            font-family: 'Mulish', sans-serif;
-        }
+        a { text-decoration: none; }
+        button { font-family: inherit; }
+        .heading { font-family: 'Mulish', sans-serif; }
 
         /* HEADER */
 
@@ -64,7 +58,7 @@
             z-index: 1000;
             width: 100%;
             background: white;
-            box-shadow: 0 3px 12px rgba(23, 77, 53, .06);
+            box-shadow: 0 3px 12px rgba(41,37,36,.07);
         }
 
         .site-header {
@@ -131,7 +125,8 @@
             transition: .2s ease;
         }
 
-        .sign-out-button i {
+        .sign-out-button i,
+        .sign-out-button svg {
             width: 16px;
             height: 16px;
         }
@@ -146,65 +141,91 @@
             cursor: wait;
         }
 
-        /* NAVIGATION */
+        /* CUSTOMER NAVIGATION */
 
         .site-nav {
             width: 100%;
-            background: var(--green-dark);
+            background: var(--nav-bg) !important;
+            border: none !important;
         }
 
         .nav-container {
             width: 100%;
-            max-width: var(--content-width);
-            min-height: 50px;
+            max-width: 1200px;
+            min-height: 60px;
             margin: 0 auto;
-            padding: 0 28px;
+            padding: 9px 24px;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             align-items: center;
+            justify-items: center;
+            column-gap: 12px;
         }
 
         .nav-link {
             position: relative;
-            display: flex;
+            width: 100%;
+            max-width: 180px;
+            min-width: 0;
+            min-height: 42px;
+            padding: 10px 8px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            min-width: 0;
-            min-height: 50px;
-            padding: 0 5px;
-            color: #e8f3eb;
+            gap: 9px;
+            color: #E7E5E4 !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 999px !important;
             font-size: 13px;
             font-weight: 600;
             white-space: nowrap;
-            transition: color .2s ease;
+            text-decoration: none !important;
+            transition: background-color .2s ease, color .2s ease;
         }
 
-        .nav-link i {
-            width: 16px;
-            height: 16px;
+        .nav-link i,
+        .nav-link svg {
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
+            color: currentColor !important;
+            stroke: currentColor;
             stroke-width: 2;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
-            color: white;
+        .nav-link:hover {
+            color: #FFFFFF !important;
+            background: var(--nav-hover) !important;
         }
 
-        .nav-link.active {
+        .nav-link.active,
+        .nav-link[aria-current="page"] {
+            color: #FFFFFF !important;
+            background: var(--nav-active) !important;
             font-weight: 800;
+            border-radius: 999px !important;
         }
 
-        .nav-link.active::after {
-            content: "";
-            position: absolute;
-            left: 15%;
-            right: 15%;
-            bottom: 0;
-            height: 3px;
-            border-radius: 5px 5px 0 0;
-            background: var(--orange);
+        .nav-link.active::after,
+        .nav-link[aria-current="page"]::after {
+            display: none !important;
+            content: none !important;
+        }
+
+        .cart-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            color: var(--nav-active);
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
         }
 
         /* MAIN CONTENT */
@@ -217,17 +238,15 @@
             flex: 1;
         }
 
-        /* HERO */
-
         .hero-section {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(120deg, #174d35, #216b46);
+            background: linear-gradient(120deg, #292524, #A93622);
             border-radius: 18px;
             padding: 32px 40px;
             color: white;
             margin-bottom: 28px;
-            box-shadow: 0 12px 30px rgba(23, 77, 53, .12);
+            box-shadow: 0 12px 30px rgba(143,45,32,.12);
         }
 
         .hero-section::after {
@@ -249,7 +268,7 @@
         }
 
         .hero-eyebrow {
-            color: #c6e8d0;
+            color: #FBE9DF;
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 1.5px;
@@ -266,7 +285,7 @@
 
         .hero-description {
             max-width: 570px;
-            color: #e1f0e5;
+            color: #F5E9E5;
             font-size: 14px;
             line-height: 1.7;
             margin: 0 0 20px;
@@ -277,8 +296,8 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-            background: var(--orange);
-            color: #263329;
+            background: #FBE9DF;
+            color: #8F2D20;
             padding: 12px 22px;
             border-radius: 999px;
             font-size: 13px;
@@ -287,7 +306,7 @@
         }
 
         .primary-link:hover {
-            background: #ffb75f;
+            background: white;
             transform: translateY(-2px);
         }
 
@@ -338,9 +357,7 @@
             padding-bottom: 4px;
         }
 
-        .view-all-link:hover {
-            text-decoration: underline;
-        }
+        .view-all-link:hover { text-decoration: underline; }
 
         #productStatus {
             color: var(--muted);
@@ -374,8 +391,8 @@
         }
 
         .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(23, 77, 53, .09);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(143,45,32,.10);
         }
 
         .product-image-area {
@@ -467,7 +484,7 @@
         }
 
         .status-available {
-            color: #17663b;
+            color: #237344;
             background: #e8f6ec;
         }
 
@@ -490,9 +507,7 @@
             gap: 25px;
         }
 
-        .shopping-copy {
-            max-width: 650px;
-        }
+        .shopping-copy { max-width: 650px; }
 
         .shopping-title {
             color: var(--green-dark);
@@ -516,7 +531,7 @@
             align-items: center;
             justify-content: center;
             padding: 13px 23px;
-            background: var(--green-dark);
+            background: var(--green);
             color: white;
             border-radius: 999px;
             font-size: 13px;
@@ -525,8 +540,40 @@
         }
 
         .shopping-link:hover {
-            background: var(--green);
+            background: var(--green-dark);
             transform: translateY(-2px);
+        }
+
+        /* CATEGORY FILTERS */
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .category-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+
+        .category-pill:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .category-pill.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
         }
 
         /* FOOTER */
@@ -551,22 +598,21 @@
             }
 
             .nav-container {
-                padding-left: 18px;
-                padding-right: 18px;
+                column-gap: 7px;
+                padding: 9px 14px;
             }
 
             .nav-link {
+                padding: 9px 6px;
                 font-size: 12px;
-                gap: 6px;
+                gap: 7px;
             }
         }
 
         /* MOBILE */
 
         @media (max-width: 700px) {
-            html {
-                scroll-padding-top: 125px;
-            }
+            html { scroll-padding-top: 125px; }
 
             .header-container {
                 min-height: 68px;
@@ -578,35 +624,38 @@
                 height: 42px;
             }
 
-            .brand-name {
-                font-size: 19px;
-            }
-
-            .brand-subtitle {
-                font-size: 10px;
-            }
+            .brand-name { font-size: 19px; }
+            .brand-subtitle { font-size: 10px; }
 
             .sign-out-button {
                 padding: 9px 13px;
                 font-size: 12px;
             }
 
+            .site-nav {
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scrollbar-width: none;
+            }
+
+            .site-nav::-webkit-scrollbar { display: none; }
+
             .nav-container {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                padding: 0 8px;
-                min-height: 46px;
+                display: flex;
+                width: max-content;
+                min-width: 100%;
+                justify-content: flex-start;
+                padding: 9px 14px;
+                gap: 10px;
             }
 
             .nav-link {
-                min-height: 46px;
-                gap: 4px;
-                padding: 0 2px;
-                font-size: 10px;
-            }
-
-            .nav-link i {
-                width: 14px;
-                height: 14px;
+                width: auto;
+                max-width: none;
+                min-width: max-content;
+                min-height: 40px;
+                padding: 9px 13px;
+                font-size: 12px;
             }
 
             .home-main {
@@ -619,30 +668,17 @@
                 margin-bottom: 25px;
             }
 
-            .hero-title {
-                font-size: 29px;
-            }
-
-            .hero-description {
-                font-size: 13px;
-            }
+            .hero-title { font-size: 29px; }
+            .hero-description { font-size: 13px; }
 
             .product-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 13px;
             }
 
-            .product-image-area {
-                height: 130px;
-            }
-
-            .product-details {
-                padding: 13px;
-            }
-
-            .section-title {
-                font-size: 23px;
-            }
+            .product-image-area { height: 130px; }
+            .product-details { padding: 13px; }
+            .section-title { font-size: 23px; }
 
             .shopping-section {
                 padding: 24px;
@@ -652,13 +688,8 @@
         }
 
         @media (max-width: 420px) {
-            .header-container {
-                gap: 10px;
-            }
-
-            .brand-subtitle {
-                max-width: 170px;
-            }
+            .header-container { gap: 10px; }
+            .brand-subtitle { max-width: 170px; }
 
             .sign-out-button {
                 padding: 8px 10px;
@@ -666,23 +697,25 @@
             }
 
             .nav-container {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                padding: 0 4px;
+                padding: 9px 10px;
+                gap: 6px;
             }
 
             .nav-link {
-                flex-direction: column;
-                gap: 3px;
-                font-size: 9px;
+                min-height: 39px;
+                padding: 8px 11px;
+                font-size: 11px;
+                gap: 6px;
             }
 
-            .hero-section {
-                padding: 25px 19px;
+            .nav-link i,
+            .nav-link svg {
+                width: 15px;
+                height: 15px;
             }
 
-            .hero-title {
-                font-size: 26px;
-            }
+            .hero-section { padding: 25px 19px; }
+            .hero-title { font-size: 26px; }
 
             .section-heading {
                 align-items: flex-start;
@@ -690,29 +723,12 @@
                 gap: 10px;
             }
 
-            .product-grid {
-                gap: 11px;
-            }
-
-            .product-image-area {
-                height: 120px;
-            }
-
-            .product-name {
-                font-size: 14px;
-            }
-
-            .product-price strong {
-                font-size: 15px;
-            }
-
-            .shopping-section {
-                padding: 21px;
-            }
-
-            .shopping-title {
-                font-size: 22px;
-            }
+            .product-grid { gap: 11px; }
+            .product-image-area { height: 120px; }
+            .product-name { font-size: 14px; }
+            .product-price strong { font-size: 15px; }
+            .shopping-section { padding: 21px; }
+            .shopping-title { font-size: 22px; }
         }
     </style>
 </head>
@@ -720,141 +736,97 @@
 <body>
 
 <div class="site-shell">
-
     <header class="site-header">
         <div class="header-container">
-
             <a href="customer-home.html" class="brand-link">
-                <img
-                    src="kantobites-logo.png"
-                    alt="KantoBites Logo"
-                    class="brand-logo"
-                >
-
+                <img src="kantobites-logo.png" alt="KantoBites Logo" class="brand-logo">
                 <div>
                     <h1 class="brand-name heading">KantoBites</h1>
-                    <p class="brand-subtitle">
-                        Street Food Products · Organization 3
-                    </p>
+                    <p class="brand-subtitle">Street Food Products · Organization 3</p>
                 </div>
             </a>
 
-            <button
-                id="signOutButton"
-                type="button"
-                class="sign-out-button"
-            >
+            <button id="signOutButton" type="button" class="sign-out-button">
                 <i data-lucide="log-out"></i>
                 <span>Sign Out</span>
             </button>
-
         </div>
     </header>
 
     <nav class="site-nav" aria-label="Customer navigation">
         <div class="nav-container">
-
             <a href="customer-home.html" class="nav-link active" aria-current="page">
-                <i data-lucide="house"></i>
-                <span>Home</span>
+                <i data-lucide="house"></i><span>Home</span>
             </a>
 
             <a href="product-catalog.html" class="nav-link">
-                <i data-lucide="shopping-bag"></i>
-                <span>Products</span>
+                <i data-lucide="shopping-bag"></i><span>Products</span>
             </a>
 
             <a href="shopping-cart.html" class="nav-link">
-                <i data-lucide="shopping-cart"></i>
-                <span>My Cart</span>
+                <i data-lucide="shopping-cart"></i><span>My Cart</span>
+                <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
             </a>
 
             <a href="my-orders.html" class="nav-link">
-                <i data-lucide="receipt-text"></i>
-                <span>My Orders</span>
+                <i data-lucide="receipt-text"></i><span>My Orders</span>
             </a>
 
             <a href="customer-profile.html" class="nav-link">
-                <i data-lucide="user-round"></i>
-                <span>My Profile</span>
+                <i data-lucide="user-round"></i><span>My Profile</span>
             </a>
-
         </div>
     </nav>
-
 </div>
 
 <main class="home-main">
-
     <section class="hero-section">
         <div class="hero-content">
-
             <p class="hero-eyebrow">WELCOME TO KANTOBITES</p>
-
-            <h2 class="hero-title">
-                Your Favorite Street Food,<br>
-                Just a Click Away!
-            </h2>
-
+            <h2 class="hero-title">Your Favorite Street Food,<br>Just a Click Away!</h2>
             <p class="hero-description">
                 Discover your favorite Filipino street food products
                 and order conveniently online.
             </p>
-
             <a href="product-catalog.html" class="primary-link">
                 Browse Products <span>→</span>
             </a>
-
         </div>
     </section>
 
     <section class="products-section">
-
         <div class="section-heading">
             <div>
                 <p class="section-eyebrow">OUR MENU</p>
-
                 <h2 class="section-title">Our Products</h2>
-
-                <p class="section-description">
-                    Fresh Filipino street food favorites.
-                </p>
+                <p class="section-description">Fresh Filipino street food favorites.</p>
             </div>
-
-            <a href="product-catalog.html" class="view-all-link">
-                View All Products →
-            </a>
+            <a href="product-catalog.html" class="view-all-link">View All Products →</a>
         </div>
 
-        <p id="productStatus" aria-live="polite">
-            Loading products...
-        </p>
+        <div class="category-pills" id="homeCategoryPills">
+            <button type="button" class="category-pill active" data-category="all">All</button>
+            <button type="button" class="category-pill" data-category="Fish-Based Street Foods">Fish-Based</button>
+            <button type="button" class="category-pill" data-category="Meat-Based Street Foods">Meat-Based</button>
+            <button type="button" class="category-pill" data-category="Fried Snacks">Fried Snacks</button>
+            <button type="button" class="category-pill" data-category="Skewered Foods">Skewered</button>
+        </div>
 
+        <p id="productStatus" aria-live="polite">Loading products...</p>
         <div id="homeProductList" class="product-grid"></div>
-
     </section>
 
     <section class="shopping-section">
-
         <div class="shopping-copy">
-
             <p class="section-eyebrow">ORDER ONLINE</p>
-
             <h2 class="shopping-title">Shop with KantoBites</h2>
-
             <p class="shopping-description">
                 Browse our available products, add your favorites
                 to your cart, and place your order online.
             </p>
-
         </div>
-
-        <a href="product-catalog.html" class="shopping-link">
-            Start Shopping →
-        </a>
-
+        <a href="product-catalog.html" class="shopping-link">Start Shopping →</a>
     </section>
-
 </main>
 
 <footer class="page-footer">
@@ -870,7 +842,10 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-const categoryNames = {
+let homeProducts = [];
+let categoryMap = {};
+
+const fallbackCategoryNames = {
     1: "Fish-Based Street Foods",
     2: "Meat-Based Street Foods",
     3: "Fried Snacks",
@@ -897,6 +872,13 @@ function escapeHTML(value) {
     })[character]);
 }
 
+function normalizeCategory(value) {
+    return String(value ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
 function money(value) {
     return Number(value ?? 0).toFixed(2);
 }
@@ -912,74 +894,90 @@ async function checkCustomerSession() {
     return true;
 }
 
-async function loadHomeProducts() {
-    const status = document.getElementById("productStatus");
-    const container = document.getElementById("homeProductList");
-
+async function loadCategoryNames() {
     const { data, error } = await supabaseClient
-        .from("product")
-        .select("product_id, category_id, product_name, unit_of_measurement, retail_price, bulk_price, availability_status")
-        .order("product_id", { ascending: true });
+        .from("category")
+        .select("category_id, category_name");
 
     if (error) {
-        console.error("Home product loading error:", error);
-        status.textContent = "Unable to load products. Please refresh the page.";
+        console.error("Category loading error:", error);
+        categoryMap = { ...fallbackCategoryNames };
         return;
     }
 
-    const products = data || [];
+    categoryMap = {};
 
-    status.textContent = products.length
-        ? products.length + " products listed."
-        : "No products are currently listed.";
+    (data || []).forEach(category => {
+        categoryMap[String(category.category_id)] = category.category_name;
+    });
+}
 
-    if (!products.length) {
+function getCategoryName(categoryId) {
+    return categoryMap[String(categoryId)] || "Other Products";
+}
+
+function renderHomeProducts(selectedCategory = "all") {
+    const container = document.getElementById("homeProductList");
+    const status = document.getElementById("productStatus");
+
+    const filteredProducts = homeProducts.filter(product => {
+        if (selectedCategory === "all") return true;
+
+        const actualCategory = getCategoryName(product.category_id);
+
+        return normalizeCategory(actualCategory) ===
+            normalizeCategory(selectedCategory);
+    });
+
+    status.textContent = selectedCategory === "all"
+        ? `${homeProducts.length} products listed.`
+        : `${filteredProducts.length} products found.`;
+
+    if (!filteredProducts.length) {
         container.innerHTML = `
-            <p style="grid-column:1/-1;text-align:center;color:#758279;padding:35px 10px;">
-                No products available at the moment.
-            </p>`;
+            <p style="grid-column:1/-1;text-align:center;color:#78716c;padding:35px 10px;">
+                No products found in this category.
+            </p>
+        `;
         return;
     }
 
-    container.innerHTML = products.map(product => {
+    container.innerHTML = filteredProducts.map(product => {
         const name = product.product_name || "";
-        const imagePath = productImages[name];
+        const imagePath = product.image_url || productImages[name] || "";
 
         const available =
-            String(product.availability_status || "").toLowerCase() === "available";
+            String(product.availability_status || "").trim().toLowerCase() === "available";
 
-        const category =
-            categoryNames[product.category_id] || "Other Products";
+        const category = getCategoryName(product.category_id);
+
+        const imageHTML = imagePath
+            ? `
+                <img
+                    src="${escapeHTML(imagePath)}"
+                    alt="${escapeHTML(name)}"
+                    class="product-image"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="image-fallback" style="display:none;">
+                    <span>🍢</span>
+                    <p>Product image unavailable</p>
+                </div>
+              `
+            : `
+                <div class="image-fallback">
+                    <span>🍢</span>
+                    <p>Product image unavailable</p>
+                </div>
+              `;
 
         return `
             <article class="product-card">
-
                 <div class="product-image-area">
-                    ${
-                        imagePath
-                        ? `
-                            <img
-                                src="${imagePath}"
-                                alt="${escapeHTML(name)}"
-                                class="product-image"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                            >
-                            <div class="image-fallback" style="display:none;">
-                                <span>🍢</span>
-                                <p>Product image unavailable</p>
-                            </div>
-                        `
-                        : `
-                            <div class="image-fallback">
-                                <span>🍢</span>
-                                <p>Product image unavailable</p>
-                            </div>
-                        `
-                    }
+                    ${imageHTML}
                 </div>
 
                 <div class="product-details">
-
                     <p class="product-category">
                         ${escapeHTML(category)}
                     </p>
@@ -1001,13 +999,67 @@ async function loadHomeProducts() {
                     }">
                         ${escapeHTML(product.availability_status || "Unavailable")}
                     </span>
-
                 </div>
-
             </article>
         `;
     }).join("");
 }
+
+async function loadHomeProducts() {
+    const status = document.getElementById("productStatus");
+    const container = document.getElementById("homeProductList");
+
+    status.textContent = "Loading products...";
+
+    await loadCategoryNames();
+
+    const { data, error } = await supabaseClient
+        .from("product")
+        .select(`
+            product_id,
+            category_id,
+            product_name,
+            unit_of_measurement,
+            retail_price,
+            bulk_price,
+            availability_status,
+            image_url
+        `)
+        .order("product_id", { ascending: true });
+
+    if (error) {
+        console.error("Home product loading error:", error);
+        status.textContent = "Unable to load products. Please refresh the page.";
+        return;
+    }
+
+    homeProducts = data || [];
+
+    if (!homeProducts.length) {
+        status.textContent = "No products are currently listed.";
+        container.innerHTML = `
+            <p style="grid-column:1/-1;text-align:center;color:#78716c;padding:35px 10px;">
+                No products available at the moment.
+            </p>
+        `;
+        return;
+    }
+
+    renderHomeProducts("all");
+}
+
+document.getElementById("homeCategoryPills")?.addEventListener("click", event => {
+    const button = event.target.closest(".category-pill");
+
+    if (!button) return;
+
+    document.querySelectorAll("#homeCategoryPills .category-pill")
+        .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderHomeProducts(button.dataset.category || "all");
+});
 
 document.getElementById("signOutButton").addEventListener("click", async function() {
     const button = this;
@@ -1015,9 +1067,7 @@ document.getElementById("signOutButton").addEventListener("click", async functio
     button.disabled = true;
     button.innerHTML = '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
 
-    if (window.lucide) {
-        lucide.createIcons();
-    }
+    if (window.lucide) lucide.createIcons();
 
     const { error } = await supabaseClient.auth.signOut();
 
@@ -1026,17 +1076,36 @@ document.getElementById("signOutButton").addEventListener("click", async functio
         button.disabled = false;
         button.innerHTML = '<i data-lucide="log-out"></i><span>Sign Out</span>';
 
-        if (window.lucide) {
-            lucide.createIcons();
-        }
-
+        if (window.lucide) lucide.createIcons();
         return;
     }
 
     window.location.href = "customer-login.html";
 });
 
+function updateCartBadge() {
+    const badge = document.getElementById("cartBadge");
+
+    if (!badge) return;
+
+    try {
+        const cart = JSON.parse(localStorage.getItem("kantobites_cart") || "[]");
+
+        const count = cart.reduce(
+            (sum, item) => sum + (Number(item.quantity) || 1),
+            0
+        );
+
+        badge.textContent = count;
+        badge.style.display = count > 0 ? "inline-flex" : "none";
+    } catch (error) {
+        badge.style.display = "none";
+    }
+}
+
 async function initializeHome() {
+    updateCartBadge();
+
     const signedIn = await checkCustomerSession();
 
     if (signedIn) {

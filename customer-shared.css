@@ -1,0 +1,153 @@
+
+/* =========================================
+   KANTOBITES — SHARED CUSTOMER NAVIGATION
+   Official Espresso + Burnt Orange Theme
+   ========================================= */
+
+:root {
+    --kb-nav-bg: #292524;
+    --kb-nav-active: #A93622;
+    --kb-nav-hover: #48413D;
+    --kb-nav-text: #FFFFFF;
+    --kb-nav-muted: #E7E5E4;
+}
+
+/* Navigation bar */
+.site-nav,
+.main-nav {
+    position: sticky;
+    top: 76px;
+    z-index: 100;
+    width: 100%;
+    background: var(--kb-nav-bg) !important;
+    border: none !important;
+    box-shadow: none;
+}
+
+/* Navigation container */
+.site-nav .nav-container,
+.main-nav .nav-container,
+.site-nav nav,
+.main-nav nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 24px;
+}
+
+/* Navigation links */
+.site-nav .nav-link,
+.main-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 17px;
+    color: var(--kb-nav-muted) !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 999px !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover */
+.site-nav .nav-link:hover,
+.main-nav .nav-link:hover {
+    color: var(--kb-nav-text) !important;
+    background: var(--kb-nav-hover) !important;
+}
+
+/* Active link */
+.site-nav .nav-link.active,
+.main-nav .nav-link.active,
+.site-nav .nav-link[aria-current="page"],
+.main-nav .nav-link[aria-current="page"] {
+    color: #FFFFFF !important;
+    background: var(--kb-nav-active) !important;
+    border-radius: 999px !important;
+}
+
+/* Remove old underline */
+.site-nav .nav-link::after,
+.main-nav .nav-link::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Icons */
+.site-nav .nav-link i,
+.main-nav .nav-link i,
+.site-nav .nav-link svg,
+.main-nav .nav-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Logo */
+.site-header .logo-img,
+.site-header img[alt*="logo"],
+.site-header img[src*="kantobites-logo"],
+header img[src*="kantobites-logo"] {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Cart badge */
+.site-nav .cart-badge,
+.main-nav .cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .site-nav,
+    .main-nav {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .site-nav .nav-container,
+    .main-nav .nav-container,
+    .site-nav nav,
+    .main-nav nav {
+        justify-content: flex-start;
+        width: max-content;
+        min-width: 100%;
+        padding: 9px 14px;
+        gap: 7px;
+    }
+
+    .site-nav .nav-link,
+    .main-nav .nav-link {
+        min-height: 40px;
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+
+    .site-header .logo-img,
+    .site-header img[alt*="logo"],
+    .site-header img[src*="kantobites-logo"],
+    header img[src*="kantobites-logo"] {
+        width: 42px;
+        height: 42px;
+    }
+}

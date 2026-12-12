@@ -13,15 +13,19 @@
 
 <style>
 :root {
-    --green-dark: #174d35;
-    --green: #207345;
-    --green-light: #eaf5ed;
-    --orange: #f29a38;
-    --text: #25342b;
-    --muted: #758279;
-    --background: #f5f7f5;
-    --border: #e5ebe6;
+    --green-dark: #8F2D20;
+    --green: #A93622;
+    --green-light: #FBE9DF;
+    --orange: #C65A32;
+    --text: #292524;
+    --muted: #78716c;
+    --background: #FAF7F2;
+    --border: #E7E0D6;
     --content-width: 1280px;
+
+    --nav-bg: #292524;
+    --nav-active: #A93622;
+    --nav-hover: #48413D;
 }
 
 * {
@@ -64,7 +68,7 @@ button, input, select {
     z-index: 1000;
     width: 100%;
     background: white;
-    box-shadow: 0 3px 12px rgba(23,77,53,.06);
+    box-shadow: 0 3px 12px rgba(143,45,32,.06);
 }
 
 .site-header {
@@ -97,6 +101,7 @@ button, input, select {
     height: 48px;
     object-fit: contain;
     flex-shrink: 0;
+    background: transparent;
 }
 
 .brand-name {
@@ -146,64 +151,108 @@ button, input, select {
     height: 15px;
 }
 
-/* NAVIGATION */
+/* CUSTOMER NAVIGATION */
 
 .site-nav {
     width: 100%;
-    background: var(--green-dark);
+    background: var(--nav-bg) !important;
+    border: none !important;
 }
 
 .nav-container {
     width: 100%;
-    max-width: var(--content-width);
-    min-height: 50px;
+    max-width: 1200px;
+    min-height: 60px;
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 9px 24px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
+    justify-items: center;
+    column-gap: 12px;
 }
 
 .nav-link {
     position: relative;
-    display: flex;
+    width: 100%;
+    max-width: 180px;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 8px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-width: 0;
-    min-height: 50px;
-    padding: 0 5px;
-    color: #e8f3eb;
+    gap: 9px;
+    color: #E7E5E4 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 999px !important;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
-    transition: color .2s ease;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    transition: background-color .2s ease, color .2s ease;
 }
 
-.nav-link i {
-    width: 16px;
-    height: 16px;
+.nav-link i,
+.nav-link svg {
+    width: 17px;
+    height: 17px;
     flex-shrink: 0;
+    color: currentColor !important;
+    stroke: currentColor;
+    stroke-width: 2;
 }
 
-.nav-link:hover,
-.nav-link.active {
-    color: white;
+.nav-link:hover {
+    color: #FFFFFF !important;
+    background: var(--nav-hover) !important;
 }
 
-.nav-link.active {
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: #FFFFFF !important;
+    background: var(--nav-active) !important;
     font-weight: 800;
+    border-radius: 999px !important;
 }
 
-.nav-link.active::after {
-    content: "";
-    position: absolute;
-    left: 15%;
-    right: 15%;
-    bottom: 0;
-    height: 3px;
-    border-radius: 5px 5px 0 0;
-    background: var(--orange);
+.nav-link:active {
+    color: #FFFFFF !important;
+    background: var(--nav-active) !important;
+}
+
+.nav-link:focus {
+    outline: none !important;
+}
+
+.nav-link:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px #FBE9DF !important;
+}
+
+.nav-link.active::before,
+.nav-link.active::after,
+.nav-link::before,
+.nav-link::after {
+    display: none !important;
+    content: none !important;
+}
+
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--nav-active);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
 }
 
 /* MAIN */
@@ -286,12 +335,14 @@ button, input, select {
 .search-input:focus,
 .category-select:focus {
     border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(32,115,69,.10);
+    box-shadow: 0 0 0 3px rgba(169,54,34,.10);
 }
 
 .search-input::placeholder {
-    color: #9aa69e;
+    color: #9a918b;
 }
+
+/* STATUS */
 
 #status {
     color: var(--muted);
@@ -322,7 +373,7 @@ button, input, select {
 
 .product-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(23,77,53,.09);
+    box-shadow: 0 12px 25px rgba(143,45,32,.09);
 }
 
 .product-image-area {
@@ -398,7 +449,7 @@ button, input, select {
 }
 
 .status-available {
-    color: #17663b;
+    color: #237344;
     background: #e8f6ec;
 }
 
@@ -436,6 +487,8 @@ button, input, select {
     overflow-wrap: anywhere;
 }
 
+/* ADD TO CART */
+
 .add-cart-button {
     width: 100%;
     min-height: 43px;
@@ -443,8 +496,8 @@ button, input, select {
     padding: 11px 14px;
     border: none;
     border-radius: 9px;
-    background: var(--green-dark);
-    color: white;
+    background: #A93622;
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
@@ -452,14 +505,23 @@ button, input, select {
 }
 
 .add-cart-button:hover:not(:disabled) {
-    background: var(--green);
+    background: #8F2D20;
+    color: #FFFFFF;
     transform: translateY(-1px);
+}
+
+.add-cart-button:focus-visible {
+    outline: 3px solid rgba(169, 54, 34, .25);
+    outline-offset: 3px;
 }
 
 .add-cart-button:disabled {
     background: #aab4ad;
+    color: #FFFFFF;
     cursor: not-allowed;
 }
+
+/* EMPTY STATE */
 
 .empty-state {
     grid-column: 1 / -1;
@@ -470,6 +532,31 @@ button, input, select {
     text-align: center;
     color: var(--muted);
     font-size: 13px;
+}
+
+/* TOAST */
+
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #292524;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* FOOTER */
@@ -493,9 +580,15 @@ button, input, select {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .nav-container {
+        column-gap: 7px;
+        padding: 9px 14px;
+    }
+
     .nav-link {
-        gap: 6px;
+        padding: 9px 6px;
         font-size: 12px;
+        gap: 7px;
     }
 }
 
@@ -530,23 +623,32 @@ button, input, select {
         gap: 5px;
     }
 
+    .site-nav {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .site-nav::-webkit-scrollbar {
+        display: none;
+    }
+
     .nav-container {
-        min-height: 52px;
-        padding: 0 8px;
+        display: flex;
+        width: max-content;
+        min-width: 100%;
+        justify-content: flex-start;
+        padding: 9px 14px;
+        gap: 10px;
     }
 
     .nav-link {
-        min-height: 52px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 3px;
-        padding: 4px 1px;
-        font-size: 10px;
-    }
-
-    .nav-link i {
-        width: 16px;
-        height: 16px;
+        width: auto;
+        max-width: none;
+        min-width: max-content;
+        min-height: 40px;
+        padding: 9px 13px;
+        font-size: 12px;
     }
 
     .catalog-main {
@@ -611,8 +713,22 @@ button, input, select {
         font-size: 10px;
     }
 
+    .nav-container {
+        padding: 9px 10px;
+        gap: 6px;
+    }
+
     .nav-link {
-        font-size: 9px;
+        min-height: 39px;
+        padding: 8px 11px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .nav-link i,
+    .nav-link svg {
+        width: 15px;
+        height: 15px;
     }
 
     .product-grid {
@@ -643,6 +759,15 @@ button, input, select {
     .add-cart-button {
         font-size: 11px;
         padding: 10px 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -688,6 +813,7 @@ button, input, select {
             <a href="shopping-cart.html" class="nav-link">
                 <i data-lucide="shopping-cart"></i>
                 <span>My Cart</span>
+                <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
             </a>
 
             <a href="my-orders.html" class="nav-link">
@@ -753,13 +879,7 @@ const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
 const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let products = [];
-
-const categoryNames = {
-    1: "Fish-Based Street Foods",
-    2: "Meat-Based Street Foods",
-    3: "Fried Snacks",
-    4: "Skewered Foods"
-};
+let categories = [];
 
 const productImages = {
     "Chicken Balls": "product-images/chicken-balls.jpg",
@@ -785,6 +905,13 @@ function escapeHTML(value) {
     })[character]);
 }
 
+function normalizeCategory(value) {
+    return String(value ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+}
+
 async function checkCustomerSession() {
     const { data, error } = await client.auth.getSession();
 
@@ -796,15 +923,33 @@ async function checkCustomerSession() {
     return true;
 }
 
+/* LOAD CATEGORIES AND PRODUCTS FROM SUPABASE */
+
 async function loadProducts() {
     const status = document.getElementById("status");
     const container = document.getElementById("product-list");
 
     status.textContent = "Loading products...";
 
+    // Load actual category IDs and names from the category table.
+    const { data: categoryData, error: categoryError } = await client
+        .from("category")
+        .select("category_id, category_name")
+        .order("category_id", { ascending: true });
+
+    if (categoryError) {
+        console.error("Category loading error:", categoryError);
+        status.textContent = "Unable to load product categories. Please refresh the page.";
+        container.innerHTML = "";
+        return;
+    }
+
+    categories = categoryData || [];
+
+    // Load products.
     const { data, error } = await client
         .from("product")
-        .select("product_id, category_id, product_name, unit_of_measurement, retail_price, bulk_price, availability_status")
+        .select("product_id, category_id, product_name, unit_of_measurement, retail_price, bulk_price, availability_status, image_url")
         .order("product_id", { ascending: true });
 
     if (error) {
@@ -815,20 +960,41 @@ async function loadProducts() {
     }
 
     products = data || [];
+
+    console.log("Loaded categories:", categories);
+    console.log("Loaded products:", products);
+
     renderProducts();
 }
 
+/* GET CATEGORY NAME USING THE ACTUAL DATABASE ID */
+
+function getCategoryName(categoryId) {
+    const category = categories.find(item =>
+        String(item.category_id) === String(categoryId)
+    );
+
+    return category?.category_name || "Other Products";
+}
+
+/* PRODUCT SEARCH AND CATEGORY FILTER */
+
 function renderProducts() {
     const search = document.getElementById("search").value.trim().toLowerCase();
-    const category = document.getElementById("category").value;
+    const selectedCategory = document.getElementById("category").value;
     const container = document.getElementById("product-list");
 
     const filtered = products.filter(product => {
-        const name = (product.product_name || "").toLowerCase();
-        const categoryName = categoryNames[product.category_id] || "Other Products";
+        const name = String(product.product_name || "").toLowerCase();
+        const categoryName = getCategoryName(product.category_id);
 
-        return name.includes(search) &&
-            (category === "all" || categoryName === category);
+        const matchesSearch = name.includes(search);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            normalizeCategory(categoryName) === normalizeCategory(selectedCategory);
+
+        return matchesSearch && matchesCategory;
     });
 
     document.getElementById("status").textContent =
@@ -837,44 +1003,64 @@ function renderProducts() {
     if (!filtered.length) {
         container.innerHTML = `
             <div class="empty-state">
-                No products found.
+                No products found in this category.
             </div>`;
         return;
     }
 
+    let localImages = {};
+
+    try {
+        localImages = JSON.parse(
+            localStorage.getItem("kantobites_product_images") || "{}"
+        );
+
+        if (!localImages || typeof localImages !== "object") {
+            localImages = {};
+        }
+    } catch (error) {
+        console.warn("Unable to read saved product images:", error);
+        localImages = {};
+    }
+
     container.innerHTML = filtered.map(product => {
         const productName = product.product_name || "";
-        const categoryName = categoryNames[product.category_id] || "Other Products";
+        const categoryName = getCategoryName(product.category_id);
+
         const available =
             String(product.availability_status || "").toLowerCase() === "available";
-        const localImages = JSON.parse(localStorage.getItem("kantobites_product_images") || "{}");
-        const imagePath = product.image_url || localImages[productName] || productImages[productName];
+
+        const imagePath =
+            product.image_url ||
+            localImages[productName] ||
+            productImages[productName] ||
+            "";
+
+        const imageHTML = imagePath
+            ? `
+                <img
+                    src="${escapeHTML(imagePath)}"
+                    alt="${escapeHTML(productName)}"
+                    class="product-image"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="image-fallback" style="display:none;">
+                    <span>🍢</span>
+                    <p>Product image unavailable</p>
+                </div>
+              `
+            : `
+                <div class="image-fallback">
+                    <span>🍢</span>
+                    <p>Product image unavailable</p>
+                </div>
+              `;
 
         return `
             <article class="product-card">
 
                 <div class="product-image-area">
-                    ${
-                        imagePath
-                        ? `
-                            <img
-                                src="${imagePath}"
-                                alt="${escapeHTML(productName)}"
-                                class="product-image"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                            >
-                            <div class="image-fallback" style="display:none;">
-                                <span>🍢</span>
-                                <p>Product image unavailable</p>
-                            </div>
-                        `
-                        : `
-                            <div class="image-fallback">
-                                <span>🍢</span>
-                                <p>Product image unavailable</p>
-                            </div>
-                        `
-                    }
+                    ${imageHTML}
                 </div>
 
                 <div class="product-details">
@@ -926,6 +1112,8 @@ function renderProducts() {
     }).join("");
 }
 
+/* ADD TO CART */
+
 function addToCart(productId) {
     const product = products.find(item =>
         Number(item.product_id) === Number(productId)
@@ -971,33 +1159,95 @@ function addToCart(productId) {
 
     localStorage.setItem("kantobites_cart", JSON.stringify(cart));
 
-    alert(product.product_name + " added to cart.");
+    updateCartBadge();
+    showToast(product.product_name + " added to cart!");
 }
+
+/* CART BADGE */
+
+function updateCartBadge() {
+    const badge = document.getElementById("cartBadge");
+    if (!badge) return;
+
+    try {
+        const cart = JSON.parse(localStorage.getItem("kantobites_cart") || "[]");
+        const count = cart.reduce(
+            (sum, item) => sum + (Number(item.quantity) || 1),
+            0
+        );
+
+        badge.textContent = count;
+        badge.style.display = count > 0 ? "inline-flex" : "none";
+    } catch (error) {
+        badge.style.display = "none";
+    }
+}
+
+/* TOAST */
+
+function showToast(message) {
+    let toast = document.getElementById("kbToast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "kbToast";
+        toast.className = "toast-notification";
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toast._timer);
+
+    toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2400);
+}
+
+/* SEARCH DEBOUNCE */
 
 function debounce(fn, delay = 250) {
     let timerId;
+
     return function (...args) {
         clearTimeout(timerId);
         timerId = setTimeout(() => fn.apply(this, args), delay);
     };
 }
 
-document.getElementById("search").addEventListener("input", debounce(renderProducts, 250));
-document.getElementById("category").addEventListener("change", renderProducts);
+/* EVENT LISTENERS */
+
+document.getElementById("search").addEventListener(
+    "input",
+    debounce(renderProducts, 250)
+);
+
+document.getElementById("category").addEventListener(
+    "change",
+    renderProducts
+);
+
+/* SIGN OUT */
 
 document.getElementById("signout").addEventListener("click", async () => {
     const button = document.getElementById("signout");
 
     button.disabled = true;
-    button.innerHTML = '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
+    button.innerHTML =
+        '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
+
     lucide.createIcons();
 
     const { error } = await client.auth.signOut();
 
     if (error) {
         alert("Unable to sign out. Please try again.");
+
         button.disabled = false;
-        button.innerHTML = '<i data-lucide="log-out"></i><span>Sign Out</span>';
+        button.innerHTML =
+            '<i data-lucide="log-out"></i><span>Sign Out</span>';
+
         lucide.createIcons();
         return;
     }
@@ -1005,8 +1255,12 @@ document.getElementById("signout").addEventListener("click", async () => {
     window.location.href = "customer-login.html";
 });
 
+/* INITIALIZE */
+
 async function initializeCatalog() {
     lucide.createIcons();
+
+    updateCartBadge();
 
     const signedIn = await checkCustomerSession();
 

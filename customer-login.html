@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,60 +7,110 @@
     <title>KantoBites | Customer Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+
     <style>
-        body { font-family: 'Instrument Sans', sans-serif; }
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+        }
+
+        .login-button {
+            background-color: #A93622;
+            transition: background-color 0.2s ease;
+        }
+
+        .login-button:hover {
+            background-color: #872B1C;
+        }
+
+        .brand-link {
+            color: #286044;
+        }
+
+        .brand-link:hover {
+            color: #A93622;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #286044;
+            box-shadow: 0 0 0 2px rgba(40, 96, 68, 0.2);
+        }
     </style>
 </head>
-<body class="min-h-screen bg-[#F4F6F4] flex flex-col">
 
-<header class="bg-white border-b border-gray-200 px-6 py-4">
+<body class="min-h-screen bg-[#FFF4DF] flex flex-col">
+
+<header class="bg-white border-b border-[#EADCC8] px-6 py-4">
     <div class="max-w-6xl mx-auto flex items-center gap-3">
         <img src="kantobites-logo.png" alt="KantoBites Logo" class="w-12 h-12 object-contain">
         <div>
-            <h1 class="text-xl font-extrabold text-[#174D35]" style="font-family:Mulish,sans-serif">KantoBites</h1>
+            <h1 class="text-xl font-extrabold text-[#33251E]" style="font-family:Mulish,sans-serif">KantoBites</h1>
             <p class="text-xs text-gray-500">Street Food Products · Organization 3</p>
         </div>
     </div>
 </header>
 
 <main class="flex-1 flex items-center justify-center px-5 py-12">
-    <section class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+    <section class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-[#EADCC8] p-8">
+
         <div class="text-center mb-8">
-            <h2 class="text-3xl font-extrabold text-[#174D35]" style="font-family:Mulish,sans-serif">Welcome Back!</h2>
+            <h2 class="text-3xl font-extrabold text-[#33251E]" style="font-family:Mulish,sans-serif">
+                Welcome Back!
+            </h2>
             <p class="text-gray-500 mt-2">Sign in to your customer account.</p>
         </div>
 
         <form id="customerLoginForm" class="space-y-5">
+
             <div>
-                <label for="email" class="block text-sm font-semibold mb-2">Email Address</label>
-                <input id="email" type="email" required autocomplete="email"
-                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-700"
+                <label for="email" class="block text-sm font-semibold mb-2 text-[#33251E]">
+                    Email Address
+                </label>
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    class="login-input w-full border border-gray-300 rounded-lg px-4 py-3"
                     placeholder="Enter your email">
             </div>
 
             <div>
-                <label for="password" class="block text-sm font-semibold mb-2">Password</label>
-                <input id="password" type="password" required autocomplete="current-password"
-                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-700"
+                <label for="password" class="block text-sm font-semibold mb-2 text-[#33251E]">
+                    Password
+                </label>
+                <input
+                    id="password"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    class="login-input w-full border border-gray-300 rounded-lg px-4 py-3"
                     placeholder="Enter your password">
             </div>
 
             <p id="loginMessage" class="text-sm text-center" role="status"></p>
 
-            <button type="submit"
-                class="w-full bg-[#174D35] text-white py-3 rounded-full font-bold hover:bg-green-900">
+            <button
+                type="submit"
+                class="login-button w-full text-white py-3 rounded-full font-bold">
                 Sign In
             </button>
+
         </form>
 
         <p class="text-center text-sm text-gray-600 mt-6">
             Don't have an account?
-            <a href="customer-register.html" class="font-bold text-[#174D35]">Create Account</a>
+            <a href="customer-register.html" class="font-bold text-[#A93622] hover:text-[#872B1C]">
+                Create Account
+            </a>
         </p>
 
         <p class="text-center text-sm mt-5">
-            <a href="portal-selection.html" class="text-gray-500 hover:text-[#174D35]">← Back to Portal Selection</a>
+            <a href="portal-selection.html" class="text-gray-500 hover:text-[#A93622]">
+                ← Back to Portal Selection
+            </a>
         </p>
+
     </section>
 </main>
 
@@ -68,6 +119,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
@@ -106,5 +158,7 @@ loginForm.addEventListener("submit", async function(event) {
     window.location.href = "customer-home.html";
 });
 </script>
+
 </body>
 </html>
+```

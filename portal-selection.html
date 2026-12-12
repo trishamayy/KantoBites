@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,31 +8,25 @@
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        "dark-green": "#174D35",
-                        "fresh-green": "#2E8B57",
-                        "warm-orange": "#F29A38",
-                        "soft-gray": "#F4F6F4"
-                    }
-                }
-            }
-        };
-    </script>
-
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
 
     <style>
         body {
             font-family: 'Instrument Sans', sans-serif;
         }
+
+        :root {
+            --chili-red: #A93622;
+            --chili-red-hover: #872B1C;
+            --warm-cream: #FFF4DF;
+            --terracotta-light: #FBE9DF;
+            --terracotta-dark: #8F2D20;
+            --espresso: #292524;
+        }
     </style>
 </head>
 
-<body class="bg-soft-gray text-gray-800 min-h-screen flex flex-col">
+<body class="bg-[#FFF4DF] text-gray-800 min-h-screen flex flex-col">
 
     <!-- HEADER -->
     <header class="bg-white border-b border-gray-200">
@@ -43,7 +38,7 @@
                      class="w-12 h-12 object-contain">
 
                 <div>
-                    <h1 class="text-xl font-extrabold text-dark-green"
+                    <h1 class="text-xl font-extrabold text-[#286044]"
                         style="font-family: Mulish, sans-serif;">
                         KantoBites
                     </h1>
@@ -51,7 +46,7 @@
                 </div>
             </div>
 
-            <span class="hidden sm:inline-block bg-green-50 text-dark-green px-4 py-2 rounded-full text-sm font-semibold">
+            <span class="hidden sm:inline-block bg-[#FBE9DF] text-[#8F2D20] px-4 py-2 rounded-full text-sm font-semibold">
                 Organization 3
             </span>
 
@@ -64,7 +59,7 @@
         <div class="w-full max-w-4xl">
 
             <div class="text-center mb-12">
-                <h2 class="text-4xl font-extrabold text-gray-900 mb-4"
+                <h2 class="text-4xl font-extrabold text-[#A93622] mb-4"
                     style="font-family: Mulish, sans-serif;">
                     Welcome to KantoBites!
                 </h2>
@@ -80,11 +75,11 @@
                 <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
 
                     <div>
-                        <div class="w-16 h-16 rounded-xl bg-green-100 flex items-center justify-center mb-6">
+                        <div class="w-16 h-16 rounded-xl bg-[#FBE9DF] flex items-center justify-center mb-6">
                             <span class="text-3xl">🛍️</span>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-dark-green mb-3">
+                        <h3 class="text-2xl font-bold text-[#292524] mb-3">
                             Customer Portal
                         </h3>
 
@@ -94,7 +89,7 @@
                     </div>
 
                     <a href="customer-login.html"
-                       class="w-full text-center bg-dark-green text-white py-4 rounded-full font-bold hover:bg-green-900 transition">
+                       class="w-full text-center bg-[#A93622] text-white py-4 rounded-full font-bold hover:bg-[#872B1C] transition">
                         Continue as Customer →
                     </a>
 
@@ -104,11 +99,11 @@
                 <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
 
                     <div>
-                        <div class="w-16 h-16 rounded-xl bg-orange-100 flex items-center justify-center mb-6">
+                        <div class="w-16 h-16 rounded-xl bg-[#FBE9DF] flex items-center justify-center mb-6">
                             <span class="text-3xl">🛡️</span>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-dark-green mb-3">
+                        <h3 class="text-2xl font-bold text-[#292524] mb-3">
                             Admin Portal
                         </h3>
 
@@ -118,7 +113,7 @@
                     </div>
 
                     <a href="index.html"
-                       class="w-full text-center border-2 border-dark-green text-dark-green py-4 rounded-full font-bold hover:bg-green-50 transition">
+                       class="w-full text-center bg-[#A93622] text-white py-4 rounded-full font-bold hover:bg-[#872B1C] transition">
                         Continue as Admin →
                     </a>
 
