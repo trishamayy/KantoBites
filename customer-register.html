@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Customer Registration</title>
 
+    <link rel="icon" type="image/png" href="kantobites-logo.png">
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -56,19 +58,21 @@
             gap: 14px;
         }
 
+        /* LOGO */
+
         .brand-logo {
             width: 58px;
             height: 58px;
             min-width: 58px;
             flex-shrink: 0;
-            padding: 7px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.10);
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
             overflow: hidden;
         }
 
@@ -182,7 +186,7 @@
 
         .form-control:focus {
             border-color: var(--green);
-            box-shadow: 0 0 0 3px rgba(32,115,69,.10);
+            box-shadow: 0 0 0 3px rgba(234,88,12,.10);
         }
 
         select.form-control {
@@ -226,7 +230,7 @@
         }
 
         .register-button:hover {
-            background: #1c1917;
+            background: #292524;
         }
 
         .register-button:disabled {
@@ -374,7 +378,6 @@
                     <label for="customerType">Customer Type</label>
                     <select id="customerType" class="form-control" required>
                         <option value="">Select customer type</option>
-                        <option value="1">Walk-in Customer</option>
                         <option value="2">Restaurant</option>
                         <option value="3">Reseller</option>
                     </select>
@@ -549,9 +552,15 @@ registerForm.addEventListener("submit", async function(event) {
     const city = document.getElementById("city").value.trim();
     const province = document.getElementById("province").value.trim();
     const postalCode = document.getElementById("postalCode").value.trim();
-    const address = [streetAddress, barangay, city, province, postalCode]
-        .filter(Boolean)
-        .join(", ");
+
+    const address = [
+        streetAddress,
+        barangay,
+        city,
+        province,
+        postalCode
+    ].filter(Boolean).join(", ");
+
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
