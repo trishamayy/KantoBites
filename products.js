@@ -10,11 +10,17 @@ const cancelButton = document.getElementById("cancelEditButton");
 const formTitle = document.getElementById("formTitle");
 const saveButton = document.getElementById("saveButton");
 
+const productImageInput = document.getElementById("productImage");
+const productImagePreview = document.getElementById("productImagePreview");
+const productImagePreviewWrap = document.getElementById("productImagePreviewWrap");
+const clearProductImageBtn = document.getElementById("clearProductImage");
+
 let client = null;
 let categories = [];
 let products = [];
 let editingId = null;
 let isSaving = false;
+let selectedImageDataUrl = null;
 
 function showMessage(text, isError = false) {
     if (!message) return;
@@ -25,9 +31,15 @@ function showMessage(text, isError = false) {
 
 function showTableMessage(text) {
     if (table) {
-        table.innerHTML =
-            `<tr><td colspan="8">${text}</td></tr>`;
+        table.innerHTML = `<tr><td colspan="8">${text}</td></tr>`;
     }
+}
+
+function normalizeProductName(name) {
+    return String(name || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
 }
 
 async function checkSession() {
@@ -64,7 +76,6 @@ async function loadCategories() {
 
     categories.forEach(category => {
         const id = category.category_id ?? category.id;
-
         const name =
             category.category_name ??
             category.category ??
@@ -99,6 +110,7 @@ function getCategoryName(id) {
 function resetForm() {
     form.reset();
     editingId = null;
+    setImagePreview(null);
 
     formTitle.innerHTML =
         '<i data-lucide="package-plus"></i> Add New Product';
@@ -113,13 +125,6 @@ function resetForm() {
     }
 }
 
-const productImageInput = document.getElementById("productImage");
-const productImagePreview = document.getElementById("productImagePreview");
-const productImagePreviewWrap = document.getElementById("productImagePreviewWrap");
-const clearProductImageBtn = document.getElementById("clearProductImage");
-
-let selectedImageDataUrl = null;
-
 function setImagePreview(src) {
     if (src) {
         selectedImageDataUrl = src;
@@ -127,8 +132,15 @@ function setImagePreview(src) {
         productImagePreviewWrap.style.display = "flex";
     } else {
         selectedImageDataUrl = null;
-        productImagePreview.src = "";
-        productImagePreviewWrap.style.display = "none";
+
+        if (productImagePreview) {
+            productImagePreview.src = "";
+        }
+
+        if (productImagePreviewWrap) {
+            productImagePreviewWrap.style.display = "none";
+        }
+
         if (productImageInput) {
             productImageInput.value = "";
         }
@@ -138,20 +150,29 @@ function setImagePreview(src) {
 function resizeImageToDataUrl(file, maxWidth = 600) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
+
         reader.onload = () => {
             const img = new Image();
+
             img.onload = () => {
-                const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                const scale = img.width > maxWidth
+                    ? maxWidth / img.width
+                    : 1;
+
                 const canvas = document.createElement("canvas");
                 canvas.width = Math.round(img.width * scale);
                 canvas.height = Math.round(img.height * scale);
+
                 const ctx = canvas.getContext("2d");
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
                 resolve(canvas.toDataURL("image/jpeg", 0.8));
             };
+
             img.onerror = reject;
             img.src = reader.result;
         };
+
         reader.onerror = reject;
         reader.readAsDataURL(file);
     });
@@ -160,11 +181,13 @@ function resizeImageToDataUrl(file, maxWidth = 600) {
 if (productImageInput) {
     productImageInput.addEventListener("change", async function () {
         const file = this.files && this.files[0];
+
         if (!file) return;
+
         try {
             const dataUrl = await resizeImageToDataUrl(file);
             setImagePreview(dataUrl);
-        } catch (err) {
+        } catch (error) {
             showMessage("Could not read image file.", true);
         }
     });
@@ -178,23 +201,33 @@ if (clearProductImageBtn) {
 
 function saveLocalProductImage(productName, dataUrl) {
     try {
-        const map = JSON.parse(localStorage.getItem("kantobites_product_images") || "{}");
+        const map = JSON.parse(
+            localStorage.getItem("kantobites_product_images") || "{}"
+        );
+
         if (dataUrl) {
             map[productName] = dataUrl;
         } else {
             delete map[productName];
         }
-        localStorage.setItem("kantobites_product_images", JSON.stringify(map));
-    } catch (e) {
-        console.warn("Could not save product image locally:", e);
+
+        localStorage.setItem(
+            "kantobites_product_images",
+            JSON.stringify(map)
+        );
+    } catch (error) {
+        console.warn("Could not save product image locally:", error);
     }
 }
 
 function getLocalProductImage(productName) {
     try {
-        const map = JSON.parse(localStorage.getItem("kantobites_product_images") || "{}");
+        const map = JSON.parse(
+            localStorage.getItem("kantobites_product_images") || "{}"
+        );
+
         return map[productName] || null;
-    } catch (e) {
+    } catch (error) {
         return null;
     }
 }
@@ -222,7 +255,11 @@ function editProduct(product) {
     document.getElementById("availability").value =
         product.availability_status ?? "Available";
 
-    setImagePreview(product.image_url || getLocalProductImage(product.product_name) || null);
+    setImagePreview(
+        product.image_url ||
+        getLocalProductImage(product.product_name) ||
+        null
+    );
 
     editingId = product.product_id;
 
@@ -322,7 +359,6 @@ async function loadProducts() {
 
         actionCell.append(editButton, deleteButton);
         row.appendChild(actionCell);
-
         table.appendChild(row);
     });
 
@@ -333,7 +369,7 @@ async function deleteProduct(product) {
     const confirmed = confirm(
         "Are you sure you want to delete " +
         product.product_name +
-        "?"
+        "?\n\nIf this product is connected to inventory, Supabase may prevent deletion to protect your records."
     );
 
     if (!confirmed) return;
@@ -344,7 +380,19 @@ async function deleteProduct(product) {
         .eq("product_id", product.product_id);
 
     if (error) {
-        showMessage("Delete error: " + error.message, true);
+        const isForeignKeyError =
+            error.code === "23503" ||
+            error.message.toLowerCase().includes("foreign key constraint");
+
+        if (isForeignKeyError) {
+            showMessage(
+                "Cannot delete this product because it is linked to Inventory. Keep the record and set its availability to Sold Out if you no longer offer it.",
+                true
+            );
+        } else {
+            showMessage("Delete error: " + error.message, true);
+        }
+
         return;
     }
 
@@ -356,8 +404,7 @@ async function deleteProduct(product) {
     showMessage("Product deleted successfully.");
 }
 
-// Edit and Delete click handling.
-table.addEventListener("click", async function(event) {
+table.addEventListener("click", async function (event) {
     const target = event.target instanceof Element
         ? event.target
         : event.target.parentElement;
@@ -392,14 +439,14 @@ table.addEventListener("click", async function(event) {
     }
 });
 
-cancelButton.addEventListener("click", function(event) {
+cancelButton.addEventListener("click", function (event) {
     event.preventDefault();
 
     resetForm();
     showMessage("Edit cancelled.");
 });
 
-form.addEventListener("submit", async function(event) {
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     if (isSaving) return;
@@ -459,22 +506,31 @@ form.addEventListener("submit", async function(event) {
     try {
         const { data: existingProducts, error: checkError } = await client
             .from("product")
-            .select("product_id, product_name")
-            .ilike("product_name", productData.product_name);
+            .select("product_id, product_name");
 
         if (checkError) {
             showMessage("Validation error: " + checkError.message, true);
             return;
         }
 
-        const hasDuplicate = (existingProducts || []).some(
-            (item) =>
-                item.product_name.trim().toLowerCase() === productData.product_name.toLowerCase() &&
-                item.product_id !== editingId
-        );
+        const newName = normalizeProductName(productData.product_name);
+
+        const hasDuplicate = (existingProducts || []).some(item => {
+            const sameName =
+                normalizeProductName(item.product_name) === newName;
+
+            const isDifferentProduct =
+                editingId === null ||
+                String(item.product_id) !== String(editingId);
+
+            return sameName && isDifferentProduct;
+        });
 
         if (hasDuplicate) {
-            showMessage("A product with this name already exists.", true);
+            showMessage(
+                "A product with this name already exists.",
+                true
+            );
             return;
         }
 
@@ -484,24 +540,37 @@ form.addEventListener("submit", async function(event) {
             result = await client
                 .from("product")
                 .update(productData)
-                .eq("product_id", editingId);
+                .eq("product_id", editingId)
+                .select("product_id")
+                .maybeSingle();
         } else {
             result = await client
                 .from("product")
-                .insert([productData]);
+                .insert([productData])
+                .select("product_id")
+                .maybeSingle();
         }
 
-        if (result.error && result.error.message && result.error.message.includes("image_url")) {
+        if (
+            result.error &&
+            result.error.message &&
+            result.error.message.includes("image_url")
+        ) {
             const { image_url, ...fallbackData } = productData;
+
             if (editingId !== null) {
                 result = await client
                     .from("product")
                     .update(fallbackData)
-                    .eq("product_id", editingId);
+                    .eq("product_id", editingId)
+                    .select("product_id")
+                    .maybeSingle();
             } else {
                 result = await client
                     .from("product")
-                    .insert([fallbackData]);
+                    .insert([fallbackData])
+                    .select("product_id")
+                    .maybeSingle();
             }
         }
 
@@ -510,23 +579,36 @@ form.addEventListener("submit", async function(event) {
             return;
         }
 
-        saveLocalProductImage(productData.product_name, selectedImageDataUrl);
+        if (!result.data) {
+            showMessage(
+                "No product was updated. Please check your Supabase permissions.",
+                true
+            );
+            return;
+        }
+
+        saveLocalProductImage(
+            productData.product_name,
+            selectedImageDataUrl
+        );
 
         const wasEditing = editingId !== null;
 
-        setImagePreview(null);
         resetForm();
 
-        await loadProducts();
+        const loaded = await loadProducts();
 
-        showMessage(
-            wasEditing
-                ? "Product updated successfully."
-                : "Product added successfully."
-        );
+        if (loaded) {
+            showMessage(
+                wasEditing
+                    ? "Product updated successfully."
+                    : "Product added successfully."
+            );
+        }
 
     } catch (error) {
         showMessage("Error: " + error.message, true);
+        console.error("Product save error:", error);
 
     } finally {
         isSaving = false;
@@ -534,15 +616,16 @@ form.addEventListener("submit", async function(event) {
     }
 });
 
-document.getElementById("logoutLink").addEventListener(
-    "click",
-    async function(event) {
+const logoutLink = document.getElementById("logoutLink");
+
+if (logoutLink) {
+    logoutLink.addEventListener("click", async function (event) {
         event.preventDefault();
 
         await client.auth.signOut();
         window.location.href = "index.html";
-    }
-);
+    });
+}
 
 async function initializeProductsPage() {
     if (!form || !table || !categorySelect) {
@@ -552,10 +635,12 @@ async function initializeProductsPage() {
 
     if (!window.supabase || !window.supabase.createClient) {
         showTableMessage("Supabase library failed to load.");
+
         showMessage(
             "Supabase library is not available. Check your internet connection and reload.",
             true
         );
+
         return;
     }
 

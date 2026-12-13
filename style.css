@@ -2431,3 +2431,255 @@ body.dashboard-body .logout-button:hover {
         min-width: 105px !important;
     }
 }
+
+
+
+/* =========================================
+   KANTOBITES ADMIN - SMOOTH OVERALL FIX
+   Applies to ALL admin pages
+   ========================================= */
+
+/* Smooth scrolling inside the actual admin content area */
+html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+body.dashboard-body {
+    overscroll-behavior: none;
+}
+
+/* Keep the sidebar stable while the content scrolls */
+body.dashboard-body .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.28) transparent;
+}
+
+/* Smooth scrolling for every admin module */
+body.dashboard-body .dashboard-main {
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #C9A99D #F4EDE7;
+}
+
+/* Keep the header steady at the top */
+body.dashboard-body .dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+}
+
+/* Prevent content from pushing outside the page */
+body.dashboard-body .dashboard-content,
+body.dashboard-body .module-content {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+/* Smooth transitions for interactive elements */
+body.dashboard-body .sidebar nav a,
+body.dashboard-body .logout-button,
+body.dashboard-body button,
+body.dashboard-body .dashboard-card,
+body.dashboard-body input,
+body.dashboard-body select,
+body.dashboard-body textarea {
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+/* Keep tables readable without breaking the whole page */
+body.dashboard-body .table-wrap,
+body.dashboard-body .table-card,
+body.dashboard-body .dashboard-content .table-wrap,
+body.dashboard-body .module-content .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #C9A99D #F4EDE7;
+}
+
+body.dashboard-body table {
+    max-width: 100%;
+}
+
+/* Avoid form and card overflow */
+body.dashboard-body .dashboard-content *,
+body.dashboard-body .module-content * {
+    min-width: 0;
+}
+
+body.dashboard-body input,
+body.dashboard-body select,
+body.dashboard-body textarea {
+    max-width: 100%;
+}
+
+/* Visible keyboard focus */
+body.dashboard-body a:focus-visible,
+body.dashboard-body button:focus-visible,
+body.dashboard-body input:focus-visible,
+body.dashboard-body select:focus-visible,
+body.dashboard-body textarea:focus-visible {
+    outline: 3px solid rgba(198, 90, 50, .35);
+    outline-offset: 2px;
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body.dashboard-body .dashboard-main {
+        scroll-behavior: auto;
+    }
+
+    body.dashboard-body *,
+    body.dashboard-body *::before,
+    body.dashboard-body *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Mobile admin layout */
+@media (max-width: 650px) {
+    body.dashboard-body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    body.dashboard-body .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    body.dashboard-body .dashboard-main {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin-left: 0;
+        overflow: visible;
+    }
+
+    body.dashboard-body .dashboard-header {
+        position: relative;
+        top: auto;
+    }
+}
+
+
+
+/* =========================================
+   KANTOBITES ADMIN SIDEBAR FINAL FIX
+   Consistent menu spacing and logout position
+========================================= */
+
+@media (min-width: 651px) {
+
+    body.dashboard-body .sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100vh !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    body.dashboard-body .sidebar nav {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        gap: 6px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    body.dashboard-body .sidebar nav a {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        flex: 0 0 auto !important;
+        min-height: 43px !important;
+        height: 43px !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    body.dashboard-body .sidebar > .logout-button {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        min-height: 43px !important;
+        height: 43px !important;
+        margin: 12px 0 0 !important;
+        padding: 10px 12px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+@media (max-width: 650px) {
+
+    body.dashboard-body .sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+    }
+
+    body.dashboard-body .sidebar nav {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: initial !important;
+        height: auto !important;
+        gap: 6px !important;
+        overflow: visible !important;
+    }
+
+    body.dashboard-body .sidebar nav a {
+        min-height: 43px !important;
+        height: 43px !important;
+        margin: 0 !important;
+    }
+
+    body.dashboard-body .sidebar > .logout-button {
+        width: 100% !important;
+        min-height: 43px !important;
+        height: 43px !important;
+        margin: 16px 0 0 !important;
+    }
+}

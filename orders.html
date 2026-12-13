@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Sales & Orders</title>
     <link rel="icon" type="image/png" href="kantobites-logo.png">
-
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -20,18 +19,12 @@
             --kb-cream: #FAF7F2;
             --kb-soft: #FBE9DF;
             --kb-border: #E8E3DC;
-            --kb-green: #174D3A;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        body.dashboard-body {
-            margin: 0;
-        }
+        body.dashboard-body { margin: 0; }
 
-        /* SIDEBAR BRAND */
         .sidebar-brand {
             display: flex;
             align-items: center;
@@ -47,7 +40,7 @@
             align-items: center;
             justify-content: center;
             padding: 7px;
-            background: #ffffff;
+            background: #fff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
             box-shadow: 0 5px 14px rgba(13,49,35,.18);
@@ -55,22 +48,15 @@
         }
 
         .kb-logo-image {
-            display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
-            object-position: center;
-            margin: 0;
-            padding: 0;
-            border: 0;
             border-radius: 10px;
-            background: transparent;
         }
 
         .sidebar-brand > span {
             font-size: 20px;
             font-weight: 800;
-            line-height: 1.2;
         }
 
         .dashboard-body .sidebar nav a {
@@ -86,7 +72,6 @@
             flex-shrink: 0;
         }
 
-        /* PAGE LAYOUT */
         .orders-page {
             display: flex;
             flex-direction: column;
@@ -94,12 +79,9 @@
             width: 100%;
             min-width: 0;
             padding: 26px 28px 38px;
-            box-sizing: border-box;
         }
 
-        .orders-page .dashboard-header {
-            margin-bottom: 0;
-        }
+        .orders-page .dashboard-header { margin-bottom: 0; }
 
         .orders-page .dashboard-header h1 {
             color: var(--kb-brown);
@@ -107,7 +89,6 @@
             font-size: 28px;
             font-weight: 800;
             letter-spacing: -.6px;
-            line-height: 1.25;
         }
 
         .orders-page .welcome-label {
@@ -120,31 +101,22 @@
         .orders-page .dashboard-header p:last-child {
             color: var(--kb-muted);
             font-size: 14px;
-            line-height: 1.5;
         }
 
-        /* CARDS */
         .orders-page .module-card {
             width: 100%;
             min-width: 0;
             padding: 26px;
-            background: #ffffff;
+            background: #fff;
             border: 1px solid var(--kb-border);
             border-radius: 15px;
             box-shadow: 0 5px 18px rgba(51,37,30,.045);
-            transition: box-shadow .2s ease;
         }
 
-        .orders-page .module-card:hover {
-            box-shadow: 0 8px 22px rgba(51,37,30,.07);
-        }
-
-        /* CARD HEADINGS */
         .orders-page .card-heading {
             display: flex;
             align-items: center;
             gap: 13px;
-            min-width: 0;
             margin-bottom: 23px;
         }
 
@@ -152,19 +124,17 @@
             width: 46px;
             height: 46px;
             min-width: 46px;
-            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--kb-soft);
             color: var(--kb-chili);
-            flex-shrink: 0;
+            border-radius: 13px;
         }
 
         .orders-page .heading-icon i {
             width: 21px;
             height: 21px;
-            stroke-width: 2.2;
         }
 
         .orders-page .card-heading h2 {
@@ -172,7 +142,6 @@
             color: var(--kb-brown);
             font-size: 18px;
             font-weight: 750;
-            line-height: 1.3;
         }
 
         .orders-page .card-heading p {
@@ -185,14 +154,12 @@
         /* CREATE ORDER FORM */
         #orderForm {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
             align-items: end;
         }
 
-        #orderForm > div {
-            min-width: 0;
-        }
+        #orderForm > div { min-width: 0; }
 
         #orderForm label {
             display: block;
@@ -200,12 +167,10 @@
             color: var(--kb-brown);
             font-size: 13px;
             font-weight: 700;
-            line-height: 1.4;
         }
 
         #orderForm input,
         #orderForm select {
-            display: block;
             width: 100%;
             min-width: 0;
             min-height: 47px;
@@ -216,23 +181,16 @@
             color: var(--kb-brown);
             font-family: inherit;
             font-size: 13px;
-            line-height: 1.4;
-            transition: border-color .2s, box-shadow .2s, background .2s;
         }
 
         #orderForm input:focus,
         #orderForm select:focus {
             outline: none;
             border-color: var(--kb-chili);
-            background: #ffffff;
+            background: #fff;
             box-shadow: 0 0 0 3px rgba(169,54,34,.11);
         }
 
-        #orderForm input::placeholder {
-            color: #A49A90;
-        }
-
-        /* PRIMARY BUTTON */
         .orders-page .primary-button {
             grid-column: 1 / -1;
             min-height: 45px;
@@ -245,29 +203,26 @@
             border: 1px solid var(--kb-chili);
             border-radius: 9px;
             background: var(--kb-chili);
-            color: #ffffff;
+            color: #fff;
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: background .2s, transform .2s, box-shadow .2s;
         }
 
         .orders-page .primary-button:hover {
             background: var(--kb-chili-dark);
             border-color: var(--kb-chili-dark);
-            box-shadow: 0 4px 10px rgba(169,54,34,.16);
-            transform: translateY(-1px);
         }
 
-        .orders-page .primary-button:active {
-            transform: translateY(0);
+        .orders-page .primary-button:disabled {
+            opacity: .6;
+            cursor: wait;
         }
 
         .orders-page .primary-button i {
             width: 17px;
             height: 17px;
-            flex-shrink: 0;
         }
 
         #message {
@@ -279,7 +234,6 @@
             line-height: 1.5;
         }
 
-        /* ORDER HISTORY HEADER */
         .orders-history-heading {
             display: flex;
             align-items: center;
@@ -289,11 +243,8 @@
             margin-bottom: 17px;
         }
 
-        .orders-history-heading .card-heading {
-            margin-bottom: 0;
-        }
+        .orders-history-heading .card-heading { margin-bottom: 0; }
 
-        /* REFRESH BUTTON */
         #refreshButton {
             min-height: 40px;
             display: inline-flex;
@@ -308,20 +259,14 @@
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
-            line-height: 1;
             cursor: pointer;
-            transition: background .2s, border-color .2s;
         }
 
-        #refreshButton:hover {
-            background: #F6DCD1;
-            border-color: var(--kb-chili);
-        }
+        #refreshButton:hover { background: #F6DCD1; }
 
         #refreshButton i {
             width: 16px;
             height: 16px;
-            flex-shrink: 0;
         }
 
         .orders-history-description {
@@ -339,130 +284,89 @@
             overflow-y: hidden;
             border: 1px solid var(--kb-border);
             border-radius: 11px;
-            margin-top: 17px;
-            background: #ffffff;
+            background: #fff;
             scrollbar-width: thin;
-            scrollbar-color: #C8B9AE #F6F1EC;
         }
 
         .orders-table-wrap table {
             width: 100%;
-            min-width: 1050px;
+            min-width: 1100px;
             table-layout: fixed;
             border-collapse: collapse;
-            border-spacing: 0;
         }
 
-        /* TABLE COLUMN WIDTHS */
         .orders-table-wrap th:nth-child(1),
-        .orders-table-wrap td:nth-child(1) {
-            width: 10%;
-        }
+        .orders-table-wrap td:nth-child(1) { width: 7%; }
 
         .orders-table-wrap th:nth-child(2),
-        .orders-table-wrap td:nth-child(2) {
-            width: 17%;
-        }
+        .orders-table-wrap td:nth-child(2) { width: 15%; }
 
         .orders-table-wrap th:nth-child(3),
-        .orders-table-wrap td:nth-child(3) {
-            width: 15%;
-        }
+        .orders-table-wrap td:nth-child(3) { width: 17%; }
 
         .orders-table-wrap th:nth-child(4),
-        .orders-table-wrap td:nth-child(4) {
-            width: 16%;
-        }
+        .orders-table-wrap td:nth-child(4) { width: 15%; }
 
         .orders-table-wrap th:nth-child(5),
-        .orders-table-wrap td:nth-child(5) {
-            width: 17%;
-        }
+        .orders-table-wrap td:nth-child(5) { width: 13%; }
 
         .orders-table-wrap th:nth-child(6),
-        .orders-table-wrap td:nth-child(6) {
-            width: 11%;
-        }
+        .orders-table-wrap td:nth-child(6) { width: 9%; }
 
         .orders-table-wrap th:nth-child(7),
-        .orders-table-wrap td:nth-child(7) {
-            width: 14%;
-        }
+        .orders-table-wrap td:nth-child(7) { width: 24%; }
 
         .orders-table-wrap thead th {
-            height: 52px;
-            padding: 15px 14px;
-            background: #FBE9DF;
+            height: 50px;
+            padding: 14px 12px;
+            background: var(--kb-soft);
             color: var(--kb-brown);
             text-align: left;
-            vertical-align: middle;
             font-size: 12px;
             font-weight: 750;
-            line-height: 1.35;
             white-space: nowrap;
-            letter-spacing: .2px;
             border-bottom: 1px solid #EEDDD3;
         }
 
-        .orders-table-wrap tbody tr {
-            transition: background .15s ease;
-        }
-
-        .orders-table-wrap tbody tr:hover {
-            background: #FCF8F4;
-        }
+        .orders-table-wrap tbody tr:hover { background: #FCF8F4; }
 
         .orders-table-wrap tbody td {
-            min-height: 56px;
-            padding: 14px;
+            padding: 13px 12px;
             border-top: 1px solid #F0EBE5;
             color: #51463E;
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1.5;
             vertical-align: middle;
-            text-align: left;
             overflow-wrap: anywhere;
         }
 
-        .orders-table-wrap tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        /* ORDER ID */
         .orders-table-wrap tbody td:first-child {
             color: var(--kb-brown);
             font-weight: 800;
             white-space: nowrap;
-            letter-spacing: .2px;
         }
 
-        /* CUSTOMER */
         .orders-table-wrap tbody td:nth-child(2) {
             color: var(--kb-brown);
             font-weight: 600;
         }
 
-        /* DATE */
-        .orders-table-wrap tbody td:nth-child(3) {
-            white-space: nowrap;
-        }
+        .orders-table-wrap tbody td:nth-child(3) { white-space: nowrap; }
 
-        /* TOTAL */
         .orders-table-wrap tbody td:nth-child(6) {
             color: var(--kb-brown);
             font-weight: 750;
             white-space: nowrap;
         }
 
-        /* PAYMENT METHOD */
         .payment-method {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 27px;
-            padding: 5px 10px;
+            min-height: 26px;
+            padding: 5px 9px;
             border-radius: 20px;
-            background: #FBE9DF;
+            background: var(--kb-soft);
             color: var(--kb-chili-dark);
             font-size: 11px;
             font-weight: 700;
@@ -470,151 +374,164 @@
             white-space: nowrap;
         }
 
-        /* STATUS SELECT */
-        #ordersTable select.status-select {
-            display: inline-block !important;
-            appearance: auto !important;
-            -webkit-appearance: menulist !important;
-            width: 145px !important;
-            min-width: 145px !important;
-            height: 39px !important;
-            padding: 7px 9px !important;
-            margin: 3px 5px 3px 0 !important;
-            border: 1px solid #DED8D0 !important;
-            border-radius: 8px !important;
-            background: #FDFBF8 !important;
-            color: var(--kb-brown) !important;
-            font-family: Arial, sans-serif !important;
-            font-size: 12px !important;
-            line-height: normal !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            cursor: pointer !important;
-            vertical-align: middle;
+        .orders-table-wrap td:last-child {
+            min-width: 245px;
+            white-space: normal;
         }
 
-        #ordersTable select.status-select:focus {
-            outline: none;
-            border-color: var(--kb-chili) !important;
-            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
-        }
-
-        #ordersTable select.status-select:disabled {
-            cursor: not-allowed !important;
-            opacity: .55 !important;
-        }
-
-        /* UPDATE STATUS BUTTON */
-        #ordersTable .update-status-button {
-            display: inline-flex !important;
+        .order-action-controls {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            min-width: 75px;
-            min-height: 39px;
-            padding: 8px 12px;
-            margin: 3px 0;
-            border: 1px solid var(--kb-chili);
-            border-radius: 8px;
-            background: var(--kb-chili);
-            color: #ffffff;
+            gap: 6px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        #ordersTable select.status-select {
+            flex: 1 1 auto;
+            width: 1px;
+            min-width: 0;
+            height: 36px;
+            margin: 0;
+            padding: 6px 7px;
+            border: 1px solid #DED8D0;
+            border-radius: 7px;
+            background: #FDFBF8;
+            color: var(--kb-brown);
             font-family: inherit;
-            font-size: 12px;
+            font-size: 11px;
+        }
+
+        #ordersTable .update-status-button,
+        #ordersTable .view-details-button {
+            flex: 0 0 auto;
+            min-width: 65px;
+            min-height: 36px;
+            padding: 7px 10px;
+            border: 1px solid #D9B4A8;
+            border-radius: 7px;
+            background: #FBE9DF;
+            color: var(--kb-chili-dark);
+            font-family: inherit;
+            font-size: 11px;
             font-weight: 700;
-            line-height: 1;
             cursor: pointer;
-            vertical-align: middle;
-            transition: background .2s, border-color .2s;
         }
 
-        #ordersTable .update-status-button:hover {
-            background: var(--kb-chili-dark);
-            border-color: var(--kb-chili-dark);
+        #ordersTable .update-status-button:hover,
+        #ordersTable .view-details-button:hover {
+            background: #F3D8CC;
+            border-color: var(--kb-chili);
         }
 
-        #ordersTable .update-status-button:disabled {
+        #ordersTable button:disabled {
             opacity: .5;
             cursor: not-allowed;
         }
 
-        #ordersTable td:last-child {
-            min-width: 245px;
-            white-space: nowrap;
-        }
-
-        /* EMPTY / LOADING ROW */
         .orders-table-wrap tbody td[colspan] {
             padding: 28px 16px;
             color: var(--kb-muted);
             text-align: center;
         }
 
-        /* TABLET */
-        @media (max-width: 950px) {
-            #orderForm {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .orders-page {
-                padding: 22px 18px 30px;
-            }
+        /* ORDER DETAILS MODAL */
+        .order-details-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(30,25,22,.55);
         }
 
-        /* MOBILE */
-        @media (max-width: 700px) {
-            .kb-logo-badge {
-                width: 58px;
-                height: 58px;
-                min-width: 58px;
-            }
+        .order-details-modal {
+            width: 100%;
+            max-width: 520px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 15px 45px rgba(0,0,0,.18);
+        }
 
+        .order-details-modal h2 {
+            margin: 0 0 18px;
+            color: var(--kb-brown);
+            font-size: 20px;
+        }
+
+        .order-details-modal p {
+            margin: 9px 0;
+            color: #51463E;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .order-details-modal table {
+            width: 100%;
+            min-width: 0;
+            margin-top: 18px;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        .order-details-modal th,
+        .order-details-modal td {
+            padding: 10px 7px;
+            border-bottom: 1px solid var(--kb-border);
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .order-details-modal th {
+            background: var(--kb-soft);
+            color: var(--kb-brown);
+        }
+
+        .order-details-close {
+            display: block;
+            margin: 20px 0 0 auto;
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--kb-chili);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 950px) {
+            #orderForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .orders-page { padding: 22px 18px 30px; }
+        }
+
+        @media (max-width: 700px) {
             .orders-page {
                 gap: 18px;
                 padding: 18px 12px 26px;
             }
 
-            .orders-page .module-card {
-                padding: 18px;
-            }
-
-            .orders-page .dashboard-header h1 {
-                font-size: 24px;
-            }
-
-            #orderForm {
-                grid-template-columns: 1fr;
-            }
-
-            .orders-page .primary-button {
-                width: 100%;
-            }
-
-            .orders-history-heading {
-                align-items: flex-start;
-            }
-
-            #refreshButton {
-                width: 100%;
-            }
+            .orders-page .module-card { padding: 18px; }
+            .orders-page .dashboard-header h1 { font-size: 24px; }
+            #orderForm { grid-template-columns: 1fr; }
+            .orders-page .primary-button { width: 100%; }
+            .orders-history-heading { align-items: flex-start; }
+            #refreshButton { width: 100%; }
         }
 
         @media (max-width: 420px) {
-            .orders-page .card-heading {
-                gap: 10px;
-            }
-
+            .orders-page .card-heading { gap: 10px; }
             .orders-page .heading-icon {
                 width: 42px;
                 height: 42px;
                 min-width: 42px;
             }
-
-            .orders-page .card-heading h2 {
-                font-size: 16px;
-            }
-
-            .orders-page .card-heading p {
-                font-size: 12px;
-            }
+            .orders-page .card-heading h2 { font-size: 16px; }
+            .orders-page .card-heading p { font-size: 12px; }
         }
     </style>
 </head>
@@ -622,12 +539,9 @@
 <body class="dashboard-body">
 
     <aside class="sidebar">
-
         <div class="sidebar-brand">
             <div class="kb-logo-badge">
-                <img src="kantobites-logo.png"
-                     alt="KantoBites Logo"
-                     class="kb-logo-image">
+                <img src="kantobites-logo.png" alt="KantoBites Logo" class="kb-logo-image">
             </div>
             <span>KantoBites</span>
         </div>
@@ -655,38 +569,30 @@
         <button id="signOutButton" class="logout-button" type="button">
             <i data-lucide="log-out"></i>Sign Out
         </button>
-
     </aside>
 
     <main class="dashboard-main">
-
         <header class="dashboard-header">
             <div>
                 <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
                 <h1>Sales & Orders</h1>
-                <p>Create customer orders and monitor their status.</p>
+                <p>Create customer orders and monitor their statuses.</p>
             </div>
-
             <div class="admin-info">Organization Admin</div>
         </header>
 
         <section class="orders-page">
 
-            <!-- CREATE ORDER -->
             <section class="module-card">
-
                 <div class="card-heading">
-                    <div class="heading-icon">
-                        <i data-lucide="shopping-cart"></i>
-                    </div>
+                    <div class="heading-icon"><i data-lucide="shopping-cart"></i></div>
                     <div>
                         <h2>Create Order</h2>
-                        <p>Enter customer and product details to create a new order.</p>
+                        <p>Enter customer, product, quantity, and payment details.</p>
                     </div>
                 </div>
 
                 <form id="orderForm">
-
                     <div>
                         <label for="customer">Customer</label>
                         <select id="customer" required>
@@ -703,36 +609,33 @@
 
                     <div>
                         <label for="quantity">Quantity</label>
-                        <input
-                            id="quantity"
-                            type="number"
-                            min="1"
-                            step="1"
-                            placeholder="Enter quantity"
-                            required
-                        >
+                        <input id="quantity" type="number" min="1" step="1"
+                               placeholder="Enter quantity" required>
+                    </div>
+
+                    <div>
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="COD">Cash on Delivery</option>
+                            <option value="GCash">GCash</option>
+                        </select>
                     </div>
 
                     <button class="primary-button" type="submit">
                         <i data-lucide="plus-circle"></i>
-                        Create Pending Order
+                        Create Order
                     </button>
-
                 </form>
 
-                <p id="message" role="status"></p>
-
+                <p id="message" role="status" aria-live="polite"></p>
             </section>
 
-            <!-- ORDER HISTORY -->
             <section class="module-card">
-
                 <div class="orders-history-heading">
-
                     <div class="card-heading">
-                        <div class="heading-icon">
-                            <i data-lucide="clipboard-list"></i>
-                        </div>
+                        <div class="heading-icon"><i data-lucide="clipboard-list"></i></div>
                         <div>
                             <h2>Order History</h2>
                             <p>Review and manage customer orders.</p>
@@ -743,15 +646,13 @@
                         <i data-lucide="refresh-cw"></i>
                         Refresh Orders
                     </button>
-
                 </div>
 
                 <p class="orders-history-description">
-                    View orders, payment methods, and update order status.
+                    View orders, payment methods, and update order statuses.
                 </p>
 
                 <div class="orders-table-wrap">
-
                     <table>
                         <thead>
                             <tr>
@@ -764,28 +665,19 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-
                         <tbody id="ordersTable">
-                            <tr>
-                                <td colspan="7">Loading orders...</td>
-                            </tr>
+                            <tr><td colspan="7">Loading orders...</td></tr>
                         </tbody>
                     </table>
-
                 </div>
-
             </section>
 
         </section>
-
     </main>
 
     <script src="orders.js"></script>
     <script>
-        if (window.lucide) {
-            lucide.createIcons();
-        }
+        if (window.lucide) lucide.createIcons();
     </script>
-
 </body>
 </html>

@@ -38,6 +38,8 @@
             scroll-behavior: smooth;
             scroll-padding-top: 140px;
             overflow-y: scroll;
+            scrollbar-gutter: stable;
+            overflow-anchor: none;
         }
 
         body {
@@ -45,7 +47,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
+            overflow-x: clip;
             background: var(--warm-cream);
             color: var(--dark-brown);
             font-family: 'Instrument Sans', sans-serif;
@@ -63,15 +65,21 @@
             font-family: 'Mulish', sans-serif;
         }
 
-        /* HEADER */
+        /* STICKY HEADER AND NAVIGATION */
 
         .site-shell {
             position: sticky;
             top: 0;
             z-index: 1000;
             width: 100%;
+            flex-shrink: 0;
             background: white;
             box-shadow: 0 3px 12px rgba(51, 37, 30, .06);
+            transform: none;
+            transition: none;
+            animation: none;
+            overflow: visible;
+            isolation: isolate;
         }
 
         .site-header {
@@ -136,7 +144,7 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s ease;
+            transition: background-color .2s ease, color .2s ease;
         }
 
         .sign-out-button i,
@@ -159,12 +167,22 @@
 
         .site-nav {
             width: 100%;
+            height: 60px;
             background: var(--nav-brown);
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            overscroll-behavior-x: contain;
+        }
+
+        .site-nav::-webkit-scrollbar {
+            display: none;
         }
 
         .nav-container {
             width: 100%;
             max-width: 1200px;
+            height: 60px;
             min-height: 60px;
             margin: 0 auto;
             padding: 9px 24px;
@@ -179,6 +197,7 @@
             width: 100%;
             max-width: 180px;
             min-width: 0;
+            height: 42px;
             min-height: 42px;
             padding: 10px 8px;
             display: inline-flex;
@@ -219,6 +238,11 @@
 
         .nav-link.active:hover {
             background: var(--chili-red-hover);
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid var(--soft-highlight);
+            outline-offset: 2px;
         }
 
         .cart-badge {
@@ -312,7 +336,7 @@
             border-radius: 999px;
             font-size: 13px;
             font-weight: 800;
-            transition: .2s ease;
+            transition: background-color .2s ease, transform .2s ease;
         }
 
         .primary-link:hover {
@@ -452,6 +476,12 @@
         }
 
         .image-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             color: var(--chili-red);
             padding: 15px;
@@ -468,6 +498,7 @@
         }
 
         .product-details {
+            min-width: 0;
             display: flex;
             flex-direction: column;
             flex: 1;
@@ -486,6 +517,7 @@
 
         .product-name {
             color: var(--dark-brown);
+            font-family: 'Mulish', sans-serif;
             font-size: 16px;
             font-weight: 800;
             line-height: 1.4;
@@ -577,7 +609,7 @@
             border-radius: 999px;
             font-size: 13px;
             font-weight: 800;
-            transition: .2s ease;
+            transition: background-color .2s ease, transform .2s ease;
         }
 
         .shopping-link:hover {
@@ -654,20 +686,11 @@
                 font-size: 12px;
             }
 
-            .site-nav {
-                overflow-x: auto;
-                overscroll-behavior-x: contain;
-                scrollbar-width: none;
-            }
-
-            .site-nav::-webkit-scrollbar {
-                display: none;
-            }
-
             .nav-container {
                 display: flex;
                 width: max-content;
                 min-width: 100%;
+                max-width: none;
                 justify-content: flex-start;
                 padding: 9px 14px;
                 gap: 10px;
@@ -852,8 +875,6 @@
 
         </div>
     </header>
-
-    <!-- SIX CUSTOMER NAVIGATION LINKS -->
 
     <nav class="site-nav" aria-label="Customer navigation">
         <div class="nav-container">
@@ -1056,7 +1077,8 @@ const productImages = {
     "Hotdog on Stick": "product-images/hotdog-on-stick.jpg",
     "Kikiam": "product-images/kikiam.jpg",
     "Kwek-Kwek": "product-images/kwek-kwek.jpg",
-    "Squid Balls": "product-images/squid-balls.jpg"
+    "Squid Balls": "product-images/squid-balls.jpg",
+    "Cheese Sticks": "product-images/cheese-sticks.jpg"
 };
 
 const productStatus =
@@ -1099,6 +1121,29 @@ function money(value) {
     return Number.isFinite(amount)
         ? amount.toFixed(2)
         : "0.00";
+}
+
+/* LOCAL PRODUCT IMAGES */
+
+function getLocalProductImages() {
+    try {
+        const savedImages = JSON.parse(
+            localStorage.getItem("kantobites_product_images") || "{}"
+        );
+
+        if (
+            savedImages &&
+            typeof savedImages === "object" &&
+            !Array.isArray(savedImages)
+        ) {
+            return savedImages;
+        }
+
+    } catch (error) {
+        console.warn("Unable to read saved product images:", error);
+    }
+
+    return {};
 }
 
 /* CUSTOMER SESSION */
@@ -1252,12 +1297,15 @@ function renderHomeProducts(selectedCategory = "all") {
         return;
     }
 
+    const localImages = getLocalProductImages();
+
     productContainer.innerHTML = filteredProducts.map(product => {
 
         const name = product.product_name || "";
 
         const imagePath =
             product.image_url ||
+            localImages[name] ||
             productImages[name] ||
             "";
 
@@ -1277,7 +1325,7 @@ function renderHomeProducts(selectedCategory = "all") {
                     class="product-image"
                     loading="lazy"
                     decoding="async"
-                    onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block';"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
                 >
 
                 <div class="image-fallback" style="display:none;">
@@ -1317,7 +1365,7 @@ function renderHomeProducts(selectedCategory = "all") {
                         </strong>
 
                         <span class="product-unit">
-                            / ${escapeHTML(product.unit_of_measurement)}
+                            / ${escapeHTML(product.unit_of_measurement || "piece")}
                         </span>
                     </p>
 
@@ -1432,7 +1480,7 @@ function updateCartBadge() {
         const count = Array.isArray(cart)
             ? cart.reduce((sum, item) => {
                 return sum +
-                    Math.max(0, Number(item.quantity) || 1);
+                    Math.max(0, Number(item.quantity) || 0);
             }, 0)
             : 0;
 
@@ -1454,6 +1502,10 @@ function updateCartBadge() {
 
 async function initializeHome() {
 
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+
     updateCartBadge();
 
     const signedIn = await checkCustomerSession();
@@ -1463,12 +1515,6 @@ async function initializeHome() {
     }
 
     await loadHomeData();
-}
-
-/* INITIALIZE ICONS */
-
-if (window.lucide) {
-    window.lucide.createIcons();
 }
 
 /* START PAGE */

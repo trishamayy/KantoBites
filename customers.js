@@ -2,7 +2,15 @@
 const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
 
-const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const ADMIN_USER_ID = "50304e72-eeae-4887-b63e-f0963ea48ef2";
+
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+    }
+});
 
 const customerForm = document.getElementById("customerForm");
 const customerTable = document.getElementById("customerTable");
@@ -18,6 +26,8 @@ const logoutLink = document.getElementById("logoutLink");
 
 let customerTypes = [];
 let editingId = null;
+let currentAdmin = null;
+let isSaving = false;
 
 // DISPLAY MESSAGE
 function showMessage(text, success = false) {
@@ -28,7 +38,7 @@ function showMessage(text, success = false) {
     message.style.display = "block";
 }
 
-// PREVENT HTML INJECTION
+// ESCAPE HTML
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -62,19 +72,50 @@ function findTypeName(typeId) {
     return found ? getTypeName(found) : "Unknown";
 }
 
-// CHECK ADMIN SESSION
+// VERIFY AUTHENTICATED ADMIN
 async function checkSession() {
-    const { data, error } = await client.auth.getSession();
+    const { data, error } = await client.auth.getUser();
 
-    if (error || !data.session) {
-        window.location.href = "index.html";
+    if (error || !data?.user) {
+        showMessage("Your session has expired. Please sign in again.");
+        window.location.replace("index.html");
         return false;
     }
+
+    if (data.user.id !== ADMIN_USER_ID) {
+        await client.auth.signOut();
+
+        showMessage("Unauthorized account. Admin access only.");
+        window.location.replace("index.html");
+        return false;
+    }
+
+    currentAdmin = data.user;
+
+    console.log("Verified KantoBites Admin:", currentAdmin.id);
 
     return true;
 }
 
-// LOAD ONLY RESTAURANT AND RESELLER
+// RECHECK ADMIN BEFORE DATABASE CHANGES
+async function verifyAdmin() {
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data?.user) {
+        showMessage("Your session has expired. Please sign in again.");
+        return false;
+    }
+
+    if (data.user.id !== ADMIN_USER_ID) {
+        showMessage("Unauthorized account. Admin access only.");
+        return false;
+    }
+
+    currentAdmin = data.user;
+    return true;
+}
+
+// LOAD RESTAURANT AND RESELLER TYPES
 async function loadCustomerTypes() {
     typeSelect.innerHTML =
         '<option value="">Loading customer types...</option>';
@@ -88,9 +129,8 @@ async function loadCustomerTypes() {
         typeSelect.innerHTML =
             '<option value="">Unable to load types</option>';
 
-        showMessage(
-            "Could not load customer types: " + error.message
-        );
+        showMessage("Could not load customer types: " + error.message);
+        console.error("Customer type error:", error);
 
         return false;
     }
@@ -99,7 +139,6 @@ async function loadCustomerTypes() {
 
     const allowedTypes = customerTypes.filter(type => {
         const name = getTypeName(type).trim().toLowerCase();
-
         return name === "restaurant" || name === "reseller";
     });
 
@@ -108,17 +147,15 @@ async function loadCustomerTypes() {
 
     allowedTypes.forEach(type => {
         const option = document.createElement("option");
-
         option.value = getTypeId(type);
         option.textContent = getTypeName(type);
-
         typeSelect.appendChild(option);
     });
 
     return true;
 }
 
-// LOAD ACTIVE CUSTOMERS ONLY
+// LOAD ACTIVE CUSTOMERS
 async function loadCustomers() {
     customerTable.innerHTML =
         '<tr><td colspan="7">Loading customers...</td></tr>';
@@ -133,10 +170,7 @@ async function loadCustomers() {
         customerTable.innerHTML =
             '<tr><td colspan="7">Unable to load customers.</td></tr>';
 
-        showMessage(
-            "Could not load customers: " + error.message
-        );
-
+        showMessage("Could not load customers: " + error.message);
         console.error("Load customers error:", error);
 
         return false;
@@ -152,26 +186,17 @@ async function loadCustomers() {
     customerTable.innerHTML = data.map(customer => `
         <tr>
             <td>${escapeHTML(customer.customer_id)}</td>
-
             <td>${escapeHTML(customer.customer_name)}</td>
-
-            <td>${escapeHTML(
-                findTypeName(customer.customer_type_id)
-            )}</td>
-
+            <td>${escapeHTML(findTypeName(customer.customer_type_id))}</td>
             <td>${escapeHTML(customer.email || "")}</td>
-
             <td>${escapeHTML(customer.contact_number || "")}</td>
-
             <td>${escapeHTML(customer.address || "")}</td>
-
             <td>
                 <button
                     type="button"
                     onclick="editCustomer(${Number(customer.customer_id)})">
                     Edit
                 </button>
-
                 <button
                     type="button"
                     onclick="deleteCustomer(${Number(customer.customer_id)})">
@@ -186,6 +211,8 @@ async function loadCustomers() {
 
 // EDIT CUSTOMER
 async function editCustomer(id) {
+    if (!(await verifyAdmin())) return;
+
     const { data, error } = await client
         .from("customer")
         .select("*")
@@ -194,10 +221,8 @@ async function editCustomer(id) {
         .single();
 
     if (error) {
-        showMessage(
-            "Could not load customer: " + error.message
-        );
-
+        showMessage("Could not load customer: " + error.message);
+        console.error("Edit customer error:", error);
         return;
     }
 
@@ -217,18 +242,14 @@ async function editCustomer(id) {
     cancelButton.hidden = false;
     cancelButton.style.display = "inline-flex";
 
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // RESET FORM
 function resetForm() {
     customerForm.reset();
-
     editingId = null;
 
     formTitle.innerHTML =
@@ -240,12 +261,13 @@ function resetForm() {
     cancelButton.hidden = true;
     cancelButton.style.display = "none";
 
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
 }
 
 // ARCHIVE CUSTOMER
-// Preserves existing orders and payment history.
 async function deleteCustomer(id) {
+    if (!(await verifyAdmin())) return;
+
     const confirmed = confirm(
         "Are you sure you want to archive this customer?\n\n" +
         "The customer will be removed from the active Customer List.\n\n" +
@@ -257,28 +279,21 @@ async function deleteCustomer(id) {
     try {
         const { data, error } = await client
             .from("customer")
-            .update({
-                is_active: false
-            })
+            .update({ is_active: false })
             .eq("customer_id", id)
             .eq("is_active", true)
             .select("customer_id");
 
         if (error) {
-            showMessage(
-                "Could not archive customer: " + error.message
-            );
-
+            showMessage("Could not archive customer: " + error.message);
             console.error("Archive error:", error);
-
             return;
         }
 
         if (!data || data.length === 0) {
             showMessage(
-                "Customer was not archived. Please check Supabase UPDATE permissions and RLS policies."
+                "No customer was archived. Check the Admin UPDATE permission."
             );
-
             return;
         }
 
@@ -286,20 +301,15 @@ async function deleteCustomer(id) {
             resetForm();
         }
 
-        const refreshed = await loadCustomers();
+        await loadCustomers();
 
-        if (refreshed) {
-            showMessage(
-                "Customer archived successfully. Existing Orders and Payments are preserved.",
-                true
-            );
-        }
-
-    } catch (error) {
         showMessage(
-            "Archive error: " + error.message
+            "Customer archived successfully. Existing Orders and Payments are preserved.",
+            true
         );
 
+    } catch (error) {
+        showMessage("Archive error: " + error.message);
         console.error(error);
     }
 }
@@ -308,31 +318,22 @@ async function deleteCustomer(id) {
 customerForm.addEventListener("submit", async event => {
     event.preventDefault();
 
+    if (isSaving) return;
+    if (!(await verifyAdmin())) return;
+
     const selectedType = customerTypes.find(
-        type =>
-            String(getTypeId(type)) === String(typeSelect.value)
+        type => String(getTypeId(type)) === String(typeSelect.value)
     );
 
     if (!selectedType) {
-        showMessage(
-            "Please select Restaurant or Reseller."
-        );
-
+        showMessage("Please select Restaurant or Reseller.");
         return;
     }
 
-    const selectedName = getTypeName(selectedType)
-        .trim()
-        .toLowerCase();
+    const selectedName = getTypeName(selectedType).trim().toLowerCase();
 
-    if (
-        selectedName !== "restaurant" &&
-        selectedName !== "reseller"
-    ) {
-        showMessage(
-            "Only Restaurant and Reseller are allowed."
-        );
-
+    if (selectedName !== "restaurant" && selectedName !== "reseller") {
+        showMessage("Only Restaurant and Reseller are allowed.");
         return;
     }
 
@@ -348,67 +349,79 @@ customerForm.addEventListener("submit", async event => {
         return;
     }
 
+    isSaving = true;
     saveButton.disabled = true;
 
-    let result;
-
     try {
-        if (editingId !== null) {
+        let result;
 
+        if (editingId !== null) {
             result = await client
                 .from("customer")
                 .update(customerData)
                 .eq("customer_id", editingId)
-                .eq("is_active", true);
+                .eq("is_active", true)
+                .select("customer_id");
 
         } else {
-
             result = await client
                 .from("customer")
                 .insert([{
                     ...customerData,
                     is_active: true
-                }]);
-
+                }])
+                .select("customer_id");
         }
 
-    } catch (error) {
-        saveButton.disabled = false;
+        if (result.error) {
+            console.error("Save customer error:", result.error);
 
-        showMessage(
-            "Could not save customer: " + error.message
-        );
+            if (result.error.code === "42501") {
+                showMessage(
+                    "Database permission denied. The Admin session was verified, but Supabase rejected the operation. The customer data was not saved."
+                );
+            } else {
+                showMessage(
+                    "Could not save customer: " + result.error.message
+                );
+            }
 
-        return;
-    }
+            return;
+        }
 
-    saveButton.disabled = false;
+        if (!result.data || result.data.length === 0) {
+            showMessage(
+                "No customer record was returned. Please refresh and check the customer list."
+            );
+            return;
+        }
 
-    if (result.error) {
-        showMessage(
-            "Could not save customer: " + result.error.message
-        );
+        const wasEditing = editingId !== null;
 
-        console.error(result.error);
+        resetForm();
 
-        return;
-    }
+        await loadCustomers();
 
-    const wasEditing = editingId !== null;
-
-    resetForm();
-
-    const refreshed = await loadCustomers();
-
-    if (refreshed) {
         showMessage(
             wasEditing
                 ? "Customer updated successfully."
                 : "Customer added successfully.",
             true
         );
+
+    } catch (error) {
+        showMessage("Could not save customer: " + error.message);
+        console.error("Customer save exception:", error);
+
+    } finally {
+        isSaving = false;
+        saveButton.disabled = false;
     }
 });
+
+// MAKE FUNCTIONS AVAILABLE TO TABLE BUTTONS
+window.editCustomer = editCustomer;
+window.deleteCustomer = deleteCustomer;
 
 // CANCEL EDIT
 cancelButton.addEventListener("click", resetForm);
@@ -421,14 +434,11 @@ if (logoutLink) {
         const { error } = await client.auth.signOut();
 
         if (error) {
-            showMessage(
-                "Could not sign out: " + error.message
-            );
-
+            showMessage("Could not sign out: " + error.message);
             return;
         }
 
-        window.location.href = "index.html";
+        window.location.replace("index.html");
     });
 }
 
@@ -439,17 +449,16 @@ async function initializePage() {
 
         if (!loggedIn) return;
 
-        const typesLoaded = await loadCustomerTypes();
+        const [typesLoaded] = await Promise.all([
+            loadCustomerTypes()
+        ]);
 
         if (!typesLoaded) return;
 
         await loadCustomers();
 
     } catch (error) {
-        showMessage(
-            "Page error: " + error.message
-        );
-
+        showMessage("Page error: " + error.message);
         console.error("Initialization error:", error);
     }
 }
