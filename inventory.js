@@ -67,6 +67,7 @@ function showFilterNotice() {
 
     const notice = document.createElement("div");
     notice.id = "inventoryFilterNotice";
+
     notice.style.margin = "12px 0";
     notice.style.padding = "12px";
     notice.style.background = "#eaf5ed";
@@ -77,17 +78,36 @@ function showFilterNotice() {
         : `Showing inventory for Product ID ${productIdFilter}. `;
 
     const link = document.createElement("a");
+
     link.href = "inventory.html";
     link.textContent = "View all inventory";
-    link.style.color = "#ea580c";
-    link.style.fontWeight = "bold";
+
+    // ORANGE LINK COLOR
+    link.style.setProperty("color", "#E67E22", "important");
+    link.style.setProperty("font-weight", "700", "important");
+    link.style.setProperty("text-decoration", "none", "important");
+    link.style.setProperty("cursor", "pointer", "important");
+
+    // HOVER COLOR
+    link.addEventListener("mouseenter", () => {
+        link.style.setProperty("color", "#D35400", "important");
+        link.style.setProperty("text-decoration", "underline", "important");
+    });
+
+    // NORMAL COLOR
+    link.addEventListener("mouseleave", () => {
+        link.style.setProperty("color", "#E67E22", "important");
+        link.style.setProperty("text-decoration", "none", "important");
+    });
 
     notice.appendChild(link);
+
     inventoryTable.closest("table")?.before(notice);
 }
 
 async function loadInventory() {
     showMessage("Loading inventory...");
+
     inventoryTable.innerHTML =
         '<tr><td colspan="6">Loading records...</td></tr>';
 

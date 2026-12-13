@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,10 +11,20 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.dashboard-body {
+            margin: 0;
+        }
+
+        /* SIDEBAR BRAND */
         .sidebar-brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
         }
 
         .kb-logo-badge {
@@ -25,13 +34,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-sizing: border-box;
             padding: 7px;
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -67,31 +74,38 @@
             flex-shrink: 0;
         }
 
+        /* MAIN CONTENT */
+        .dashboard-main {
+            min-width: 0;
+        }
+
         .module-content {
             display: flex;
             flex-direction: column;
             gap: 24px;
-            padding-bottom: 30px;
+            width: 100%;
             min-width: 0;
+            padding-bottom: 30px;
         }
 
         .module-card {
-            background: #fff;
+            width: 100%;
+            min-width: 0;
+            padding: 25px;
+            background: #ffffff;
             border: 1px solid #e5ebe6;
             border-radius: 14px;
-            padding: 24px;
             box-shadow: 0 4px 14px rgba(20, 60, 35, 0.05);
-            min-width: 0;
-            box-sizing: border-box;
         }
 
         .module-card h2 {
             display: flex;
             align-items: center;
             gap: 10px;
+            margin: 0 0 22px;
             color: #1c1917;
-            margin-top: 0;
-            margin-bottom: 22px;
+            font-size: 19px;
+            font-weight: 750;
         }
 
         .module-card h2 i {
@@ -101,32 +115,40 @@
             flex-shrink: 0;
         }
 
+        /* FORM */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            gap: 20px 24px;
             margin-bottom: 22px;
+        }
+
+        .form-grid > div {
+            min-width: 0;
         }
 
         .form-grid label {
             display: block;
-            font-weight: 600;
-            font-size: 14px;
-            color: #1c1917;
             margin-bottom: 8px;
+            color: #1c1917;
+            font-size: 14px;
+            font-weight: 600;
         }
 
         .form-grid input,
         .form-grid select {
+            display: block;
             width: 100%;
+            min-width: 0;
             min-height: 44px;
             padding: 11px 13px;
             border: 1px solid #d7e1d9;
             border-radius: 8px;
-            background: #fff;
+            background: #ffffff;
             color: #1c1917;
             font: inherit;
-            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         .form-grid input:focus,
@@ -146,13 +168,15 @@
             padding: 10px 18px;
             border-radius: 8px;
             cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
             font-weight: 600;
-            box-sizing: border-box;
+            transition: background .2s, border-color .2s;
         }
 
         .primary-button {
             background: #ea580c;
-            color: #fff;
+            color: #ffffff;
             border: 1px solid #ea580c;
         }
 
@@ -171,12 +195,33 @@
             border: 1px solid #d7e1d9;
         }
 
+        .secondary:hover {
+            background: #e5ece7;
+        }
+
+        .primary-button i,
+        .secondary i {
+            width: 16px;
+            height: 16px;
+        }
+
+        #message {
+            margin: 14px 0 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
         /* CUSTOMER TABLE */
         .table-wrap {
             width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            overflow-y: hidden;
             border: 1px solid #e5ebe6;
             border-radius: 10px;
+            background: #ffffff;
+            scrollbar-width: thin;
+            scrollbar-color: #b9c9bd #f1f5f2;
         }
 
         .table-wrap table {
@@ -184,21 +229,24 @@
             min-width: 1120px;
             table-layout: fixed;
             border-collapse: collapse;
+            border-spacing: 0;
         }
 
         .table-wrap thead th {
+            height: 54px;
+            padding: 15px 12px;
             background: #fff7ed;
             color: #1c1917;
             text-align: left;
             vertical-align: middle;
             font-size: 13px;
             font-weight: 700;
-            padding: 15px 10px;
+            line-height: 1.3;
             white-space: nowrap;
-            box-sizing: border-box;
+            border-bottom: 1px solid #f1e5d8;
         }
 
-        /* Balanced column widths */
+        /* COLUMN WIDTHS */
         .table-wrap th:nth-child(1),
         .table-wrap td:nth-child(1) {
             width: 6%;
@@ -207,7 +255,7 @@
 
         .table-wrap th:nth-child(2),
         .table-wrap td:nth-child(2) {
-            width: 16%;
+            width: 17%;
         }
 
         .table-wrap th:nth-child(3),
@@ -217,54 +265,97 @@
 
         .table-wrap th:nth-child(4),
         .table-wrap td:nth-child(4) {
-            width: 19%;
+            width: 20%;
         }
 
         .table-wrap th:nth-child(5),
         .table-wrap td:nth-child(5) {
-            width: 13%;
+            width: 14%;
         }
 
         .table-wrap th:nth-child(6),
         .table-wrap td:nth-child(6) {
-            width: 17%;
+            width: 16%;
         }
 
         .table-wrap th:nth-child(7),
         .table-wrap td:nth-child(7) {
-            width: 16%;
+            width: 14%;
             text-align: center;
         }
 
-        .table-wrap tbody td {
-            padding: 13px 10px;
-            border-top: 1px solid #edf0ed;
-            color: #1c1917;
-            font-size: 13px;
-            vertical-align: middle;
-            line-height: 1.5;
-            box-sizing: border-box;
-            overflow-wrap: anywhere;
+        .table-wrap tbody tr {
+            transition: background-color .15s ease;
         }
 
         .table-wrap tbody tr:hover {
             background: #f8fbf8;
         }
 
+        .table-wrap tbody td {
+            min-height: 58px;
+            padding: 14px 12px;
+            border-top: 1px solid #edf0ed;
+            color: #33413a;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 13px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        /* ID */
+        .table-wrap tbody td:first-child {
+            color: #64746a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* CUSTOMER NAME */
+        .table-wrap tbody td:nth-child(2) {
+            color: #1c1917;
+            font-weight: 650;
+            overflow-wrap: break-word;
+        }
+
+        /* CUSTOMER TYPE */
+        .table-wrap tbody td:nth-child(3) {
+            overflow-wrap: break-word;
+        }
+
+        /* EMAIL */
+        .table-wrap tbody td:nth-child(4) {
+            overflow-wrap: anywhere;
+        }
+
+        /* CONTACT NUMBER */
+        .table-wrap tbody td:nth-child(5) {
+            white-space: nowrap;
+            overflow-wrap: normal;
+        }
+
+        /* ADDRESS */
+        .table-wrap tbody td:nth-child(6) {
+            overflow-wrap: anywhere;
+        }
+
+        /* ACTIONS */
         .table-wrap tbody td:last-child {
             text-align: center;
             white-space: nowrap;
+            padding: 10px 6px;
         }
 
         .table-wrap tbody td:last-child button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 68px;
-            min-width: 68px;
+            width: 64px;
+            min-width: 64px;
             height: 34px;
             min-height: 34px;
-            padding: 0 8px;
+            padding: 0 6px;
             margin: 3px 2px;
             border-radius: 6px;
             font-family: inherit;
@@ -273,6 +364,7 @@
             line-height: 1;
             box-sizing: border-box;
             cursor: pointer;
+            transition: background .15s ease;
         }
 
         .table-wrap tbody td:last-child button:first-child {
@@ -295,41 +387,73 @@
             background: #fee2e2;
         }
 
-        #message {
-            margin-bottom: 0;
+        /* LOADING / EMPTY ROW */
+        .table-wrap tbody td[colspan] {
+            padding: 28px 16px;
+            text-align: center;
+            color: #7b8a80;
         }
 
-        tbody tr {
-            transition: background-color .15s ease;
-        }
-
-        .stat-card,
-        .summary-card,
+        /* GENERAL FINISHING */
         .module-card {
-            transition: transform .2s ease, box-shadow .2s ease;
+            transition: box-shadow .2s ease;
         }
 
-        .stat-card:hover,
-        .summary-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
+        .module-card:hover {
+            box-shadow: 0 7px 20px rgba(23, 77, 58, .06);
         }
 
+        /* LAPTOP AND SMALL DESKTOP */
+        @media (max-width: 1100px) {
+            .module-card {
+                padding: 21px;
+            }
+
+            .table-wrap table {
+                min-width: 1120px;
+            }
+        }
+
+        /* TABLET */
         @media (max-width: 768px) {
             .kb-logo-badge {
                 width: 58px;
                 height: 58px;
                 min-width: 58px;
             }
+
+            .module-content {
+                gap: 18px;
+            }
+
+            .module-card {
+                padding: 18px;
+            }
+
+            .form-grid {
+                gap: 16px;
+            }
         }
 
-        @media (max-width: 700px) {
+        /* MOBILE */
+        @media (max-width: 600px) {
             .form-grid {
                 grid-template-columns: 1fr;
             }
 
             .module-card {
-                padding: 17px;
+                padding: 16px;
+                border-radius: 11px;
+            }
+
+            .module-card h2 {
+                font-size: 17px;
+                margin-bottom: 18px;
+            }
+
+            .primary-button,
+            .secondary {
+                min-height: 42px;
             }
         }
     </style>
@@ -378,7 +502,7 @@
             <div>
                 <p class="welcome-label">KANTOBITES BUSINESS MANAGEMENT</p>
                 <h1>Customer Management</h1>
-                <p>Manage walk-in customers, restaurants, and resellers.</p>
+                <p>Manage restaurant and reseller customer records.</p>
             </div>
 
             <div class="admin-info">Organization Admin</div>
@@ -386,6 +510,7 @@
 
         <section class="module-content">
 
+            <!-- ADD / EDIT CUSTOMER -->
             <section class="module-card">
                 <h2 id="formTitle">
                     <i data-lucide="user-plus"></i>
@@ -397,7 +522,9 @@
 
                         <div>
                             <label for="customerName">Customer Name</label>
-                            <input id="customerName" required
+                            <input
+                                id="customerName"
+                                required
                                 placeholder="Enter customer name">
                         </div>
 
@@ -410,13 +537,15 @@
 
                         <div>
                             <label for="contactNumber">Contact Number</label>
-                            <input id="contactNumber"
+                            <input
+                                id="contactNumber"
                                 placeholder="Enter contact number">
                         </div>
 
                         <div>
                             <label for="address">Address</label>
-                            <input id="address"
+                            <input
+                                id="address"
                                 placeholder="Enter address">
                         </div>
 
@@ -436,6 +565,7 @@
                 <p id="message"></p>
             </section>
 
+            <!-- CUSTOMER LIST -->
             <section class="module-card">
                 <h2>
                     <i data-lucide="contact-round"></i>

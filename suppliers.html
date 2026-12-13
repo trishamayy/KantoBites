@@ -47,13 +47,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-sizing: border-box;
             padding: 7px;
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -131,7 +129,7 @@
         }
 
         .sidebar > .logout-button:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255,255,255,.12);
         }
 
         /* PAGE CONTENT */
@@ -145,14 +143,14 @@
             overflow: visible;
         }
 
-        /* PAGE HEADER */
+        /* HEADER */
         .suppliers-page .dashboard-header {
             min-height: 110px;
         }
 
         .suppliers-page .dashboard-header h1 {
             margin-bottom: 7px;
-            color: #1c1917;
+            color: #33251E;
             font-size: 27px;
             font-weight: 800;
             line-height: 1.3;
@@ -172,6 +170,7 @@
         .suppliers-page .admin-info svg {
             width: 17px;
             height: 17px;
+            color: #A93622;
         }
 
         /* CARDS */
@@ -182,12 +181,12 @@
             background: #ffffff;
             border: 1px solid #e6ece8;
             border-radius: 13px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
         }
 
         .suppliers-page .module-card h2 {
             margin: 0 0 22px;
-            color: #1c1917;
+            color: #33251E;
             font-size: 20px;
             font-weight: 700;
             line-height: 1.4;
@@ -211,7 +210,7 @@
         .suppliers-page label {
             display: block;
             margin: 0;
-            color: #1c1917;
+            color: #33251E;
             font-size: 13px;
             font-weight: 600;
             line-height: 1.5;
@@ -229,12 +228,12 @@
             border: 1px solid #d9e2dc;
             border-radius: 8px;
             background: #ffffff;
-            color: #1c1917;
+            color: #33251E;
             font-family: inherit;
             font-size: 14px;
             line-height: 1.5;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         .suppliers-page textarea {
@@ -244,8 +243,8 @@
 
         .suppliers-page input:focus,
         .suppliers-page textarea:focus {
-            border-color: #ea580c;
-            box-shadow: 0 0 0 3px rgba(50, 128, 82, 0.10);
+            border-color: #A93622;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
         }
 
         .suppliers-page input::placeholder,
@@ -275,23 +274,23 @@
             font-weight: 600;
             line-height: 1.4;
             cursor: pointer;
-            transition: background 0.2s, border-color 0.2s;
+            transition: background .2s, border-color .2s;
         }
 
         .suppliers-page .primary-button {
-            background: #ea580c;
+            background: #A93622;
             color: #ffffff;
-            border: 1px solid #ea580c;
+            border: 1px solid #A93622;
         }
 
         .suppliers-page .primary-button:hover {
-            background: #1c1917;
-            border-color: #1c1917;
+            background: #8F2D20;
+            border-color: #8F2D20;
         }
 
         .suppliers-page #cancelEditButton {
             background: #f1f4f2;
-            color: #1c1917;
+            color: #33251E;
             border: 1px solid #dce5df;
         }
 
@@ -336,19 +335,40 @@
 
         .suppliers-page table {
             width: 100%;
-            min-width: 720px;
+            min-width: 820px;
+            table-layout: fixed;
             border-collapse: collapse;
             border-spacing: 0;
         }
 
+        .suppliers-page th:nth-child(1) {
+            width: 12%;
+        }
+
+        .suppliers-page th:nth-child(2) {
+            width: 25%;
+        }
+
+        .suppliers-page th:nth-child(3) {
+            width: 19%;
+        }
+
+        .suppliers-page th:nth-child(4) {
+            width: 24%;
+        }
+
+        .suppliers-page th:nth-child(5) {
+            width: 20%;
+        }
+
         .suppliers-page thead {
-            background: #faf7f2;
+            background: #FAF7F2;
         }
 
         .suppliers-page th {
-            padding: 15px 18px;
-            background: #faf7f2;
-            color: #1c1917;
+            padding: 15px 14px;
+            background: #FAF7F2;
+            color: #33251E;
             text-align: left;
             font-size: 13px;
             font-weight: 700;
@@ -358,7 +378,7 @@
         }
 
         .suppliers-page td {
-            padding: 15px 18px;
+            padding: 15px 14px;
             border-top: 1px solid #edf0ed;
             color: #46564c;
             text-align: left;
@@ -376,7 +396,14 @@
             background: #fafcfb;
         }
 
-        /* EDIT AND DELETE BUTTONS */
+        /* SUPPLIER ID */
+        .suppliers-page tbody td:first-child {
+            color: #33251E;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ACTION BUTTONS */
         .suppliers-page td .action-button,
         .suppliers-page td button.edit-button,
         .suppliers-page td button.delete-button {
@@ -387,7 +414,7 @@
             min-width: 68px;
             height: 34px;
             min-height: 34px;
-            margin: 2px 5px 2px 0;
+            margin: 2px 4px 2px 0;
             padding: 0 8px;
             box-sizing: border-box;
             border: 1px solid transparent;
@@ -398,16 +425,18 @@
             line-height: 1;
             white-space: nowrap;
             cursor: pointer;
+            transition: background .2s, border-color .2s;
         }
 
         .suppliers-page td button.edit-button {
-            background: #eaf3ed;
-            color: #ea580c;
-            border-color: #fff7ed;
+            background: #FBE9DF;
+            color: #A93622;
+            border-color: #f1d2c3;
         }
 
         .suppliers-page td button.edit-button:hover {
-            background: #fff7ed;
+            background: #f5d8ca;
+            border-color: #e8b9a5;
         }
 
         .suppliers-page td button.delete-button {
@@ -418,6 +447,7 @@
 
         .suppliers-page td button.delete-button:hover {
             background: #ffe1e1;
+            border-color: #e8b5b5;
         }
 
         /* RESPONSIVE */
@@ -448,12 +478,6 @@
 
             .sidebar > .logout-button {
                 margin: 18px 15px 15px !important;
-            }
-
-            .kb-logo-badge {
-                width: 58px;
-                height: 58px;
-                min-width: 58px;
             }
 
             .suppliers-page .dashboard-header {
@@ -487,19 +511,26 @@
                 margin-bottom: 18px;
             }
         }
-            /* ADMIN GLOBAL POLISH */
+
+        /* GLOBAL TABLE POLISH */
         tbody tr {
             transition: background-color .15s ease;
         }
+
         tbody tr:hover {
             background-color: #f4faf6;
         }
-        .stat-card, .summary-card, .module-card {
+
+        .stat-card,
+        .summary-card,
+        .module-card {
             transition: transform .2s ease, box-shadow .2s ease;
         }
-        .stat-card:hover, .summary-card:hover {
+
+        .stat-card:hover,
+        .summary-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
+            box-shadow: 0 10px 24px rgba(23,77,58,.08);
         }
     </style>
 </head>

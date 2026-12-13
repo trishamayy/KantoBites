@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KantoBites | My Cart</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -18,19 +22,20 @@
     --green-light: #FBE9DF;
     --orange: #A93622;
     --text: #292524;
-    --muted: #758279;
+    --muted: #78716c;
     --background: #FAF7F2;
     --border: #E7E0D6;
     --white: #FFFFFF;
     --red: #dc4545;
     --content-width: 1280px;
-
     --nav-bg: #292524;
     --nav-active: #A93622;
     --nav-hover: #48413D;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 html {
     scroll-behavior: smooth;
@@ -48,11 +53,17 @@ body {
     font-family: 'Instrument Sans', sans-serif;
 }
 
-a { text-decoration: none; }
+a {
+    text-decoration: none;
+}
 
 button {
     font-family: inherit;
     cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
 }
 
 h1, h2, h3, h4 {
@@ -144,17 +155,25 @@ h1, h2, h3, h4 {
     cursor: wait;
 }
 
-.signout-btn i {
+.signout-btn i,
+.signout-btn svg {
     width: 15px;
     height: 15px;
 }
 
-/* CUSTOMER NAVIGATION - MATCH CUSTOMER HOME */
+/* CUSTOMER NAVIGATION */
 
 .site-nav {
     width: 100%;
     background: var(--nav-bg) !important;
     border: none !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+    display: none;
 }
 
 .nav-container {
@@ -164,10 +183,10 @@ h1, h2, h3, h4 {
     margin: 0 auto;
     padding: 9px 24px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     justify-items: center;
-    column-gap: 12px;
+    column-gap: 10px;
 }
 
 .nav-link {
@@ -180,7 +199,7 @@ h1, h2, h3, h4 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
     color: #E7E5E4 !important;
     background: transparent !important;
     border: none !important;
@@ -213,7 +232,6 @@ h1, h2, h3, h4 {
     color: #FFFFFF !important;
     background: var(--nav-active) !important;
     font-weight: 800;
-    border-radius: 999px !important;
 }
 
 .nav-link:active {
@@ -230,8 +248,6 @@ h1, h2, h3, h4 {
     box-shadow: 0 0 0 3px #FBE9DF !important;
 }
 
-.nav-link.active::before,
-.nav-link.active::after,
 .nav-link::before,
 .nav-link::after {
     display: none !important;
@@ -265,11 +281,13 @@ h1, h2, h3, h4 {
     flex: 1;
 }
 
-.page-heading { margin-bottom: 30px; }
+.page-heading {
+    margin-bottom: 30px;
+}
 
 .eyebrow {
     margin: 0;
-    color: var(--green);
+    color: #292524;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -299,7 +317,9 @@ h1, h2, h3, h4 {
     gap: 28px;
 }
 
-.cart-section { min-width: 0; }
+.cart-section {
+    min-width: 0;
+}
 
 .section-heading {
     display: flex;
@@ -399,7 +419,9 @@ h1, h2, h3, h4 {
     font-weight: 700;
 }
 
-.remove-button:hover { text-decoration: underline; }
+.remove-button:hover {
+    text-decoration: underline;
+}
 
 .quantity-control {
     display: flex;
@@ -419,6 +441,7 @@ h1, h2, h3, h4 {
     color: var(--green-dark);
     font-size: 19px;
     font-weight: 700;
+    transition: .2s ease;
 }
 
 .quantity-btn:hover {
@@ -469,7 +492,8 @@ h1, h2, h3, h4 {
     color: var(--green);
 }
 
-.empty-cart-icon i {
+.empty-cart-icon i,
+.empty-cart-icon svg {
     width: 48px;
     height: 48px;
 }
@@ -508,7 +532,9 @@ h1, h2, h3, h4 {
     color: #FFFFFF;
 }
 
-.browse-button { margin-top: 22px; }
+.browse-button {
+    margin-top: 22px;
+}
 
 .primary-button:disabled {
     background: #aeb8b1;
@@ -605,7 +631,16 @@ h1, h2, h3, h4 {
     transition: .2s ease;
 }
 
-.clear-button:hover { background: #fff5f5; }
+.clear-button:hover {
+    background: #fff5f5;
+}
+
+.clear-button:focus-visible,
+.quantity-btn:focus-visible,
+.remove-button:focus-visible {
+    outline: 3px solid rgba(169,54,34,.2);
+    outline-offset: 3px;
+}
 
 .continue-link {
     display: block;
@@ -664,24 +699,34 @@ h1, h2, h3, h4 {
         border-top: 1px solid var(--border);
     }
 
-    .item-total-label { margin: 0; }
+    .item-total-label {
+        margin: 0;
+    }
 
     .nav-container {
-        column-gap: 7px;
-        padding: 9px 14px;
+        column-gap: 5px;
+        padding: 9px 12px;
     }
 
     .nav-link {
-        padding: 9px 6px;
-        font-size: 12px;
-        gap: 7px;
+        padding: 9px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .nav-link i,
+    .nav-link svg {
+        width: 15px;
+        height: 15px;
     }
 }
 
-/* MOBILE - SAME NAVIGATION AS CUSTOMER HOME */
+/* MOBILE NAVIGATION AND CART */
 
 @media (max-width: 760px) {
-    .header-container { padding: 10px 18px; }
+    .header-container {
+        padding: 10px 18px;
+    }
 
     .site-nav {
         overflow-x: auto;
@@ -697,6 +742,7 @@ h1, h2, h3, h4 {
         display: flex;
         width: max-content;
         min-width: 100%;
+        max-width: none;
         justify-content: flex-start;
         padding: 9px 14px;
         gap: 10px;
@@ -711,26 +757,40 @@ h1, h2, h3, h4 {
         font-size: 12px;
     }
 
-    .cart-layout { grid-template-columns: 1fr; }
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
 
-    .summary-card { position: static; }
+    .summary-card {
+        position: static;
+    }
 
-    .page-main { padding: 25px 18px 40px; }
+    .page-main {
+        padding: 25px 18px 40px;
+    }
 
-    .page-title { font-size: 26px; }
+    .page-title {
+        font-size: 26px;
+    }
 }
 
 @media (max-width: 480px) {
-    .header-container { gap: 10px; }
+    .header-container {
+        gap: 10px;
+    }
 
     .logo-img {
         width: 42px;
         height: 42px;
     }
 
-    .brand-name { font-size: 19px; }
+    .brand-name {
+        font-size: 19px;
+    }
 
-    .brand-subtitle { font-size: 10px; }
+    .brand-subtitle {
+        font-size: 10px;
+    }
 
     .signout-btn {
         padding: 8px 10px;
@@ -756,11 +816,17 @@ h1, h2, h3, h4 {
         height: 15px;
     }
 
-    .page-main { padding: 25px 15px 35px; }
+    .page-main {
+        padding: 25px 15px 35px;
+    }
 
-    .page-title { font-size: 24px; }
+    .page-title {
+        font-size: 24px;
+    }
 
-    .cart-card { padding: 14px; }
+    .cart-card {
+        padding: 14px;
+    }
 
     .cart-item-layout {
         grid-template-columns: 72px minmax(0, 1fr);
@@ -772,7 +838,9 @@ h1, h2, h3, h4 {
         height: 72px;
     }
 
-    .item-name { font-size: 14px; }
+    .item-name {
+        font-size: 14px;
+    }
 
     .quantity-control {
         grid-column: 1 / 2;
@@ -788,16 +856,22 @@ h1, h2, h3, h4 {
         gap: 8px;
     }
 
-    .item-total-label { font-size: 10px; }
+    .item-total-label {
+        font-size: 10px;
+    }
 
-    .item-total-price { font-size: 14px; }
+    .item-total-price {
+        font-size: 14px;
+    }
 
     .quantity-btn {
         width: 31px;
         height: 31px;
     }
 
-    .summary-card { padding: 19px; }
+    .summary-card {
+        padding: 19px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -865,6 +939,11 @@ h1, h2, h3, h4 {
                 <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
             </a>
 
+            <a href="checkout.html" class="nav-link">
+                <i data-lucide="credit-card"></i>
+                <span>Checkout</span>
+            </a>
+
             <a href="my-orders.html" class="nav-link">
                 <i data-lucide="package"></i>
                 <span>My Orders</span>
@@ -926,7 +1005,6 @@ h1, h2, h3, h4 {
 
             <button
                 id="checkout-button"
-                onclick="goToCheckout()"
                 class="primary-button checkout-button"
                 type="button"
                 disabled
@@ -935,7 +1013,7 @@ h1, h2, h3, h4 {
             </button>
 
             <button
-                onclick="clearCart()"
+                id="clear-cart-button"
                 class="clear-button"
                 type="button"
             >
@@ -957,6 +1035,8 @@ h1, h2, h3, h4 {
 </footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
 
@@ -965,6 +1045,8 @@ const client = supabase.createClient(
     SUPABASE_KEY
 );
 
+const CART_KEY = "kantobites_cart";
+
 const productImages = {
     "Chicken Balls": "product-images/chicken-balls.jpg",
     "Fish Balls": "product-images/fish-balls.jpg",
@@ -972,32 +1054,60 @@ const productImages = {
     "Hotdog on Stick": "product-images/hotdog-on-stick.jpg",
     "Kikiam": "product-images/kikiam.jpg",
     "Kwek-Kwek": "product-images/kwek-kwek.jpg",
-    "Squid Balls": "product-images/squid-balls.jpg"
+    "Squid Balls": "product-images/squid-balls.jpg",
+    "Cheese Sticks": "product-images/cheese-sticks.jpg"
 };
+
+let checkoutInProgress = false;
+let signOutInProgress = false;
+
+/* ELEMENT REFERENCES */
+
+const cartContainer = document.getElementById("cart-items");
+const cartBadge = document.getElementById("cartBadge");
+const totalItemsElement = document.getElementById("total-items");
+const cartCountLabel = document.getElementById("cart-count-label");
+const subtotalElement = document.getElementById("subtotal");
+const checkoutButton = document.getElementById("checkout-button");
+const clearCartButton = document.getElementById("clear-cart-button");
+const signOutButton = document.getElementById("sign-out-button");
+
+/* CART STORAGE */
 
 function getCart() {
     try {
-        const cart = JSON.parse(
-            localStorage.getItem("kantobites_cart") || "[]"
-        );
+        const savedCart = localStorage.getItem(CART_KEY);
+        const cart = JSON.parse(savedCart || "[]");
 
         return Array.isArray(cart) ? cart : [];
-    } catch {
+
+    } catch (error) {
+        console.warn("Unable to read cart:", error);
         return [];
     }
 }
 
 function saveCart(cart) {
-    localStorage.setItem(
-        "kantobites_cart",
-        JSON.stringify(cart)
-    );
+    try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        renderCart(cart);
+        return true;
 
-    renderCart();
+    } catch (error) {
+        console.error("Unable to save cart:", error);
+        alert("Unable to update your cart. Please check your browser storage.");
+        return false;
+    }
 }
 
+/* FORMAT AND SECURITY HELPERS */
+
 function money(value) {
-    return "₱" + Number(value || 0).toFixed(2);
+    const amount = Number(value);
+
+    return "₱" + (
+        Number.isFinite(amount) ? Math.max(0, amount) : 0
+    ).toFixed(2);
 }
 
 function escapeHTML(value) {
@@ -1010,20 +1120,42 @@ function escapeHTML(value) {
     })[character]);
 }
 
+function getQuantity(item) {
+    const quantity = Number(item?.quantity);
+
+    return Number.isFinite(quantity) && quantity > 0
+        ? Math.floor(quantity)
+        : 0;
+}
+
+function getPrice(item) {
+    const price = Number(item?.retail);
+
+    return Number.isFinite(price) && price > 0
+        ? price
+        : 0;
+}
+
+/* QUANTITY CONTROLS */
+
 function changeQuantity(index, amount) {
     const cart = getCart();
 
     if (!cart[index]) return;
 
-    cart[index].quantity =
-        Number(cart[index].quantity || 0) + amount;
+    const currentQuantity = getQuantity(cart[index]);
+    const nextQuantity = currentQuantity + amount;
 
-    if (cart[index].quantity <= 0) {
+    if (nextQuantity <= 0) {
         cart.splice(index, 1);
+    } else {
+        cart[index].quantity = nextQuantity;
     }
 
     saveCart(cart);
 }
+
+/* REMOVE ITEM */
 
 function removeItem(index) {
     const cart = getCart();
@@ -1033,6 +1165,8 @@ function removeItem(index) {
     cart.splice(index, 1);
     saveCart(cart);
 }
+
+/* CLEAR CART */
 
 function clearCart() {
     const cart = getCart();
@@ -1048,17 +1182,38 @@ function clearCart() {
 
     if (!confirmed) return;
 
-    localStorage.removeItem("kantobites_cart");
-    renderCart();
+    try {
+        localStorage.removeItem(CART_KEY);
+        renderCart([]);
+
+    } catch (error) {
+        console.error("Unable to clear cart:", error);
+        alert("Unable to clear your cart. Please try again.");
+    }
 }
 
-function renderCart() {
-    const cart = getCart();
-    const container = document.getElementById("cart-items");
+/* CART BADGE */
 
-    if (cart.length === 0) {
-        container.innerHTML = `
+function updateCartBadge(cart) {
+    if (!cartBadge) return;
+
+    const count = cart.reduce((sum, item) => {
+        return sum + getQuantity(item);
+    }, 0);
+
+    cartBadge.textContent = count;
+    cartBadge.style.display = count > 0 ? "inline-flex" : "none";
+}
+
+/* RENDER CART */
+
+function renderCart(cart = getCart()) {
+    const validCart = Array.isArray(cart) ? cart : [];
+
+    if (validCart.length === 0) {
+        cartContainer.innerHTML = `
             <div class="empty-cart">
+
                 <div class="empty-cart-icon">
                     <i data-lucide="shopping-basket"></i>
                 </div>
@@ -1075,16 +1230,36 @@ function renderCart() {
                 >
                     Browse Products
                 </a>
+
             </div>
         `;
+
     } else {
-        container.innerHTML = cart.map((item, index) => {
-            const imagePath = productImages[item.name];
-            const quantity = Math.max(
-                0,
-                Number(item.quantity) || 0
-            );
-            const price = Number(item.retail) || 0;
+
+        cartContainer.innerHTML = validCart.map((item, index) => {
+            const name = String(item?.name || "Unnamed Product");
+            const imagePath = productImages[name] || "";
+            const quantity = getQuantity(item);
+            const price = getPrice(item);
+            const itemTotal = price * quantity;
+
+            const imageHTML = imagePath
+                ? `
+                    <img
+                        src="${escapeHTML(imagePath)}"
+                        alt="${escapeHTML(name)}"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    <span
+                        class="product-fallback"
+                        style="display:none;"
+                    >🍢</span>
+                  `
+                : `
+                    <span class="product-fallback">🍢</span>
+                  `;
 
             return `
                 <article class="cart-card">
@@ -1092,28 +1267,12 @@ function renderCart() {
                     <div class="cart-item-layout">
 
                         <div class="product-image">
-                            ${
-                                imagePath
-                                    ? `
-                                        <img
-                                            src="${imagePath}"
-                                            alt="${escapeHTML(item.name)}"
-                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                                        >
-                                        <span
-                                            class="product-fallback"
-                                            style="display:none;"
-                                        >🍢</span>
-                                    `
-                                    : `
-                                        <span class="product-fallback">🍢</span>
-                                    `
-                            }
+                            ${imageHTML}
                         </div>
 
                         <div>
                             <h3 class="item-name">
-                                ${escapeHTML(item.name)}
+                                ${escapeHTML(name)}
                             </h3>
 
                             <p class="item-price">
@@ -1121,9 +1280,11 @@ function renderCart() {
                             </p>
 
                             <button
-                                onclick="removeItem(${index})"
+                                data-action="remove"
+                                data-index="${index}"
                                 class="remove-button"
                                 type="button"
+                                aria-label="Remove ${escapeHTML(name)} from cart"
                             >
                                 Remove
                             </button>
@@ -1132,9 +1293,10 @@ function renderCart() {
                         <div class="quantity-control">
 
                             <button
-                                onclick="changeQuantity(${index}, -1)"
+                                data-action="decrease"
+                                data-index="${index}"
                                 class="quantity-btn"
-                                aria-label="Decrease quantity"
+                                aria-label="Decrease quantity of ${escapeHTML(name)}"
                                 type="button"
                             >
                                 −
@@ -1145,9 +1307,10 @@ function renderCart() {
                             </span>
 
                             <button
-                                onclick="changeQuantity(${index}, 1)"
+                                data-action="increase"
+                                data-index="${index}"
                                 class="quantity-btn"
-                                aria-label="Increase quantity"
+                                aria-label="Increase quantity of ${escapeHTML(name)}"
                                 type="button"
                             >
                                 +
@@ -1156,11 +1319,15 @@ function renderCart() {
                         </div>
 
                         <div class="item-total">
-                            <p class="item-total-label">Item Total</p>
+
+                            <p class="item-total-label">
+                                Item Total
+                            </p>
 
                             <p class="item-total-price">
-                                ${money(price * quantity)}
+                                ${money(itemTotal)}
                             </p>
+
                         </div>
 
                     </div>
@@ -1170,81 +1337,113 @@ function renderCart() {
         }).join("");
     }
 
-    const count = cart.reduce(
-        (sum, item) =>
-            sum + Math.max(0, Number(item.quantity) || 0),
-        0
-    );
+    const count = validCart.reduce((sum, item) => {
+        return sum + getQuantity(item);
+    }, 0);
 
-    const total = cart.reduce(
-        (sum, item) =>
-            sum +
-            (Number(item.retail) || 0) *
-            Math.max(0, Number(item.quantity) || 0),
-        0
-    );
+    const total = validCart.reduce((sum, item) => {
+        return sum + (getPrice(item) * getQuantity(item));
+    }, 0);
 
-    document.getElementById("total-items").textContent = count;
+    totalItemsElement.textContent = count;
 
-    document.getElementById("cart-count-label").textContent =
+    cartCountLabel.textContent =
         count + (count === 1 ? " item" : " items");
 
-    document.getElementById("subtotal").textContent =
-        money(total);
+    subtotalElement.textContent = money(total);
 
-    document.getElementById("checkout-button").disabled =
-        cart.length === 0;
+    checkoutButton.disabled =
+        validCart.length === 0 ||
+        count === 0 ||
+        checkoutInProgress;
 
-    updateCartBadge();
+    updateCartBadge(validCart);
 
     if (window.lucide) {
         lucide.createIcons();
     }
 }
 
-function updateCartBadge() {
-    const badge = document.getElementById("cartBadge");
-    if (!badge) return;
+/* CART ITEM EVENT DELEGATION */
 
-    try {
-        const cart = getCart();
+cartContainer.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
 
-        const count = cart.reduce(
-            (sum, item) =>
-                sum + (Number(item.quantity) || 1),
-            0
-        );
+    if (!button) return;
 
-        badge.textContent = count;
-        badge.style.display = count > 0 ? "inline-flex" : "none";
-    } catch (e) {
-        badge.style.display = "none";
+    const index = Number(button.dataset.index);
+
+    if (!Number.isInteger(index) || index < 0) return;
+
+    const action = button.dataset.action;
+
+    if (action === "decrease") {
+        changeQuantity(index, -1);
+    } else if (action === "increase") {
+        changeQuantity(index, 1);
+    } else if (action === "remove") {
+        removeItem(index);
     }
-}
+});
+
+/* CUSTOMER SESSION */
 
 async function checkCustomerSession() {
-    const { data, error } = await client.auth.getSession();
+    try {
+        const { data, error } = await client.auth.getSession();
 
-    if (error || !data.session) {
-        window.location.href = "customer-login.html";
+        if (error) {
+            throw error;
+        }
+
+        if (!data?.session) {
+            window.location.replace("customer-login.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error("Session check error:", error);
+        window.location.replace("customer-login.html");
         return false;
     }
-
-    return true;
 }
 
+/* CHECKOUT */
+
 async function goToCheckout() {
+    if (checkoutInProgress) return;
+
     const cart = getCart();
 
     if (cart.length === 0) {
         alert("Your cart is empty. Please add products first.");
+        renderCart(cart);
         return;
     }
 
-    const invalidItem = cart.some(item =>
-        !Number.isInteger(Number(item.product_id)) ||
-        Number(item.product_id) <= 0
-    );
+    const totalItems = cart.reduce((sum, item) => {
+        return sum + getQuantity(item);
+    }, 0);
+
+    if (totalItems <= 0) {
+        alert("Please add at least one product to your cart.");
+        renderCart(cart);
+        return;
+    }
+
+    const invalidItem = cart.some(item => {
+        const productId = Number(item?.product_id);
+        const quantity = Number(item?.quantity);
+
+        return (
+            !Number.isInteger(productId) ||
+            productId <= 0 ||
+            !Number.isInteger(quantity) ||
+            quantity <= 0
+        );
+    });
 
     if (invalidItem) {
         alert(
@@ -1253,54 +1452,97 @@ async function goToCheckout() {
         return;
     }
 
-    const signedIn = await checkCustomerSession();
+    checkoutInProgress = true;
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Checking...";
 
-    if (!signedIn) return;
+    try {
+        const signedIn = await checkCustomerSession();
 
-    window.location.href = "checkout.html";
+        if (!signedIn) {
+            checkoutInProgress = false;
+            return;
+        }
+
+        window.location.href = "checkout.html";
+
+    } catch (error) {
+        console.error("Checkout navigation error:", error);
+
+        alert("Unable to proceed to checkout. Please try again.");
+
+        checkoutInProgress = false;
+        checkoutButton.textContent = "Proceed to Checkout";
+        renderCart(getCart());
+    }
 }
 
+/* SIGN OUT */
+
 async function signOutCustomer() {
+    if (signOutInProgress) return;
+
     const confirmed = confirm(
         "Are you sure you want to sign out?"
     );
 
     if (!confirmed) return;
 
-    const button = document.getElementById("sign-out-button");
+    signOutInProgress = true;
 
-    button.disabled = true;
-    button.innerHTML = '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
+    signOutButton.disabled = true;
+    signOutButton.innerHTML =
+        '<i data-lucide="loader-circle"></i><span>Signing Out...</span>';
 
-    lucide.createIcons();
-
-    const { error } = await client.auth.signOut();
-
-    if (error) {
-        alert("Unable to sign out. Please try again.");
-
-        button.disabled = false;
-        button.innerHTML = '<i data-lucide="log-out"></i><span>Sign Out</span>';
-
+    if (window.lucide) {
         lucide.createIcons();
-        return;
     }
 
-    window.location.href = "customer-login.html";
+    try {
+        const { error } = await client.auth.signOut();
+
+        if (error) {
+            throw error;
+        }
+
+        window.location.replace("customer-login.html");
+
+    } catch (error) {
+        console.error("Sign out error:", error);
+
+        alert("Unable to sign out. Please try again.");
+
+        signOutInProgress = false;
+        signOutButton.disabled = false;
+        signOutButton.innerHTML =
+            '<i data-lucide="log-out"></i><span>Sign Out</span>';
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
 }
 
-document
-    .getElementById("sign-out-button")
-    .addEventListener("click", signOutCustomer);
+/* EVENT LISTENERS */
+
+checkoutButton.addEventListener("click", goToCheckout);
+
+clearCartButton.addEventListener("click", clearCart);
+
+signOutButton.addEventListener("click", signOutCustomer);
+
+/* INITIALIZE */
 
 async function initializeCart() {
-    lucide.createIcons();
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 
     const signedIn = await checkCustomerSession();
 
-    if (signedIn) {
-        renderCart();
-    }
+    if (!signedIn) return;
+
+    renderCart();
 }
 
 initializeCart();

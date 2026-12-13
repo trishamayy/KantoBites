@@ -8,132 +8,344 @@
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            font-family: 'Instrument Sans', sans-serif;
-        }
-
         :root {
             --chili-red: #A93622;
-            --chili-red-hover: #872B1C;
-            --warm-cream: #FFF4DF;
-            --terracotta-light: #FBE9DF;
-            --terracotta-dark: #8F2D20;
-            --espresso: #292524;
+            --chili-red-hover: #8F2D20;
+            --dark-brown: #33251E;
+            --soft-highlight: #FBE9DF;
+            --warm-cream: #FAF7F2;
+            --border-color: #E8E4DF;
+            --muted-text: #64756B;
+            --forest-green: #174D3A;
+            --header-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--warm-cream);
+            color: var(--dark-brown);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--header-height);
+            overflow-x: clip;
+        }
+
+        /* FIXED HEADER */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            min-height: var(--header-height);
+            z-index: 9999;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            box-shadow: 0 2px 10px rgba(51, 37, 30, 0.04);
+        }
+
+        .site-header-inner {
+            min-height: var(--header-height);
+        }
+
+        .brand-name {
+            color: var(--dark-brown);
+            font-family: 'Mulish', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .organization-label {
+            background: var(--soft-highlight);
+            color: var(--chili-red);
+        }
+
+        .welcome-title {
+            color: var(--dark-brown);
+            font-family: 'Mulish', sans-serif;
+        }
+
+        .portal-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px;
+            box-shadow: 0 4px 15px rgba(51, 37, 30, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            border-color: #E8C4B8;
+            box-shadow: 0 12px 28px rgba(51, 37, 30, 0.08);
+        }
+
+        .portal-icon {
+            width: 66px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 17px;
+            background: var(--soft-highlight);
+            color: var(--chili-red);
+            font-size: 29px;
+            margin-bottom: 25px;
+        }
+
+        .portal-title {
+            color: var(--dark-brown);
+            font-family: 'Mulish', sans-serif;
+            font-weight: 800;
+        }
+
+        .portal-description {
+            color: var(--muted-text);
+            line-height: 1.75;
+        }
+
+        .portal-button {
+            width: 100%;
+            min-height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--chili-red);
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .portal-button:hover {
+            background: var(--chili-red-hover);
+            transform: translateY(-1px);
+        }
+
+        .portal-button:focus-visible {
+            outline: 3px solid #E8B6A8;
+            outline-offset: 3px;
+        }
+
+        .customer-register {
+            color: var(--chili-red);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .customer-register:hover {
+            color: var(--chili-red-hover);
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --header-height: 76px;
+            }
+
+            .site-header-inner {
+                min-height: var(--header-height);
+            }
+
+            .portal-card {
+                padding: 27px;
+                min-height: 320px;
+            }
+
+            .welcome-title {
+                font-size: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
-<body class="bg-[#FFF4DF] text-gray-800 min-h-screen flex flex-col">
+<body>
 
-    <!-- HEADER -->
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- FIXED HEADER -->
+    <header class="site-header">
+        <div class="site-header-inner max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
 
             <div class="flex items-center gap-3">
-                <img src="kantobites-logo.png"
-                     alt="KantoBites Logo"
-                     class="w-12 h-12 object-contain">
+                <img
+                    src="kantobites-logo.png"
+                    alt="KantoBites Logo"
+                    class="w-12 h-12 object-contain"
+                >
 
-                <div>
-                    <h1 class="text-xl font-extrabold text-[#286044]"
-                        style="font-family: Mulish, sans-serif;">
+                <div class="flex flex-col justify-center">
+                    <h1 class="brand-name text-xl leading-tight">
                         KantoBites
                     </h1>
-                    <p class="text-xs text-gray-500">Street Food Products</p>
+
+                    <p class="text-xs text-gray-500 font-medium">
+                        Street Food Products
+                    </p>
                 </div>
             </div>
 
-            <span class="hidden sm:inline-block bg-[#FBE9DF] text-[#8F2D20] px-4 py-2 rounded-full text-sm font-semibold">
-                Organization 3
+            <span class="organization-label px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap">
+                ORGANIZATION 3
             </span>
 
         </div>
     </header>
 
     <!-- MAIN -->
-    <main class="flex-1 flex items-center justify-center px-6 py-16">
+    <main class="flex-1 flex items-center justify-center px-6 py-14 sm:py-16">
 
-        <div class="w-full max-w-4xl">
+        <div class="w-full max-w-4xl mx-auto">
 
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-extrabold text-[#A93622] mb-4"
-                    style="font-family: Mulish, sans-serif;">
+            <!-- WELCOME SECTION -->
+            <div class="text-center mb-11">
+
+                <span class="inline-block text-xs font-bold tracking-widest uppercase mb-4"
+                      style="color: var(--chili-red);">
+                    Organization 3 · Street Food Products
+                </span>
+
+                <h2 class="welcome-title text-3xl sm:text-4xl font-extrabold mb-4">
                     Welcome to KantoBites!
                 </h2>
 
-                <p class="text-gray-500 text-lg">
+                <p class="text-gray-500 text-base sm:text-lg">
                     Choose your portal to continue.
                 </p>
+
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- PORTAL CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
 
                 <!-- CUSTOMER PORTAL -->
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
+                <section class="portal-card">
 
                     <div>
-                        <div class="w-16 h-16 rounded-xl bg-[#FBE9DF] flex items-center justify-center mb-6">
-                            <span class="text-3xl">🛍️</span>
+                        <div class="portal-icon" aria-hidden="true">
+                            <span>🛍️</span>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-[#292524] mb-3">
+                        <p class="text-xs font-bold tracking-widest uppercase mb-2"
+                           style="color: var(--chili-red);">
+                            Shop Online
+                        </p>
+
+                        <h3 class="portal-title text-2xl mb-3">
                             Customer Portal
                         </h3>
 
-                        <p class="text-gray-500 leading-relaxed mb-8">
-                            Browse products, shop, and place your orders online.
+                        <p class="portal-description text-sm mb-8">
+                            Browse our street food products, explore the menu,
+                            and conveniently place your orders online.
                         </p>
                     </div>
 
-                    <a href="customer-login.html"
-                       class="w-full text-center bg-[#A93622] text-white py-4 rounded-full font-bold hover:bg-[#872B1C] transition">
-                        Continue as Customer →
-                    </a>
+                    <div>
+                        <a href="customer-login.html" class="portal-button">
+                            Continue as Customer
+                            <span aria-hidden="true">→</span>
+                        </a>
 
-                </div>
+                        <p class="text-sm text-center text-gray-500 mt-5">
+                            New to KantoBites?
+                            <a href="customer-register.html" class="customer-register">
+                                Create an account
+                            </a>
+                        </p>
+                    </div>
+
+                </section>
 
                 <!-- ADMIN PORTAL -->
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 flex flex-col justify-between">
+                <section class="portal-card">
 
                     <div>
-                        <div class="w-16 h-16 rounded-xl bg-[#FBE9DF] flex items-center justify-center mb-6">
-                            <span class="text-3xl">🛡️</span>
+                        <div class="portal-icon" aria-hidden="true">
+                            <span>🛡️</span>
                         </div>
 
-                        <h3 class="text-2xl font-bold text-[#292524] mb-3">
+                        <p class="text-xs font-bold tracking-widest uppercase mb-2"
+                           style="color: var(--chili-red);">
+                            Business Management
+                        </p>
+
+                        <h3 class="portal-title text-2xl mb-3">
                             Admin Portal
                         </h3>
 
-                        <p class="text-gray-500 leading-relaxed mb-8">
-                            Manage products, inventory, customers, and business operations.
+                        <p class="portal-description text-sm mb-8">
+                            Manage products, inventory, customers, orders,
+                            suppliers, and other business operations.
                         </p>
                     </div>
 
-                    <a href="index.html"
-                       class="w-full text-center bg-[#A93622] text-white py-4 rounded-full font-bold hover:bg-[#872B1C] transition">
-                        Continue as Admin →
-                    </a>
+                    <div>
+                        <a href="admin-login.html" class="portal-button">
+                            Continue as Admin
+                            <span aria-hidden="true">→</span>
+                        </a>
 
-                </div>
+                        <p class="text-sm text-center text-gray-500 mt-5">
+                            Authorized administrators only
+                        </p>
+                    </div>
+
+                </section>
 
             </div>
+
         </div>
 
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-gray-200 py-6 px-6">
+    <footer class="py-6 px-6">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
 
             <p class="text-sm text-gray-500">
-                KantoBites — Organization 3: Street Food Products
+                © 2026 KantoBites. All rights reserved.
             </p>
 
             <p class="text-xs text-gray-400">
-                Fresh Filipino street food, ordered online.
+                Organization 3 · Street Food Products
             </p>
 
         </div>

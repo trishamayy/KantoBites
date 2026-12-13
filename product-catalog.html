@@ -22,7 +22,6 @@
     --background: #FAF7F2;
     --border: #E7E0D6;
     --content-width: 1280px;
-
     --nav-bg: #292524;
     --nav-active: #A93622;
     --nav-hover: #48413D;
@@ -33,8 +32,11 @@
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 145px;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+    overflow-anchor: none;
 }
 
 body {
@@ -53,10 +55,12 @@ a {
 }
 
 button, input, select {
-    font-family: inherit;
+    font-family: 'Instrument Sans', sans-serif;
 }
 
-.heading {
+.heading,
+.page-title,
+.product-name {
     font-family: 'Mulish', sans-serif;
 }
 
@@ -67,8 +71,13 @@ button, input, select {
     top: 0;
     z-index: 1000;
     width: 100%;
+    flex-shrink: 0;
     background: white;
     box-shadow: 0 3px 12px rgba(143,45,32,.06);
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    overflow-anchor: none;
 }
 
 .site-header {
@@ -106,15 +115,18 @@ button, input, select {
 
 .brand-name {
     margin: 0;
+    font-family: 'Mulish', sans-serif;
     font-size: 21px;
     font-weight: 800;
     line-height: 1.2;
-    color: var(--green-dark);
+    color: #292524;
 }
 
 .brand-subtitle {
     margin: 4px 0 0;
+    font-family: 'Instrument Sans', sans-serif;
     font-size: 12px;
+    font-weight: 400;
     line-height: 1.4;
     color: var(--muted);
 }
@@ -133,7 +145,7 @@ button, input, select {
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: .2s ease;
+    transition: background-color .2s ease, color .2s ease;
 }
 
 .sign-out-button:hover {
@@ -146,7 +158,8 @@ button, input, select {
     cursor: wait;
 }
 
-.sign-out-button i {
+.sign-out-button i,
+.sign-out-button svg {
     width: 15px;
     height: 15px;
 }
@@ -155,21 +168,34 @@ button, input, select {
 
 .site-nav {
     width: 100%;
+    height: 60px;
     background: var(--nav-bg) !important;
     border: none !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    transform: none !important;
+    transition: none !important;
+}
+
+.site-nav::-webkit-scrollbar {
+    display: none;
 }
 
 .nav-container {
     width: 100%;
     max-width: 1200px;
+    height: 60px;
     min-height: 60px;
     margin: 0 auto;
     padding: 9px 24px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     justify-items: center;
-    column-gap: 12px;
+    column-gap: 10px;
+    transform: none !important;
+    transition: none !important;
 }
 
 .nav-link {
@@ -177,22 +203,25 @@ button, input, select {
     width: 100%;
     max-width: 180px;
     min-width: 0;
+    height: 42px;
     min-height: 42px;
     padding: 10px 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
     color: #E7E5E4 !important;
     background: transparent !important;
     border: none !important;
     border-radius: 999px !important;
+    font-family: 'Instrument Sans', sans-serif;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
     text-decoration: none !important;
     box-shadow: none !important;
-    transition: background-color .2s ease, color .2s ease;
+    transform: none !important;
+    transition: background-color .15s ease, color .15s ease !important;
 }
 
 .nav-link i,
@@ -215,7 +244,6 @@ button, input, select {
     color: #FFFFFF !important;
     background: var(--nav-active) !important;
     font-weight: 800;
-    border-radius: 999px !important;
 }
 
 .nav-link:active {
@@ -232,8 +260,6 @@ button, input, select {
     box-shadow: 0 0 0 3px #FBE9DF !important;
 }
 
-.nav-link.active::before,
-.nav-link.active::after,
 .nav-link::before,
 .nav-link::after {
     display: none !important;
@@ -270,7 +296,8 @@ button, input, select {
 }
 
 .section-eyebrow {
-    color: var(--green);
+    color: #292524;
+    font-family: 'Instrument Sans', sans-serif;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -278,8 +305,7 @@ button, input, select {
 }
 
 .page-title {
-    color: var(--green-dark);
-    font-family: 'Mulish', sans-serif;
+    color: #292524;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.3;
@@ -372,7 +398,7 @@ button, input, select {
 }
 
 .product-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: 0 12px 25px rgba(143,45,32,.09);
 }
 
@@ -394,6 +420,12 @@ button, input, select {
 }
 
 .image-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     color: var(--green);
     padding: 15px;
@@ -430,7 +462,6 @@ button, input, select {
 .product-name {
     min-height: 45px;
     color: var(--text);
-    font-family: 'Mulish', sans-serif;
     font-size: 16px;
     font-weight: 800;
     line-height: 1.4;
@@ -581,24 +612,26 @@ button, input, select {
     }
 
     .nav-container {
-        column-gap: 7px;
-        padding: 9px 14px;
+        column-gap: 5px;
+        padding: 9px 12px;
     }
 
     .nav-link {
-        padding: 9px 6px;
-        font-size: 12px;
-        gap: 7px;
+        padding: 9px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .nav-link i,
+    .nav-link svg {
+        width: 15px;
+        height: 15px;
     }
 }
 
 /* MOBILE */
 
 @media (max-width: 700px) {
-    html {
-        scroll-padding-top: 130px;
-    }
-
     .header-container {
         min-height: 68px;
         padding: 10px 18px;
@@ -637,6 +670,8 @@ button, input, select {
         display: flex;
         width: max-content;
         min-width: 100%;
+        max-width: none;
+        height: 60px;
         justify-content: flex-start;
         padding: 9px 14px;
         gap: 10px;
@@ -647,6 +682,7 @@ button, input, select {
         max-width: none;
         min-width: max-content;
         min-height: 40px;
+        height: 40px;
         padding: 9px 13px;
         font-size: 12px;
     }
@@ -720,6 +756,7 @@ button, input, select {
 
     .nav-link {
         min-height: 39px;
+        height: 39px;
         padding: 8px 11px;
         font-size: 11px;
         gap: 6px;
@@ -816,6 +853,11 @@ button, input, select {
                 <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
             </a>
 
+            <a href="checkout.html" class="nav-link">
+                <i data-lucide="credit-card"></i>
+                <span>Checkout</span>
+            </a>
+
             <a href="my-orders.html" class="nav-link">
                 <i data-lucide="package"></i>
                 <span>My Orders</span>
@@ -854,10 +896,6 @@ button, input, select {
 
             <select id="category" class="category-select" aria-label="Filter by category">
                 <option value="all">All Categories</option>
-                <option value="Fish-Based Street Foods">Fish-Based Street Foods</option>
-                <option value="Meat-Based Street Foods">Meat-Based Street Foods</option>
-                <option value="Fried Snacks">Fried Snacks</option>
-                <option value="Skewered Foods">Skewered Foods</option>
             </select>
 
         </div>
@@ -888,7 +926,8 @@ const productImages = {
     "Hotdog on Stick": "product-images/hotdog-on-stick.jpg",
     "Kikiam": "product-images/kikiam.jpg",
     "Kwek-Kwek": "product-images/kwek-kwek.jpg",
-    "Squid Balls": "product-images/squid-balls.jpg"
+    "Squid Balls": "product-images/squid-balls.jpg",
+    "Cheese Sticks": "product-images/cheese-sticks.jpg"
 };
 
 function money(value) {
@@ -912,18 +951,53 @@ function normalizeCategory(value) {
         .replace(/\s+/g, " ");
 }
 
-async function checkCustomerSession() {
-    const { data, error } = await client.auth.getSession();
+/* CUSTOMER SESSION */
 
-    if (error || !data.session) {
+async function checkCustomerSession() {
+    try {
+        const { data, error } = await client.auth.getSession();
+
+        if (error || !data.session) {
+            window.location.href = "customer-login.html";
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        console.error("Session check error:", error);
         window.location.href = "customer-login.html";
         return false;
     }
-
-    return true;
 }
 
-/* LOAD CATEGORIES AND PRODUCTS FROM SUPABASE */
+/* LOAD CATEGORY OPTIONS */
+
+function renderCategoryOptions() {
+    const select = document.getElementById("category");
+    const previousValue = select.value;
+
+    select.innerHTML = '<option value="all">All Categories</option>';
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+
+        option.value = category.category_name;
+        option.textContent = category.category_name;
+
+        select.appendChild(option);
+    });
+
+    const previousOptionExists = Array.from(select.options).some(
+        option => option.value === previousValue
+    );
+
+    if (previousOptionExists) {
+        select.value = previousValue;
+    }
+}
+
+/* LOAD PRODUCTS FROM SUPABASE */
 
 async function loadProducts() {
     const status = document.getElementById("status");
@@ -931,7 +1005,6 @@ async function loadProducts() {
 
     status.textContent = "Loading products...";
 
-    // Load actual category IDs and names from the category table.
     const { data: categoryData, error: categoryError } = await client
         .from("category")
         .select("category_id, category_name")
@@ -945,8 +1018,8 @@ async function loadProducts() {
     }
 
     categories = categoryData || [];
+    renderCategoryOptions();
 
-    // Load products.
     const { data, error } = await client
         .from("product")
         .select("product_id, category_id, product_name, unit_of_measurement, retail_price, bulk_price, availability_status, image_url")
@@ -967,7 +1040,7 @@ async function loadProducts() {
     renderProducts();
 }
 
-/* GET CATEGORY NAME USING THE ACTUAL DATABASE ID */
+/* GET CATEGORY NAME USING DATABASE ID */
 
 function getCategoryName(categoryId) {
     const category = categories.find(item =>
@@ -977,12 +1050,36 @@ function getCategoryName(categoryId) {
     return category?.category_name || "Other Products";
 }
 
+/* GET SAVED LOCAL PRODUCT IMAGES */
+
+function getLocalProductImages() {
+    try {
+        const savedImages = JSON.parse(
+            localStorage.getItem("kantobites_product_images") || "{}"
+        );
+
+        if (
+            savedImages &&
+            typeof savedImages === "object" &&
+            !Array.isArray(savedImages)
+        ) {
+            return savedImages;
+        }
+
+    } catch (error) {
+        console.warn("Unable to read saved product images:", error);
+    }
+
+    return {};
+}
+
 /* PRODUCT SEARCH AND CATEGORY FILTER */
 
 function renderProducts() {
     const search = document.getElementById("search").value.trim().toLowerCase();
     const selectedCategory = document.getElementById("category").value;
     const container = document.getElementById("product-list");
+    const status = document.getElementById("status");
 
     const filtered = products.filter(product => {
         const name = String(product.product_name || "").toLowerCase();
@@ -997,38 +1094,25 @@ function renderProducts() {
         return matchesSearch && matchesCategory;
     });
 
-    document.getElementById("status").textContent =
-        filtered.length + " products found.";
+    status.textContent =
+        filtered.length + (filtered.length === 1 ? " product found." : " products found.");
 
     if (!filtered.length) {
         container.innerHTML = `
             <div class="empty-state">
-                No products found in this category.
+                No products found. Try another search or category.
             </div>`;
         return;
     }
 
-    let localImages = {};
-
-    try {
-        localImages = JSON.parse(
-            localStorage.getItem("kantobites_product_images") || "{}"
-        );
-
-        if (!localImages || typeof localImages !== "object") {
-            localImages = {};
-        }
-    } catch (error) {
-        console.warn("Unable to read saved product images:", error);
-        localImages = {};
-    }
+    const localImages = getLocalProductImages();
 
     container.innerHTML = filtered.map(product => {
         const productName = product.product_name || "";
         const categoryName = getCategoryName(product.category_id);
 
         const available =
-            String(product.availability_status || "").toLowerCase() === "available";
+            String(product.availability_status || "").trim().toLowerCase() === "available";
 
         const imagePath =
             product.image_url ||
@@ -1042,7 +1126,8 @@ function renderProducts() {
                     src="${escapeHTML(imagePath)}"
                     alt="${escapeHTML(productName)}"
                     class="product-image"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 >
                 <div class="image-fallback" style="display:none;">
                     <span>🍢</span>
@@ -1055,6 +1140,8 @@ function renderProducts() {
                     <p>Product image unavailable</p>
                 </div>
               `;
+
+        const unit = escapeHTML(product.unit_of_measurement || "piece");
 
         return `
             <article class="product-card">
@@ -1080,7 +1167,7 @@ function renderProducts() {
                         <div class="price-row">
                             <span class="price-label">Retail Price</span>
                             <strong class="price-value">
-                                ₱${money(product.retail_price)} / ${escapeHTML(product.unit_of_measurement)}
+                                ₱${money(product.retail_price)} / ${unit}
                             </strong>
                         </div>
 
@@ -1090,7 +1177,7 @@ function renderProducts() {
                                 ${
                                     product.bulk_price == null
                                     ? "Not set"
-                                    : "₱" + money(product.bulk_price) + " / " + escapeHTML(product.unit_of_measurement)
+                                    : "₱" + money(product.bulk_price) + " / " + unit
                                 }
                             </strong>
                         </div>
@@ -1124,7 +1211,7 @@ function addToCart(productId) {
         return;
     }
 
-    if (String(product.availability_status).toLowerCase() !== "available") {
+    if (String(product.availability_status || "").trim().toLowerCase() !== "available") {
         alert("This product is currently unavailable.");
         return;
     }
@@ -1137,7 +1224,9 @@ function addToCart(productId) {
         if (!Array.isArray(cart)) {
             cart = [];
         }
-    } catch {
+
+    } catch (error) {
+        console.warn("Unable to read cart:", error);
         cart = [];
     }
 
@@ -1157,33 +1246,47 @@ function addToCart(productId) {
         });
     }
 
-    localStorage.setItem("kantobites_cart", JSON.stringify(cart));
+    try {
+        localStorage.setItem("kantobites_cart", JSON.stringify(cart));
 
-    updateCartBadge();
-    showToast(product.product_name + " added to cart!");
+        updateCartBadge();
+        showToast(product.product_name + " added to cart!");
+
+    } catch (error) {
+        console.error("Unable to save cart:", error);
+        alert("Unable to save your cart. Please check your browser storage.");
+    }
 }
 
 /* CART BADGE */
 
 function updateCartBadge() {
     const badge = document.getElementById("cartBadge");
+
     if (!badge) return;
 
     try {
         const cart = JSON.parse(localStorage.getItem("kantobites_cart") || "[]");
-        const count = cart.reduce(
-            (sum, item) => sum + (Number(item.quantity) || 1),
-            0
-        );
+
+        if (!Array.isArray(cart)) {
+            badge.style.display = "none";
+            return;
+        }
+
+        const count = cart.reduce((sum, item) => {
+            return sum + Math.max(0, Number(item.quantity) || 0);
+        }, 0);
 
         badge.textContent = count;
         badge.style.display = count > 0 ? "inline-flex" : "none";
+
     } catch (error) {
+        console.warn("Unable to update cart badge:", error);
         badge.style.display = "none";
     }
 }
 
-/* TOAST */
+/* TOAST NOTIFICATION */
 
 function showToast(message) {
     let toast = document.getElementById("kbToast");
@@ -1192,6 +1295,8 @@ function showToast(message) {
         toast = document.createElement("div");
         toast.id = "kbToast";
         toast.className = "toast-notification";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
         document.body.appendChild(toast);
     }
 
@@ -1239,27 +1344,32 @@ document.getElementById("signout").addEventListener("click", async () => {
 
     lucide.createIcons();
 
-    const { error } = await client.auth.signOut();
+    try {
+        const { error } = await client.auth.signOut();
 
-    if (error) {
-        alert("Unable to sign out. Please try again.");
+        if (error) {
+            throw error;
+        }
+
+        window.location.href = "customer-login.html";
+
+    } catch (error) {
+        console.error("Sign out error:", error);
+
+        alert("Unable to sign out. Please check your connection and try again.");
 
         button.disabled = false;
         button.innerHTML =
             '<i data-lucide="log-out"></i><span>Sign Out</span>';
 
         lucide.createIcons();
-        return;
     }
-
-    window.location.href = "customer-login.html";
 });
 
 /* INITIALIZE */
 
 async function initializeCatalog() {
     lucide.createIcons();
-
     updateCartBadge();
 
     const signedIn = await checkCustomerSession();

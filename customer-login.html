@@ -5,160 +5,399 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Customer Login</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --chili-red: #A93622;
+            --chili-red-hover: #8F2D20;
+            --dark-brown: #33251E;
+            --soft-highlight: #FBE9DF;
+            --warm-cream: #FAF7F2;
+            --border-color: #E8E4DF;
+            --muted-text: #64756B;
+            --header-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+            scroll-behavior: smooth;
+        }
+
         body {
+            min-height: 100vh;
+            padding-top: var(--header-height);
+            display: flex;
+            flex-direction: column;
+            overflow-x: clip;
             font-family: 'Instrument Sans', sans-serif;
+            background: var(--warm-cream);
+            color: var(--dark-brown);
         }
 
-        .login-button {
-            background-color: #A93622;
-            transition: background-color 0.2s ease;
+        /* FIXED HEADER */
+        .login-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            width: 100%;
+            min-height: var(--header-height);
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 3px 12px rgba(51, 37, 30, .06);
         }
 
-        .login-button:hover {
-            background-color: #872B1C;
+        .header-inner {
+            width: 100%;
+            max-width: 1152px;
+            min-height: var(--header-height);
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
 
-        .brand-link {
-            color: #286044;
+        .brand-name {
+            font-family: 'Mulish', sans-serif;
+            color: var(--dark-brown);
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
 
-        .brand-link:hover {
-            color: #A93622;
+        .organization-label {
+            background: var(--soft-highlight);
+            color: var(--chili-red);
+        }
+
+        .login-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 8px 30px rgba(51, 37, 30, 0.06);
+        }
+
+        .login-title {
+            font-family: 'Mulish', sans-serif;
+            color: var(--dark-brown);
+        }
+
+        .login-input {
+            width: 100%;
+            min-height: 48px;
+            border: 1px solid #D9DDD9;
+            border-radius: 10px;
+            padding: 12px 15px;
+            background: #FFFFFF;
+            color: var(--dark-brown);
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-input::placeholder {
+            color: #9CA3AF;
         }
 
         .login-input:focus {
             outline: none;
-            border-color: #286044;
-            box-shadow: 0 0 0 2px rgba(40, 96, 68, 0.2);
+            border-color: var(--chili-red);
+            box-shadow: 0 0 0 3px rgba(169, 54, 34, 0.12);
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--chili-red);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 11px;
+            padding: 13px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .login-button:hover {
+            background: var(--chili-red-hover);
+            transform: translateY(-1px);
+        }
+
+        .login-button:focus-visible {
+            outline: 3px solid #E8B6A8;
+            outline-offset: 3px;
+        }
+
+        .brand-link {
+            color: var(--chili-red);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .brand-link:hover {
+            color: var(--chili-red-hover);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            color: var(--muted-text);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--chili-red);
+        }
+
+        footer {
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 10px 14px;
+            }
+
+            .login-card {
+                padding: 27px 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
-<body class="min-h-screen bg-[#FFF4DF] flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-<header class="bg-white border-b border-[#EADCC8] px-6 py-4">
-    <div class="max-w-6xl mx-auto flex items-center gap-3">
-        <img src="kantobites-logo.png" alt="KantoBites Logo" class="w-12 h-12 object-contain">
-        <div>
-            <h1 class="text-xl font-extrabold text-[#33251E]" style="font-family:Mulish,sans-serif">KantoBites</h1>
-            <p class="text-xs text-gray-500">Street Food Products · Organization 3</p>
+    <!-- FIXED HEADER -->
+    <header class="login-header">
+        <div class="header-inner">
+
+            <a href="portal-selection.html"
+               class="flex items-center gap-3 min-w-0">
+
+                <img
+                    src="kantobites-logo.png"
+                    alt="KantoBites Logo"
+                    class="w-12 h-12 object-contain flex-shrink-0"
+                >
+
+                <div class="min-w-0">
+                    <h1 class="brand-name text-xl leading-tight">
+                        KantoBites
+                    </h1>
+
+                    <p class="text-xs text-gray-500 font-medium">
+                        Street Food Products · Organization 3
+                    </p>
+                </div>
+            </a>
+
+            <span class="organization-label hidden sm:inline-block px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap">
+                ORGANIZATION 3
+            </span>
+
         </div>
-    </div>
-</header>
+    </header>
 
-<main class="flex-1 flex items-center justify-center px-5 py-12">
-    <section class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-[#EADCC8] p-8">
+    <!-- MAIN -->
+    <main class="flex-1 flex items-center justify-center px-5 py-12">
 
-        <div class="text-center mb-8">
-            <h2 class="text-3xl font-extrabold text-[#33251E]" style="font-family:Mulish,sans-serif">
-                Welcome Back!
-            </h2>
-            <p class="text-gray-500 mt-2">Sign in to your customer account.</p>
-        </div>
+        <section class="login-card w-full max-w-md">
 
-        <form id="customerLoginForm" class="space-y-5">
+            <div class="text-center mb-9">
 
-            <div>
-                <label for="email" class="block text-sm font-semibold mb-2 text-[#33251E]">
-                    Email Address
-                </label>
-                <input
-                    id="email"
-                    type="email"
-                    required
-                    autocomplete="email"
-                    class="login-input w-full border border-gray-300 rounded-lg px-4 py-3"
-                    placeholder="Enter your email">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center"
+                     style="background: var(--soft-highlight);">
+                    <span class="text-3xl" aria-hidden="true">👤</span>
+                </div>
+
+                <p class="text-xs font-bold tracking-widest uppercase mb-3"
+                   style="color: var(--chili-red);">
+                    Customer Account
+                </p>
+
+                <h2 class="login-title text-3xl font-extrabold">
+                    Welcome Back!
+                </h2>
+
+                <p class="text-gray-500 text-sm mt-3">
+                    Sign in to your customer account.
+                </p>
+
             </div>
 
-            <div>
-                <label for="password" class="block text-sm font-semibold mb-2 text-[#33251E]">
-                    Password
-                </label>
-                <input
-                    id="password"
-                    type="password"
-                    required
-                    autocomplete="current-password"
-                    class="login-input w-full border border-gray-300 rounded-lg px-4 py-3"
-                    placeholder="Enter your password">
+            <form id="customerLoginForm" class="space-y-5">
+
+                <div>
+                    <label for="email"
+                           class="block text-sm font-semibold mb-2"
+                           style="color: var(--dark-brown);">
+                        Email Address
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        class="login-input"
+                        placeholder="Enter your email"
+                    >
+                </div>
+
+                <div>
+                    <label for="password"
+                           class="block text-sm font-semibold mb-2"
+                           style="color: var(--dark-brown);">
+                        Password
+                    </label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        class="login-input"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <p
+                    id="loginMessage"
+                    class="text-sm text-center"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+                <button type="submit" class="login-button">
+                    Sign In
+                    <span class="ml-2" aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+            <p class="text-center text-sm text-gray-600 mt-7">
+                Don't have an account?
+                <a href="customer-register.html" class="brand-link">
+                    Create Account
+                </a>
+            </p>
+
+            <div class="border-t border-gray-100 mt-6 pt-5 text-center">
+                <a href="portal-selection.html"
+                   class="back-link text-sm font-medium">
+                    ← Back to Portal Selection
+                </a>
             </div>
 
-            <p id="loginMessage" class="text-sm text-center" role="status"></p>
+        </section>
 
-            <button
-                type="submit"
-                class="login-button w-full text-white py-3 rounded-full font-bold">
-                Sign In
-            </button>
+    </main>
 
-        </form>
+    <footer class="text-center text-sm text-gray-500 py-5 px-5">
+        KantoBites — Organization 3: Street Food Products
+    </footer>
 
-        <p class="text-center text-sm text-gray-600 mt-6">
-            Don't have an account?
-            <a href="customer-register.html" class="font-bold text-[#A93622] hover:text-[#872B1C]">
-                Create Account
-            </a>
-        </p>
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        <p class="text-center text-sm mt-5">
-            <a href="portal-selection.html" class="text-gray-500 hover:text-[#A93622]">
-                ← Back to Portal Selection
-            </a>
-        </p>
+    <script>
+        const SUPABASE_URL =
+            "https://hmrhkacojocdntbgfinm.supabase.co";
 
-    </section>
-</main>
+        const SUPABASE_PUBLISHABLE_KEY =
+            "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
 
-<footer class="text-center text-sm text-gray-500 py-5">
-    KantoBites — Organization 3: Street Food Products
-</footer>
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        const loginForm =
+            document.getElementById("customerLoginForm");
 
-<script>
-const SUPABASE_URL = "https://hmrhkacojocdntbgfinm.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mVyRGeyBV1JosyGltzS88Q_3_ZtVyb7";
+        const loginMessage =
+            document.getElementById("loginMessage");
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
 
-const loginForm = document.getElementById("customerLoginForm");
-const loginMessage = document.getElementById("loginMessage");
+            const email =
+                document.getElementById("email").value.trim();
 
-loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+            const password =
+                document.getElementById("password").value;
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+            const submitButton =
+                loginForm.querySelector('button[type="submit"]');
 
-    loginMessage.textContent = "Signing in...";
-    loginMessage.className = "text-sm text-center text-gray-500";
+            submitButton.disabled = true;
+            submitButton.style.opacity = "0.7";
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-    });
+            loginMessage.textContent = "Signing in...";
+            loginMessage.className =
+                "text-sm text-center text-gray-500";
 
-    if (error) {
-        loginMessage.textContent = error.message;
-        loginMessage.className = "text-sm text-center text-red-600";
-        return;
-    }
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password
+                    });
 
-    loginMessage.textContent = "Login successful!";
-    loginMessage.className = "text-sm text-center text-green-700";
+                if (error) {
+                    throw error;
+                }
 
-    window.location.href = "customer-home.html";
-});
-</script>
+                loginMessage.textContent = "Login successful!";
+                loginMessage.className = "text-sm text-center";
+                loginMessage.style.color = "#A93622";
+
+                window.location.href = "customer-home.html";
+
+            } catch (error) {
+                console.error("Customer login error:", error);
+
+                loginMessage.textContent =
+                    error.message || "Unable to sign in. Please try again.";
+
+                loginMessage.className =
+                    "text-sm text-center text-red-600";
+
+                submitButton.disabled = false;
+                submitButton.style.opacity = "1";
+            }
+        });
+    </script>
 
 </body>
 </html>
-```

@@ -12,10 +12,31 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        :root {
+            --kb-chili: #A93622;
+            --kb-chili-dark: #8F2D20;
+            --kb-brown: #33251E;
+            --kb-muted: #78847B;
+            --kb-cream: #FAF7F2;
+            --kb-soft: #FBE9DF;
+            --kb-border: #E8E3DC;
+            --kb-green: #174D3A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.dashboard-body {
+            margin: 0;
+        }
+
+        /* SIDEBAR BRAND */
         .sidebar-brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
         }
 
         .kb-logo-badge {
@@ -25,7 +46,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-sizing: border-box;
             padding: 7px;
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
@@ -66,6 +86,7 @@
             flex-shrink: 0;
         }
 
+        /* PAGE LAYOUT */
         .orders-page {
             display: flex;
             flex-direction: column;
@@ -81,74 +102,87 @@
         }
 
         .orders-page .dashboard-header h1 {
-            color: #1c1917;
+            color: var(--kb-brown);
             margin: 5px 0 8px;
             font-size: 28px;
             font-weight: 800;
             letter-spacing: -.6px;
+            line-height: 1.25;
         }
 
         .orders-page .welcome-label {
-            color: #ea580c;
+            color: var(--kb-chili);
             font-size: 11px;
             font-weight: 750;
             letter-spacing: 1.2px;
         }
 
         .orders-page .dashboard-header p:last-child {
-            color: #758278;
+            color: var(--kb-muted);
             font-size: 14px;
+            line-height: 1.5;
         }
 
+        /* CARDS */
         .orders-page .module-card {
             width: 100%;
             min-width: 0;
-            box-sizing: border-box;
             padding: 26px;
             background: #ffffff;
-            border: 1px solid #e5ece6;
+            border: 1px solid var(--kb-border);
             border-radius: 15px;
-            box-shadow: 0 5px 18px rgba(25, 65, 40, .045);
+            box-shadow: 0 5px 18px rgba(51,37,30,.045);
+            transition: box-shadow .2s ease;
         }
 
+        .orders-page .module-card:hover {
+            box-shadow: 0 8px 22px rgba(51,37,30,.07);
+        }
+
+        /* CARD HEADINGS */
         .orders-page .card-heading {
             display: flex;
             align-items: center;
             gap: 13px;
+            min-width: 0;
             margin-bottom: 23px;
         }
 
         .orders-page .heading-icon {
             width: 46px;
             height: 46px;
+            min-width: 46px;
             border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #fff7ed;
-            color: #ea580c;
+            background: var(--kb-soft);
+            color: var(--kb-chili);
             flex-shrink: 0;
         }
 
         .orders-page .heading-icon i {
             width: 21px;
             height: 21px;
+            stroke-width: 2.2;
         }
 
         .orders-page .card-heading h2 {
             margin: 0 0 5px;
-            color: #1c1917;
+            color: var(--kb-brown);
             font-size: 18px;
             font-weight: 750;
+            line-height: 1.3;
         }
 
         .orders-page .card-heading p {
             margin: 0;
-            color: #849087;
+            color: var(--kb-muted);
             font-size: 13px;
             line-height: 1.5;
         }
 
+        /* CREATE ORDER FORM */
         #orderForm {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -163,38 +197,42 @@
         #orderForm label {
             display: block;
             margin-bottom: 9px;
-            color: #1c1917;
+            color: var(--kb-brown);
             font-size: 13px;
             font-weight: 700;
+            line-height: 1.4;
         }
 
         #orderForm input,
         #orderForm select {
+            display: block;
             width: 100%;
+            min-width: 0;
             min-height: 47px;
             padding: 11px 13px;
-            box-sizing: border-box;
-            border: 1px solid #dce5dd;
+            border: 1px solid #DED8D0;
             border-radius: 9px;
-            background: #fbfdfb;
-            color: #293a30;
+            background: #FDFBF8;
+            color: var(--kb-brown);
             font-family: inherit;
             font-size: 13px;
-            transition: border-color .2s, box-shadow .2s;
+            line-height: 1.4;
+            transition: border-color .2s, box-shadow .2s, background .2s;
         }
 
         #orderForm input:focus,
         #orderForm select:focus {
             outline: none;
-            border-color: #ea580c;
+            border-color: var(--kb-chili);
             background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(38, 148, 91, .11);
+            box-shadow: 0 0 0 3px rgba(169,54,34,.11);
         }
 
         #orderForm input::placeholder {
-            color: #a0aaa2;
+            color: #A49A90;
         }
 
+        /* PRIMARY BUTTON */
         .orders-page .primary-button {
             grid-column: 1 / -1;
             min-height: 45px;
@@ -204,9 +242,9 @@
             justify-content: center;
             gap: 9px;
             padding: 11px 20px;
-            border: 1px solid #ea580c;
+            border: 1px solid var(--kb-chili);
             border-radius: 9px;
-            background: #ea580c;
+            background: var(--kb-chili);
             color: #ffffff;
             font-family: inherit;
             font-size: 13px;
@@ -216,24 +254,32 @@
         }
 
         .orders-page .primary-button:hover {
-            background: #ea580c;
-            box-shadow: 0 4px 10px rgba(33, 131, 78, .16);
+            background: var(--kb-chili-dark);
+            border-color: var(--kb-chili-dark);
+            box-shadow: 0 4px 10px rgba(169,54,34,.16);
             transform: translateY(-1px);
+        }
+
+        .orders-page .primary-button:active {
+            transform: translateY(0);
         }
 
         .orders-page .primary-button i {
             width: 17px;
             height: 17px;
+            flex-shrink: 0;
         }
 
         #message {
             min-height: 18px;
             margin: 15px 0 0;
-            color: #1c1917;
+            color: var(--kb-brown);
             font-size: 13px;
             font-weight: 600;
+            line-height: 1.5;
         }
 
+        /* ORDER HISTORY HEADER */
         .orders-history-heading {
             display: flex;
             align-items: center;
@@ -247,6 +293,7 @@
             margin-bottom: 0;
         }
 
+        /* REFRESH BUTTON */
         #refreshButton {
             min-height: 40px;
             display: inline-flex;
@@ -254,95 +301,176 @@
             justify-content: center;
             gap: 8px;
             padding: 9px 15px;
-            border: 1px solid #d8e5da;
+            border: 1px solid #EACBC0;
             border-radius: 9px;
-            background: #f0f6f1;
-            color: #1c1917;
+            background: var(--kb-soft);
+            color: var(--kb-chili);
             font-family: inherit;
             font-size: 13px;
             font-weight: 700;
+            line-height: 1;
             cursor: pointer;
             transition: background .2s, border-color .2s;
         }
 
         #refreshButton:hover {
-            background: #e4efe6;
-            border-color: #ea580c;
+            background: #F6DCD1;
+            border-color: var(--kb-chili);
         }
 
         #refreshButton i {
             width: 16px;
             height: 16px;
+            flex-shrink: 0;
         }
 
         .orders-history-description {
             margin: 0 0 17px;
-            color: #849087;
+            color: var(--kb-muted);
             font-size: 13px;
             line-height: 1.5;
         }
 
+        /* ORDER TABLE */
         .orders-table-wrap {
             width: 100%;
+            max-width: 100%;
             overflow-x: auto;
-            border: 1px solid #e6ece7;
+            overflow-y: hidden;
+            border: 1px solid var(--kb-border);
             border-radius: 11px;
             margin-top: 17px;
+            background: #ffffff;
+            scrollbar-width: thin;
+            scrollbar-color: #C8B9AE #F6F1EC;
         }
 
         .orders-table-wrap table {
             width: 100%;
-            min-width: 950px;
+            min-width: 1050px;
+            table-layout: fixed;
             border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        /* TABLE COLUMN WIDTHS */
+        .orders-table-wrap th:nth-child(1),
+        .orders-table-wrap td:nth-child(1) {
+            width: 10%;
+        }
+
+        .orders-table-wrap th:nth-child(2),
+        .orders-table-wrap td:nth-child(2) {
+            width: 17%;
+        }
+
+        .orders-table-wrap th:nth-child(3),
+        .orders-table-wrap td:nth-child(3) {
+            width: 15%;
+        }
+
+        .orders-table-wrap th:nth-child(4),
+        .orders-table-wrap td:nth-child(4) {
+            width: 16%;
+        }
+
+        .orders-table-wrap th:nth-child(5),
+        .orders-table-wrap td:nth-child(5) {
+            width: 17%;
+        }
+
+        .orders-table-wrap th:nth-child(6),
+        .orders-table-wrap td:nth-child(6) {
+            width: 11%;
+        }
+
+        .orders-table-wrap th:nth-child(7),
+        .orders-table-wrap td:nth-child(7) {
+            width: 14%;
         }
 
         .orders-table-wrap thead th {
-            padding: 15px 16px;
-            background: #fff7ed;
-            color: #1c1917;
+            height: 52px;
+            padding: 15px 14px;
+            background: #FBE9DF;
+            color: var(--kb-brown);
             text-align: left;
+            vertical-align: middle;
             font-size: 12px;
             font-weight: 750;
+            line-height: 1.35;
             white-space: nowrap;
             letter-spacing: .2px;
-        }
-
-        .orders-table-wrap tbody td {
-            padding: 15px 16px;
-            border-top: 1px solid #edf1ed;
-            color: #1c1917;
-            font-size: 13px;
-            vertical-align: middle;
+            border-bottom: 1px solid #EEDDD3;
         }
 
         .orders-table-wrap tbody tr {
-            transition: background .15s;
+            transition: background .15s ease;
         }
 
         .orders-table-wrap tbody tr:hover {
-            background: #f7faf7;
+            background: #FCF8F4;
         }
 
-        .orders-table-wrap tbody td:first-child {
-            color: #ea580c;
-            font-weight: 750;
+        .orders-table-wrap tbody td {
+            min-height: 56px;
+            padding: 14px;
+            border-top: 1px solid #F0EBE5;
+            color: #51463E;
+            font-size: 13px;
+            line-height: 1.5;
+            vertical-align: middle;
+            text-align: left;
+            overflow-wrap: anywhere;
         }
 
         .orders-table-wrap tbody tr:last-child td {
             border-bottom: none;
         }
 
-        .payment-method {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            background: #fff7ed;
-            color: #1c1917;
-            font-size: 11px;
-            font-weight: 700;
+        /* ORDER ID */
+        .orders-table-wrap tbody td:first-child {
+            color: var(--kb-brown);
+            font-weight: 800;
+            white-space: nowrap;
+            letter-spacing: .2px;
+        }
+
+        /* CUSTOMER */
+        .orders-table-wrap tbody td:nth-child(2) {
+            color: var(--kb-brown);
+            font-weight: 600;
+        }
+
+        /* DATE */
+        .orders-table-wrap tbody td:nth-child(3) {
             white-space: nowrap;
         }
 
+        /* TOTAL */
+        .orders-table-wrap tbody td:nth-child(6) {
+            color: var(--kb-brown);
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        /* PAYMENT METHOD */
+        .payment-method {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 27px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #FBE9DF;
+            color: var(--kb-chili-dark);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        /* STATUS SELECT */
         #ordersTable select.status-select {
             display: inline-block !important;
             appearance: auto !important;
@@ -352,21 +480,23 @@
             height: 39px !important;
             padding: 7px 9px !important;
             margin: 3px 5px 3px 0 !important;
-            border: 1px solid #d6e2d8 !important;
+            border: 1px solid #DED8D0 !important;
             border-radius: 8px !important;
-            background: #ffffff !important;
-            color: #1c1917 !important;
+            background: #FDFBF8 !important;
+            color: var(--kb-brown) !important;
             font-family: Arial, sans-serif !important;
             font-size: 12px !important;
+            line-height: normal !important;
             visibility: visible !important;
             opacity: 1 !important;
             cursor: pointer !important;
+            vertical-align: middle;
         }
 
         #ordersTable select.status-select:focus {
             outline: none;
-            border-color: #ea580c !important;
-            box-shadow: 0 0 0 3px rgba(33, 131, 78, .10);
+            border-color: var(--kb-chili) !important;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
         }
 
         #ordersTable select.status-select:disabled {
@@ -374,7 +504,7 @@
             opacity: .55 !important;
         }
 
-        /* UPDATE BUTTON - CHILI RED */
+        /* UPDATE STATUS BUTTON */
         #ordersTable .update-status-button {
             display: inline-flex !important;
             align-items: center;
@@ -383,20 +513,22 @@
             min-height: 39px;
             padding: 8px 12px;
             margin: 3px 0;
-            border: 1px solid #A93622;
+            border: 1px solid var(--kb-chili);
             border-radius: 8px;
-            background: #A93622;
+            background: var(--kb-chili);
             color: #ffffff;
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
+            line-height: 1;
             cursor: pointer;
+            vertical-align: middle;
             transition: background .2s, border-color .2s;
         }
 
         #ordersTable .update-status-button:hover {
-            background: #8F2D20;
-            border-color: #8F2D20;
+            background: var(--kb-chili-dark);
+            border-color: var(--kb-chili-dark);
         }
 
         #ordersTable .update-status-button:disabled {
@@ -409,6 +541,14 @@
             white-space: nowrap;
         }
 
+        /* EMPTY / LOADING ROW */
+        .orders-table-wrap tbody td[colspan] {
+            padding: 28px 16px;
+            color: var(--kb-muted);
+            text-align: center;
+        }
+
+        /* TABLET */
         @media (max-width: 950px) {
             #orderForm {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -419,6 +559,7 @@
             }
         }
 
+        /* MOBILE */
         @media (max-width: 700px) {
             .kb-logo-badge {
                 width: 58px;
@@ -456,21 +597,24 @@
             }
         }
 
-        tbody tr {
-            transition: background-color .15s ease;
-        }
+        @media (max-width: 420px) {
+            .orders-page .card-heading {
+                gap: 10px;
+            }
 
-        tbody tr:hover {
-            background-color: #f4faf6;
-        }
+            .orders-page .heading-icon {
+                width: 42px;
+                height: 42px;
+                min-width: 42px;
+            }
 
-        .stat-card, .summary-card, .module-card {
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
+            .orders-page .card-heading h2 {
+                font-size: 16px;
+            }
 
-        .stat-card:hover, .summary-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
+            .orders-page .card-heading p {
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -528,6 +672,7 @@
 
         <section class="orders-page">
 
+            <!-- CREATE ORDER -->
             <section class="module-card">
 
                 <div class="card-heading">
@@ -579,6 +724,7 @@
 
             </section>
 
+            <!-- ORDER HISTORY -->
             <section class="module-card">
 
                 <div class="orders-history-heading">

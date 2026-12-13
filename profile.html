@@ -11,16 +11,25 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* PAGE */
-        .profile-page {
-            min-width: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
+        :root {
+            --chili: #A93622;
+            --dark-chili: #8F2D20;
+            --dark-brown: #33251E;
+            --soft-highlight: #FBE9DF;
+            --warm-cream: #FAF7F2;
+            --border: #E6ECE8;
+            --muted: #64756B;
         }
 
         .profile-page,
         .profile-page * {
             box-sizing: border-box;
+        }
+
+        .profile-page {
+            min-width: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .profile-content {
@@ -30,13 +39,14 @@
             padding: 30px 38px 55px;
         }
 
+        /* INTRODUCTION */
         .profile-intro {
             margin-bottom: 24px;
         }
 
         .profile-intro h2 {
             margin: 0 0 7px;
-            color: #1c1917;
+            color: var(--dark-brown);
             font-family: 'Manrope', sans-serif;
             font-size: 21px;
             font-weight: 800;
@@ -68,8 +78,7 @@
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -146,40 +155,46 @@
         }
 
         .sidebar nav a.active {
-            background: #ea580c;
-            color: #ffffff;
+            background: var(--chili) !important;
+            color: #ffffff !important;
         }
 
-        /* SIGN OUT - MATCH MENU ALIGNMENT */
+        .sidebar nav a.active i,
+        .sidebar nav a.active svg,
+        .sidebar nav a.active span {
+            color: #ffffff !important;
+        }
+
+        /* SIGN OUT */
         .sidebar > .logout-button {
             display: flex !important;
             align-items: center;
             justify-content: flex-start;
             gap: 12px;
-
             width: auto !important;
             min-width: 0;
             min-height: 42px;
-
             margin: 18px 15px 12px !important;
             padding: 10px 14px !important;
-
             box-sizing: border-box;
             flex-shrink: 0;
-
             color: #ffffff !important;
             background: transparent;
             border: none;
             border-radius: 8px;
-
             text-decoration: none;
             cursor: pointer;
+        }
+
+        .sidebar > .logout-button span,
+        .sidebar > .logout-button i,
+        .sidebar > .logout-button svg {
+            color: #ffffff !important;
         }
 
         .sidebar > .logout-button span {
             display: inline-block;
             line-height: 1.4;
-            color: #ffffff !important;
         }
 
         .sidebar > .logout-button i,
@@ -187,7 +202,6 @@
             width: 19px;
             height: 19px;
             flex-shrink: 0;
-            color: #ffffff !important;
         }
 
         .sidebar > .logout-button:hover {
@@ -201,7 +215,7 @@
 
         .profile-page .dashboard-header h1 {
             margin-bottom: 7px;
-            color: #1c1917;
+            color: var(--dark-brown);
             font-size: 27px;
             font-weight: 800;
             line-height: 1.3;
@@ -222,6 +236,7 @@
         .profile-page .admin-info svg {
             width: 18px;
             height: 18px;
+            color: var(--chili);
         }
 
         /* PROFILE GRID */
@@ -237,9 +252,9 @@
             min-width: 0;
             padding: 26px;
             background: #ffffff;
-            border: 1px solid #e7e0d6;
+            border: 1px solid var(--border);
             border-radius: 13px;
-            box-shadow: 0 3px 12px rgba(25,70,43,.045);
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
         }
 
         .profile-card-header {
@@ -255,8 +270,8 @@
             flex-shrink: 0;
             display: grid;
             place-items: center;
-            color: #ea580c;
-            background: #e8f5eb;
+            color: var(--chili);
+            background: var(--soft-highlight);
             border-radius: 12px;
         }
 
@@ -264,6 +279,7 @@
         .profile-card-icon svg {
             width: 21px;
             height: 21px;
+            color: var(--chili);
         }
 
         .profile-card-header > div:last-child {
@@ -272,7 +288,7 @@
 
         .profile-card-header h2 {
             margin: 0 0 5px;
-            color: #1c1917;
+            color: var(--dark-brown);
             font-family: 'Manrope', sans-serif;
             font-size: 16px;
             font-weight: 800;
@@ -295,7 +311,7 @@
         .profile-field label {
             display: block;
             margin-bottom: 9px;
-            color: #1c1917;
+            color: var(--dark-brown);
             font-size: 12px;
             font-weight: 700;
             line-height: 1.5;
@@ -319,8 +335,8 @@
 
         .profile-field input:focus {
             outline: none;
-            border-color: #ea580c;
-            box-shadow: 0 0 0 3px rgba(57,130,97,.09);
+            border-color: var(--chili) !important;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10) !important;
         }
 
         .profile-field input[readonly] {
@@ -335,10 +351,11 @@
             align-items: flex-start;
             gap: 11px;
             padding: 14px;
-            border: 1px solid #dcebe0;
+            border: 1px solid #eadbd1;
+            border-left: 3px solid var(--chili);
             border-radius: 9px;
-            background: #f1f8f3;
-            color: #ea580c;
+            background: var(--warm-cream);
+            color: var(--dark-brown);
             font-size: 12px;
             line-height: 1.7;
             overflow-wrap: anywhere;
@@ -349,13 +366,13 @@
             width: 17px;
             height: 17px;
             flex-shrink: 0;
-            color: #ea580c;
+            color: var(--chili);
             margin-top: 1px;
         }
 
         .profile-message {
             margin: 15px 0 0;
-            color: #ea580c;
+            color: var(--dark-brown);
             font-size: 12px;
             line-height: 1.6;
             overflow-wrap: anywhere;
@@ -380,10 +397,10 @@
             gap: 9px;
             margin-top: 6px;
             padding: 12px 18px;
-            border: none;
+            border: 1px solid var(--chili);
             border-radius: 8px;
-            background: linear-gradient(110deg, #1c1917, #ea580c);
-            color: #ffffff;
+            background: var(--chili) !important;
+            color: #ffffff !important;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             font-weight: 700;
@@ -393,7 +410,8 @@
         }
 
         .password-form button:hover {
-            background: linear-gradient(110deg, #1c1917, #ea580c);
+            background: var(--dark-chili) !important;
+            border-color: var(--dark-chili);
         }
 
         .password-form button:active {
@@ -410,10 +428,12 @@
             width: 17px;
             height: 17px;
             flex-shrink: 0;
+            color: #ffffff;
         }
 
         #passwordMessage {
             margin: 14px 0 0;
+            color: var(--dark-brown);
             font-size: 12px;
             line-height: 1.7;
             overflow-wrap: anywhere;
@@ -498,19 +518,14 @@
                 font-size: 12px;
             }
         }
-            /* ADMIN GLOBAL POLISH */
+
+        /* TABLE POLISH */
         tbody tr {
             transition: background-color .15s ease;
         }
+
         tbody tr:hover {
             background-color: #f4faf6;
-        }
-        .stat-card, .summary-card, .module-card {
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-        .stat-card:hover, .summary-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
         }
     </style>
 </head>

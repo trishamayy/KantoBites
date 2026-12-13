@@ -13,13 +13,14 @@
 
     <style>
         /* =====================================
-           PAYMENTS PAGE
+           KANTOBITES PAYMENTS PAGE
+           Updated Chili Red Theme
         ===================================== */
 
         .dashboard-main.payments-page {
             min-width: 0;
             overflow-x: hidden;
-            background: #faf7f2;
+            background: #FAF7F2;
         }
 
         /* SIDEBAR LOGO */
@@ -42,9 +43,7 @@
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow:
-                0 5px 14px rgba(13,49,35,.18),
-                inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -72,8 +71,8 @@
         .payments-page .dashboard-header {
             margin-bottom: 0;
             padding: 27px 38px 24px;
-            border-bottom: 1px solid #e9eee9;
-            background: #ffffff;
+            border-bottom: 1px solid #E9EEE9;
+            background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -81,7 +80,7 @@
         }
 
         .payments-page .welcome-label {
-            color: #ea580c;
+            color: #A93622;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.3px;
@@ -93,12 +92,12 @@
             font-family: 'Manrope', sans-serif;
             font-size: 29px;
             font-weight: 800;
-            color: #1c1917;
+            color: #33251E;
             letter-spacing: -0.7px;
         }
 
         .payments-page .dashboard-header p:last-child {
-            color: #7a887f;
+            color: #7A887F;
             margin: 0;
             font-size: 13px;
             line-height: 1.6;
@@ -109,9 +108,9 @@
             align-items: center;
             gap: 9px;
             flex-shrink: 0;
-            background: #f1f7f2;
-            color: #ea580c;
-            border: 1px solid #dceade;
+            background: #FBE9DF;
+            color: #A93622;
+            border: 1px solid #F0D5C8;
             padding: 11px 16px;
             border-radius: 30px;
             font-size: 12px;
@@ -143,17 +142,17 @@
             box-sizing: border-box;
             margin: 0;
             padding: 25px 27px;
-            background: #ffffff;
-            border: 1px solid #e7ede8;
+            background: #FFFFFF;
+            border: 1px solid #E7EDE8;
             border-radius: 15px;
-            box-shadow: 0 3px 13px rgba(25,70,43,0.045);
+            box-shadow: 0 3px 13px rgba(25,70,43,.045);
         }
 
         .payments-page .module-card h2 {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #1c1917;
+            color: #33251E;
             font-family: 'Manrope', sans-serif;
             font-size: 17px;
             font-weight: 800;
@@ -164,8 +163,12 @@
         .payments-page .module-card h2 i {
             width: 21px;
             height: 21px;
-            color: #ea580c;
+            color: #A93622;
             flex-shrink: 0;
+            background: #FBE9DF;
+            padding: 9px;
+            box-sizing: content-box;
+            border-radius: 10px;
         }
 
         /* FORM */
@@ -183,7 +186,7 @@
 
         .payments-page label {
             display: block;
-            color: #1c1917;
+            color: #33251E;
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 9px;
@@ -197,10 +200,10 @@
             min-height: 46px;
             box-sizing: border-box;
             padding: 11px 14px;
-            border: 1px solid #dce6df;
+            border: 1px solid #DCE6DF;
             border-radius: 9px;
-            background: #fbfdfb;
-            color: #1c1917;
+            background: #FBFDFB;
+            color: #33251E;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             outline: none;
@@ -209,30 +212,30 @@
 
         .payments-page input:focus,
         .payments-page select:focus {
-            border-color: #ea580c;
-            box-shadow: 0 0 0 3px rgba(57,130,97,.10);
-            background: #ffffff;
+            border-color: #A93622;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
+            background: #FFFFFF;
         }
 
         .payments-page input::placeholder {
-            color: #a2ada5;
+            color: #A2ADA5;
         }
 
         .payments-page #paymentMethod:disabled {
-            background: #f1f5f2;
-            color: #64746a;
+            background: #F1F5F2;
+            color: #64746A;
             cursor: not-allowed;
         }
 
         .payments-page .payment-hint {
             display: block;
             margin-top: 8px;
-            color: #89958c;
+            color: #89958C;
             font-size: 11px;
             line-height: 1.5;
         }
 
-        /* BUTTON */
+        /* PRIMARY BUTTON */
 
         .payments-page .primary-button {
             display: inline-flex;
@@ -241,20 +244,22 @@
             gap: 9px;
             min-height: 45px;
             padding: 11px 23px;
-            border: none !important;
+            border: 1px solid #A93622 !important;
             border-radius: 9px;
-            background: linear-gradient(110deg, #1c1917, #ea580c) !important;
-            color: #ffffff !important;
+            background: #A93622 !important;
+            color: #FFFFFF !important;
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s ease;
+            transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
         }
 
         .payments-page .primary-button:hover {
+            background: #8F2D20 !important;
+            border-color: #8F2D20 !important;
             transform: translateY(-1px);
-            box-shadow: 0 6px 15px rgba(23,77,58,.17);
+            box-shadow: 0 6px 15px rgba(169,54,34,.18);
         }
 
         .payments-page .primary-button:active {
@@ -279,34 +284,52 @@
             max-width: 100%;
             overflow-x: auto;
             margin-top: 5px;
-            border: 1px solid #e9efea;
+            border: 1px solid #E9EFEA;
             border-radius: 10px;
         }
 
         .payments-page table {
             width: 100%;
-            min-width: 650px;
+            min-width: 700px;
             border-collapse: collapse;
-            background: #ffffff;
+            table-layout: fixed;
+            background: #FFFFFF;
         }
 
         .payments-page th {
-            background: #f2f7f3;
-            color: #1c1917;
+            background: #FBE9DF;
+            color: #33251E;
             text-align: left;
             padding: 15px 16px;
             font-size: 11px;
             font-weight: 800;
             white-space: nowrap;
-            border-bottom: 1px solid #e2ebe4;
+            border-bottom: 1px solid #F0D5C8;
         }
 
         .payments-page td {
             padding: 14px 16px;
-            color: #ea580c;
+            color: #51443C;
             font-size: 12px;
-            border-bottom: 1px solid #edf1ee;
+            border-bottom: 1px solid #EDF1EE;
             white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        /* Payment ID and Order ID */
+
+        .payments-page #paymentsTableBody td:nth-child(1),
+        .payments-page #paymentsTableBody td:nth-child(2),
+        .payments-page #outstandingTableBody td:first-child {
+            color: #33251E;
+            font-weight: 800;
+        }
+
+        /* Amount */
+
+        .payments-page #paymentsTableBody td:nth-child(5) {
+            color: #A93622;
+            font-weight: 800;
         }
 
         .payments-page tbody tr:last-child td {
@@ -314,12 +337,44 @@
         }
 
         .payments-page tbody tr:hover {
-            background: #f8fbf8;
+            background: #FCF8F5;
+        }
+
+        /* TABLE COLUMN ALIGNMENT */
+
+        .payments-page #paymentRecordsSection th:nth-child(1),
+        .payments-page #paymentRecordsSection td:nth-child(1) {
+            width: 13%;
+        }
+
+        .payments-page #paymentRecordsSection th:nth-child(2),
+        .payments-page #paymentRecordsSection td:nth-child(2) {
+            width: 13%;
+        }
+
+        .payments-page #paymentRecordsSection th:nth-child(3),
+        .payments-page #paymentRecordsSection td:nth-child(3) {
+            width: 20%;
+        }
+
+        .payments-page #paymentRecordsSection th:nth-child(4),
+        .payments-page #paymentRecordsSection td:nth-child(4) {
+            width: 15%;
+        }
+
+        .payments-page #paymentRecordsSection th:nth-child(5),
+        .payments-page #paymentRecordsSection td:nth-child(5) {
+            width: 20%;
+        }
+
+        .payments-page #paymentRecordsSection th:nth-child(6),
+        .payments-page #paymentRecordsSection td:nth-child(6) {
+            width: 19%;
         }
 
         .payments-page #loadingMessage,
         .payments-page #outstandingMessage {
-            color: #78716c;
+            color: #78716C;
             font-size: 12px;
             line-height: 1.6;
             margin: -9px 0 14px;
@@ -330,7 +385,7 @@
         }
 
         .payments-page .section-description {
-            color: #78716c;
+            color: #78716C;
             font-size: 12px;
             margin: -12px 0 17px;
         }
@@ -387,19 +442,11 @@
                 width: 100%;
             }
         }
-            /* ADMIN GLOBAL POLISH */
-        tbody tr {
+
+        /* GLOBAL TABLE POLISH */
+
+        .payments-page tbody tr {
             transition: background-color .15s ease;
-        }
-        tbody tr:hover {
-            background-color: #f4faf6;
-        }
-        .stat-card, .summary-card, .module-card {
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-        .stat-card:hover, .summary-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
         }
     </style>
 </head>

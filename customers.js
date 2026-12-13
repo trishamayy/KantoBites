@@ -19,6 +19,7 @@ const logoutLink = document.getElementById("logoutLink");
 let customerTypes = [];
 let editingId = null;
 
+// DISPLAY MESSAGE
 function showMessage(text, success = false) {
     if (!message) return;
 
@@ -27,6 +28,7 @@ function showMessage(text, success = false) {
     message.style.display = "block";
 }
 
+// PREVENT HTML INJECTION
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -37,6 +39,7 @@ function escapeHTML(value) {
     })[char]);
 }
 
+// CUSTOMER TYPE HELPERS
 function getTypeId(type) {
     return type?.customer_type_id;
 }
@@ -59,6 +62,7 @@ function findTypeName(typeId) {
     return found ? getTypeName(found) : "Unknown";
 }
 
+// CHECK ADMIN SESSION
 async function checkSession() {
     const { data, error } = await client.auth.getSession();
 
@@ -70,6 +74,7 @@ async function checkSession() {
     return true;
 }
 
+// LOAD ONLY RESTAURANT AND RESELLER
 async function loadCustomerTypes() {
     typeSelect.innerHTML =
         '<option value="">Loading customer types...</option>';
@@ -83,7 +88,10 @@ async function loadCustomerTypes() {
         typeSelect.innerHTML =
             '<option value="">Unable to load types</option>';
 
-        showMessage("Could not load customer types: " + error.message);
+        showMessage(
+            "Could not load customer types: " + error.message
+        );
+
         return false;
     }
 
@@ -91,6 +99,7 @@ async function loadCustomerTypes() {
 
     const allowedTypes = customerTypes.filter(type => {
         const name = getTypeName(type).trim().toLowerCase();
+
         return name === "restaurant" || name === "reseller";
     });
 
@@ -99,14 +108,17 @@ async function loadCustomerTypes() {
 
     allowedTypes.forEach(type => {
         const option = document.createElement("option");
+
         option.value = getTypeId(type);
         option.textContent = getTypeName(type);
+
         typeSelect.appendChild(option);
     });
 
     return true;
 }
 
+// LOAD ACTIVE CUSTOMERS ONLY
 async function loadCustomers() {
     customerTable.innerHTML =
         '<tr><td colspan="7">Loading customers...</td></tr>';
@@ -114,19 +126,25 @@ async function loadCustomers() {
     const { data, error } = await client
         .from("customer")
         .select("*")
+        .eq("is_active", true)
         .order("customer_id");
 
     if (error) {
         customerTable.innerHTML =
             '<tr><td colspan="7">Unable to load customers.</td></tr>';
 
-        showMessage("Could not load customers: " + error.message);
+        showMessage(
+            "Could not load customers: " + error.message
+        );
+
+        console.error("Load customers error:", error);
+
         return false;
     }
 
     if (!data || data.length === 0) {
         customerTable.innerHTML =
-            '<tr><td colspan="7">No customers found.</td></tr>';
+            '<tr><td colspan="7">No active customers found.</td></tr>';
 
         return true;
     }
@@ -134,18 +152,28 @@ async function loadCustomers() {
     customerTable.innerHTML = data.map(customer => `
         <tr>
             <td>${escapeHTML(customer.customer_id)}</td>
+
             <td>${escapeHTML(customer.customer_name)}</td>
-            <td>${escapeHTML(findTypeName(customer.customer_type_id))}</td>
+
+            <td>${escapeHTML(
+                findTypeName(customer.customer_type_id)
+            )}</td>
+
             <td>${escapeHTML(customer.email || "")}</td>
+
             <td>${escapeHTML(customer.contact_number || "")}</td>
+
             <td>${escapeHTML(customer.address || "")}</td>
+
             <td>
-                <button type="button"
+                <button
+                    type="button"
                     onclick="editCustomer(${Number(customer.customer_id)})">
                     Edit
                 </button>
 
-                <button type="button"
+                <button
+                    type="button"
                     onclick="deleteCustomer(${Number(customer.customer_id)})">
                     Delete
                 </button>
@@ -156,15 +184,20 @@ async function loadCustomers() {
     return true;
 }
 
+// EDIT CUSTOMER
 async function editCustomer(id) {
     const { data, error } = await client
         .from("customer")
         .select("*")
         .eq("customer_id", id)
+        .eq("is_active", true)
         .single();
 
     if (error) {
-        showMessage("Could not load customer: " + error.message);
+        showMessage(
+            "Could not load customer: " + error.message
+        );
+
         return;
     }
 
@@ -175,47 +208,77 @@ async function editCustomer(id) {
     contactNumber.value = data.contact_number || "";
     address.value = data.address || "";
 
-    formTitle.textContent = "Edit Customer";
-    saveButton.textContent = "Update Customer";
+    formTitle.innerHTML =
+        '<i data-lucide="user-round-pen"></i> Edit Customer';
+
+    saveButton.innerHTML =
+        '<i data-lucide="save"></i> Update Customer';
+
     cancelButton.hidden = false;
     cancelButton.style.display = "inline-flex";
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    lucide.createIcons();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
+// RESET FORM
 function resetForm() {
     customerForm.reset();
+
     editingId = null;
 
-    formTitle.textContent = "Add New Customer";
-    saveButton.textContent = "Save Customer";
+    formTitle.innerHTML =
+        '<i data-lucide="user-plus"></i> Add New Customer';
+
+    saveButton.innerHTML =
+        '<i data-lucide="save"></i> Save Customer';
+
     cancelButton.hidden = true;
     cancelButton.style.display = "none";
+
+    lucide.createIcons();
 }
 
+// ARCHIVE CUSTOMER
+// Preserves existing orders and payment history.
 async function deleteCustomer(id) {
-    if (!confirm("Are you sure you want to delete this customer?")) {
-        return;
-    }
+    const confirmed = confirm(
+        "Are you sure you want to archive this customer?\n\n" +
+        "The customer will be removed from the active Customer List.\n\n" +
+        "Existing Orders and Payments will be preserved."
+    );
+
+    if (!confirmed) return;
 
     try {
         const { data, error } = await client
             .from("customer")
-            .delete()
+            .update({
+                is_active: false
+            })
             .eq("customer_id", id)
+            .eq("is_active", true)
             .select("customer_id");
 
         if (error) {
-            showMessage("Could not delete customer: " + error.message);
+            showMessage(
+                "Could not archive customer: " + error.message
+            );
+
+            console.error("Archive error:", error);
+
             return;
         }
 
         if (!data || data.length === 0) {
             showMessage(
-                "Customer was not deleted. Check your Supabase DELETE permissions and RLS policies."
+                "Customer was not archived. Please check Supabase UPDATE permissions and RLS policies."
             );
 
-            await loadCustomers();
             return;
         }
 
@@ -226,31 +289,50 @@ async function deleteCustomer(id) {
         const refreshed = await loadCustomers();
 
         if (refreshed) {
-            showMessage("Customer deleted successfully.", true);
+            showMessage(
+                "Customer archived successfully. Existing Orders and Payments are preserved.",
+                true
+            );
         }
 
     } catch (error) {
-        showMessage("Delete error: " + error.message);
-        console.error("Delete customer error:", error);
+        showMessage(
+            "Archive error: " + error.message
+        );
+
+        console.error(error);
     }
 }
 
+// SAVE OR UPDATE CUSTOMER
 customerForm.addEventListener("submit", async event => {
     event.preventDefault();
 
     const selectedType = customerTypes.find(
-        type => String(getTypeId(type)) === String(typeSelect.value)
+        type =>
+            String(getTypeId(type)) === String(typeSelect.value)
     );
 
     if (!selectedType) {
-        showMessage("Please select Restaurant or Reseller.");
+        showMessage(
+            "Please select Restaurant or Reseller."
+        );
+
         return;
     }
 
-    const selectedName = getTypeName(selectedType).trim().toLowerCase();
+    const selectedName = getTypeName(selectedType)
+        .trim()
+        .toLowerCase();
 
-    if (selectedName !== "restaurant" && selectedName !== "reseller") {
-        showMessage("Only Restaurant and Reseller can be selected.");
+    if (
+        selectedName !== "restaurant" &&
+        selectedName !== "reseller"
+    ) {
+        showMessage(
+            "Only Restaurant and Reseller are allowed."
+        );
+
         return;
     }
 
@@ -272,25 +354,43 @@ customerForm.addEventListener("submit", async event => {
 
     try {
         if (editingId !== null) {
+
             result = await client
                 .from("customer")
                 .update(customerData)
-                .eq("customer_id", editingId);
+                .eq("customer_id", editingId)
+                .eq("is_active", true);
+
         } else {
+
             result = await client
                 .from("customer")
-                .insert([customerData]);
+                .insert([{
+                    ...customerData,
+                    is_active: true
+                }]);
+
         }
+
     } catch (error) {
         saveButton.disabled = false;
-        showMessage("Could not save customer: " + error.message);
+
+        showMessage(
+            "Could not save customer: " + error.message
+        );
+
         return;
     }
 
     saveButton.disabled = false;
 
     if (result.error) {
-        showMessage("Could not save customer: " + result.error.message);
+        showMessage(
+            "Could not save customer: " + result.error.message
+        );
+
+        console.error(result.error);
+
         return;
     }
 
@@ -310,17 +410,29 @@ customerForm.addEventListener("submit", async event => {
     }
 });
 
+// CANCEL EDIT
 cancelButton.addEventListener("click", resetForm);
 
+// SIGN OUT
 if (logoutLink) {
     logoutLink.addEventListener("click", async event => {
         event.preventDefault();
 
-        await client.auth.signOut();
+        const { error } = await client.auth.signOut();
+
+        if (error) {
+            showMessage(
+                "Could not sign out: " + error.message
+            );
+
+            return;
+        }
+
         window.location.href = "index.html";
     });
 }
 
+// INITIALIZE CUSTOMER MANAGEMENT
 async function initializePage() {
     try {
         const loggedIn = await checkSession();
@@ -334,8 +446,11 @@ async function initializePage() {
         await loadCustomers();
 
     } catch (error) {
-        showMessage("Page error: " + error.message);
-        console.error(error);
+        showMessage(
+            "Page error: " + error.message
+        );
+
+        console.error("Initialization error:", error);
     }
 }
 

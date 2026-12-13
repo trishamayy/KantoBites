@@ -47,13 +47,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-sizing: border-box;
             padding: 7px;
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -141,7 +139,7 @@
 
         .purchases-page .dashboard-header h1 {
             margin-bottom: 7px;
-            color: #1c1917;
+            color: #33251E;
             font-size: 27px;
             font-weight: 800;
             line-height: 1.3;
@@ -161,6 +159,7 @@
         .purchases-page .admin-info svg {
             width: 17px;
             height: 17px;
+            color: #A93622;
         }
 
         /* PAGE CONTENT */
@@ -179,7 +178,7 @@
         .purchases-page .table-card {
             width: 100%;
             min-width: 0;
-            padding: 26px;
+            padding: 28px;
             background: #ffffff;
             border: 1px solid #e6ece8;
             border-radius: 13px;
@@ -189,7 +188,7 @@
         .purchases-page .form-card h2,
         .purchases-page .table-card h2 {
             margin: 0 0 8px;
-            color: #1c1917;
+            color: #33251E;
             font-size: 20px;
             font-weight: 700;
             line-height: 1.4;
@@ -204,11 +203,17 @@
         }
 
         /* PURCHASE FORM */
+        .purchases-page #purchaseForm {
+            width: 100%;
+            margin: 0;
+        }
+
         .purchases-page .purchase-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 21px 22px;
-            margin-bottom: 22px;
+            gap: 22px 24px;
+            width: 100%;
+            margin: 0 0 25px;
         }
 
         .purchases-page .purchase-grid > div {
@@ -220,7 +225,7 @@
 
         .purchases-page label {
             display: block;
-            color: #1c1917;
+            color: #33251E;
             font-size: 13px;
             font-weight: 600;
             line-height: 1.5;
@@ -231,13 +236,13 @@
             display: block;
             width: 100%;
             min-width: 0;
-            height: 45px;
-            min-height: 45px;
+            height: 46px;
+            min-height: 46px;
             padding: 11px 14px;
             border: 1px solid #d9e2dc;
             border-radius: 8px;
             background: #ffffff;
-            color: #1c1917;
+            color: #33251E;
             font-family: inherit;
             font-size: 14px;
             line-height: 1.5;
@@ -251,32 +256,36 @@
 
         .purchases-page input:focus,
         .purchases-page select:focus {
-            border-color: #ea580c;
-            box-shadow: 0 0 0 3px rgba(50,128,82,.10);
+            border-color: #A93622;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
         }
 
-        /* SUBMIT BUTTON */
+        /* CREATE PURCHASE BUTTON */
         .purchases-page #submitButton {
-            min-height: 43px;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 11px 18px;
-            background: #ea580c;
+            gap: 9px;
+            width: 100%;
+            min-height: 47px;
+            margin: 0;
+            padding: 12px 20px;
+            background: #A93622;
             color: #ffffff;
-            border: 1px solid #ea580c;
+            border: 1px solid #A93622;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: center;
             cursor: pointer;
             transition: background .2s, border-color .2s;
         }
 
         .purchases-page #submitButton:hover {
-            background: #1c1917;
-            border-color: #1c1917;
+            background: #8F2D20;
+            border-color: #8F2D20;
         }
 
         .purchases-page #submitButton:disabled {
@@ -285,8 +294,10 @@
         }
 
         .purchases-page #submitButton svg {
-            width: 17px;
-            height: 17px;
+            display: block;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         .purchases-page #formMessage {
@@ -312,39 +323,105 @@
             border: 1px solid #e2e9e4;
             border-radius: 9px;
             background: #ffffff;
+            scrollbar-width: thin;
+            scrollbar-color: #b8c8bd #f1f5f2;
         }
 
+        .purchases-page .table-wrap::-webkit-scrollbar {
+            height: 9px;
+        }
+
+        .purchases-page .table-wrap::-webkit-scrollbar-track {
+            background: #f1f5f2;
+            border-radius: 10px;
+        }
+
+        .purchases-page .table-wrap::-webkit-scrollbar-thumb {
+            background: #b8c8bd;
+            border-radius: 10px;
+        }
+
+        /* WIDER TABLE TO PREVENT OVERLAPPING */
         .purchases-page table {
-            width: 100%;
-            min-width: 1050px;
+            width: 1475px;
+            min-width: 1475px;
+            table-layout: fixed;
             border-collapse: collapse;
             border-spacing: 0;
         }
 
+        .purchases-page table th:nth-child(1),
+        .purchases-page table td:nth-child(1) {
+            width: 110px;
+        }
+
+        .purchases-page table th:nth-child(2),
+        .purchases-page table td:nth-child(2) {
+            width: 250px;
+        }
+
+        .purchases-page table th:nth-child(3),
+        .purchases-page table td:nth-child(3) {
+            width: 145px;
+        }
+
+        .purchases-page table th:nth-child(4),
+        .purchases-page table td:nth-child(4) {
+            width: 190px;
+        }
+
+        .purchases-page table th:nth-child(5),
+        .purchases-page table td:nth-child(5) {
+            width: 155px;
+        }
+
+        .purchases-page table th:nth-child(6),
+        .purchases-page table td:nth-child(6) {
+            width: 125px;
+        }
+
+        .purchases-page table th:nth-child(7),
+        .purchases-page table td:nth-child(7) {
+            width: 135px;
+        }
+
+        .purchases-page table th:nth-child(8),
+        .purchases-page table td:nth-child(8) {
+            width: 220px;
+        }
+
+        .purchases-page table th:nth-child(9),
+        .purchases-page table td:nth-child(9) {
+            width: 145px;
+        }
+
         .purchases-page thead {
-            background: #faf7f2;
+            background: #FAF7F2;
         }
 
         .purchases-page th {
-            padding: 15px 15px;
-            background: #faf7f2;
-            color: #1c1917;
+            padding: 16px 15px;
+            background: #FAF7F2;
+            color: #33251E;
             text-align: left;
             font-size: 12px;
             font-weight: 700;
             line-height: 1.5;
-            white-space: nowrap;
+            white-space: normal;
+            vertical-align: middle;
             border-bottom: 1px solid #e2e9e4;
         }
 
         .purchases-page td {
-            padding: 15px;
+            padding: 16px 15px;
             border-top: 1px solid #edf0ed;
             color: #46564c;
             text-align: left;
             font-size: 13px;
             line-height: 1.6;
             vertical-align: middle;
+            overflow-wrap: break-word;
+            word-break: normal;
         }
 
         .purchases-page tbody tr:first-child td {
@@ -355,12 +432,25 @@
             background: #fafcfb;
         }
 
+        /* PURCHASE ID */
+        .purchases-page tbody td:first-child {
+            color: #33251E;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* STATUS COLUMN */
+        .purchases-page table th:nth-child(8),
+        .purchases-page table td:nth-child(8) {
+            white-space: normal;
+        }
+
         .purchases-page .verify-button {
-            min-height: 34px;
+            min-height: 35px;
             padding: 8px 12px;
-            border: 1px solid #ea580c;
+            border: 1px solid #A93622;
             border-radius: 6px;
-            background: #ea580c;
+            background: #A93622;
             color: #ffffff;
             font-size: 12px;
             font-weight: 600;
@@ -369,7 +459,8 @@
         }
 
         .purchases-page .verify-button:hover {
-            background: #1c1917;
+            background: #8F2D20;
+            border-color: #8F2D20;
         }
 
         .purchases-page .verify-button:disabled {
@@ -429,28 +520,30 @@
                 padding: 19px;
             }
 
-            .purchases-page .form-card h2,
-            .purchases-page .table-card h2 {
-                margin-bottom: 8px;
-            }
-
             .purchases-page #submitButton {
                 width: 100%;
             }
         }
-            /* ADMIN GLOBAL POLISH */
+
+        /* GLOBAL TABLE POLISH */
         tbody tr {
             transition: background-color .15s ease;
         }
+
         tbody tr:hover {
             background-color: #f4faf6;
         }
-        .stat-card, .summary-card, .module-card {
+
+        .stat-card,
+        .summary-card,
+        .module-card {
             transition: transform .2s ease, box-shadow .2s ease;
         }
-        .stat-card:hover, .summary-card:hover {
+
+        .stat-card:hover,
+        .summary-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
+            box-shadow: 0 10px 24px rgba(23,77,58,.08);
         }
     </style>
 </head>
@@ -597,7 +690,7 @@
 
                     <button type="submit" id="submitButton">
                         <i data-lucide="plus-circle"></i>
-                        Create Purchase
+                        <span>Create Purchase</span>
                     </button>
 
                     <p id="formMessage" class="message"></p>
