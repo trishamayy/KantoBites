@@ -6,14 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KantoBites | Product Management</title>
     <link rel="icon" type="image/png" href="kantobites-logo.png">
-
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* MATCHING DASHBOARD LOGO */
+        /* SIDEBAR LOGO */
         .sidebar-brand {
             display: flex;
             align-items: center;
@@ -32,8 +31,7 @@
             background: #ffffff;
             border: 1px solid rgba(255,255,255,.18);
             border-radius: 17px;
-            box-shadow: 0 5px 14px rgba(13,49,35,.18),
-                        inset 0 1px 0 rgba(255,255,255,.10);
+            box-shadow: 0 5px 14px rgba(13,49,35,.18);
             overflow: hidden;
         }
 
@@ -57,7 +55,6 @@
         }
 
         /* PRODUCT PAGE */
-
         .product-page-content {
             display: flex;
             flex-direction: column;
@@ -96,6 +93,7 @@
             font-weight: 700;
         }
 
+        /* PRODUCT FORM */
         .product-page-content .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -131,8 +129,8 @@
         .product-page-content input:focus,
         .product-page-content select:focus {
             outline: none;
-            border-color: #ea580c;
-            box-shadow: 0 0 0 3px rgba(39,134,83,.10);
+            border-color: #a93622;
+            box-shadow: 0 0 0 3px rgba(169,54,34,.10);
         }
 
         .product-page-content .primary-button,
@@ -157,55 +155,81 @@
             color: #1c1917;
         }
 
+        /* PRODUCT TABLE */
         .product-page-content .table-wrap {
+            display: block;
             width: 100%;
             max-width: 100%;
+            min-width: 0;
             overflow-x: auto;
+            overflow-y: hidden;
+            box-sizing: border-box;
             border: 1px solid #e6eee8;
             border-radius: 9px;
+            background: #fff;
         }
 
         .product-page-content table {
-            width: 100%;
+            width: 100% !important;
             min-width: 900px;
-            table-layout: fixed;
-            border-collapse: collapse;
+            max-width: 100% !important;
+            table-layout: fixed !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            margin: 0 !important;
         }
 
-        .product-page-content th:nth-child(1),
-        .product-page-content td:nth-child(1) { width: 5%; }
+        /* COLUMN WIDTHS - TOTAL 100% */
+        .product-page-content table th:nth-child(1),
+        .product-page-content table td:nth-child(1) {
+            width: 6%;
+        }
 
-        .product-page-content th:nth-child(2),
-        .product-page-content td:nth-child(2) { width: 15%; }
+        .product-page-content table th:nth-child(2),
+        .product-page-content table td:nth-child(2) {
+            width: 16%;
+        }
 
-        .product-page-content th:nth-child(3),
-        .product-page-content td:nth-child(3) { width: 17%; }
+        .product-page-content table th:nth-child(3),
+        .product-page-content table td:nth-child(3) {
+            width: 19%;
+        }
 
-        .product-page-content th:nth-child(4),
-        .product-page-content td:nth-child(4) { width: 8%; }
+        .product-page-content table th:nth-child(4),
+        .product-page-content table td:nth-child(4) {
+            width: 8%;
+        }
 
-        .product-page-content th:nth-child(5),
-        .product-page-content td:nth-child(5) { width: 11%; }
+        .product-page-content table th:nth-child(5),
+        .product-page-content table td:nth-child(5) {
+            width: 11%;
+        }
 
-        .product-page-content th:nth-child(6),
-        .product-page-content td:nth-child(6) { width: 11%; }
+        .product-page-content table th:nth-child(6),
+        .product-page-content table td:nth-child(6) {
+            width: 11%;
+        }
 
-        .product-page-content th:nth-child(7),
-        .product-page-content td:nth-child(7) { width: 16%; }
+        .product-page-content table th:nth-child(7),
+        .product-page-content table td:nth-child(7) {
+            width: 14%;
+        }
 
-        .product-page-content th:nth-child(8),
-        .product-page-content td:nth-child(8) { width: 17%; }
+        .product-page-content table th:nth-child(8),
+        .product-page-content table td:nth-child(8) {
+            width: 15%;
+        }
 
         .product-page-content table th,
         .product-page-content table td {
             box-sizing: border-box;
-            padding: 12px 4px;
+            padding: 12px 8px;
             text-align: center;
             vertical-align: middle;
             line-height: 1.4;
         }
 
-        .product-page-content thead th {
+        .product-page-content table thead th {
             height: 50px;
             background: #f0f7f2;
             color: #1c1917;
@@ -215,38 +239,61 @@
             border-bottom: 1px solid #e2ebe4;
         }
 
-        .product-page-content tbody td {
-            height: 52px;
+        .product-page-content table tbody td {
+            min-height: 52px;
             color: #1c1917;
             font-size: 12px;
             border-bottom: 1px solid #edf2ee;
         }
 
-        .product-page-content tbody tr:last-child td {
+        .product-page-content table tbody tr:last-child td {
             border-bottom: none;
         }
 
-        .product-page-content tbody tr:hover {
+        .product-page-content table tbody tr:hover td {
             background: #f8fbf8;
         }
 
-        .product-page-content #productTable td:nth-child(1) {
-            text-align: center;
-            padding-left: 3px;
-            padding-right: 3px;
+        /* PRODUCT NAME - HEADER AND ALL PRODUCT NAMES CENTERED */
+        .product-page-content table thead th:nth-child(2),
+        .product-page-content #productTable td:nth-child(2) {
+            text-align: center !important;
+            vertical-align: middle !important;
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+            white-space: nowrap !important;
+            text-indent: 0 !important;
         }
 
-        .product-page-content #productTable td:nth-child(2) {
-            text-align: left;
-            padding-left: 12px;
-            padding-right: 4px;
+        /* CATEGORY */
+        .product-page-content #productTable td:nth-child(3) {
+            text-align: center;
+            padding-left: 6px;
+            padding-right: 6px;
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        /* ID */
+        .product-page-content #productTable td:nth-child(1) {
+            text-align: center;
             white-space: nowrap;
         }
 
+        /* UNIT, PRICES, AVAILABILITY */
+        .product-page-content #productTable td:nth-child(4),
+        .product-page-content #productTable td:nth-child(5),
+        .product-page-content #productTable td:nth-child(6),
+        .product-page-content #productTable td:nth-child(7) {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* ACTIONS */
         .product-page-content #productTable td:last-child {
             text-align: center;
             white-space: nowrap;
-            padding: 8px 2px;
+            padding: 8px 4px;
         }
 
         .product-page-content #productTable td:last-child button {
@@ -273,8 +320,8 @@
 
         .product-page-content #productTable button.secondary {
             background: #fff7ed;
-            color: #1c1917;
-            border-color: #fff7ed;
+            color: #8F2D20;
+            border-color: #f2dfcc;
         }
 
         .product-page-content #productTable button.danger {
@@ -284,7 +331,7 @@
         }
 
         .product-page-content #productTable button.secondary:hover {
-            background: #e0eee3;
+            background: #fbe9df;
         }
 
         .product-page-content #productTable button.danger:hover {
@@ -292,7 +339,7 @@
         }
 
         .product-page-content #productTable button:focus-visible {
-            outline: 3px solid rgba(39,134,83,.25);
+            outline: 3px solid rgba(169,54,34,.25);
             outline-offset: 2px;
         }
 
@@ -301,6 +348,7 @@
             font-size: 13px;
         }
 
+        /* RESPONSIVE */
         @media (max-width: 900px) {
             .product-page-content {
                 padding: 24px 18px 30px;
@@ -333,19 +381,26 @@
                 min-width: 58px;
             }
         }
-            /* ADMIN GLOBAL POLISH */
+
+        /* ADMIN GLOBAL POLISH */
         tbody tr {
             transition: background-color .15s ease;
         }
+
         tbody tr:hover {
             background-color: #f4faf6;
         }
-        .stat-card, .summary-card, .module-card {
+
+        .stat-card,
+        .summary-card,
+        .module-card {
             transition: transform .2s ease, box-shadow .2s ease;
         }
-        .stat-card:hover, .summary-card:hover {
+
+        .stat-card:hover,
+        .summary-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(23, 77, 58, .08);
+            box-shadow: 0 10px 24px rgba(23,77,58,.08);
         }
     </style>
 </head>
@@ -412,10 +467,13 @@
 
                 <form id="productForm">
                     <div class="form-grid">
+
                         <div>
                             <label for="productName">Product Name</label>
-                            <input type="text" id="productName"
-                                   placeholder="e.g. Fish Balls" required>
+                            <input type="text"
+                                   id="productName"
+                                   placeholder="e.g. Fish Balls"
+                                   required>
                         </div>
 
                         <div>
@@ -427,20 +485,27 @@
 
                         <div>
                             <label for="unit">Unit of Measurement</label>
-                            <input type="text" id="unit"
-                                   placeholder="e.g. piece" required>
+                            <input type="text"
+                                   id="unit"
+                                   placeholder="e.g. piece"
+                                   required>
                         </div>
 
                         <div>
                             <label for="retailPrice">Retail Price (₱)</label>
-                            <input type="number" id="retailPrice"
-                                   min="0" step="0.01" required>
+                            <input type="number"
+                                   id="retailPrice"
+                                   min="0"
+                                   step="0.01"
+                                   required>
                         </div>
 
                         <div>
                             <label for="bulkPrice">Bulk Price (₱)</label>
-                            <input type="number" id="bulkPrice"
-                                   min="0" step="0.01">
+                            <input type="number"
+                                   id="bulkPrice"
+                                   min="0"
+                                   step="0.01">
                         </div>
 
                         <div>
@@ -454,20 +519,37 @@
 
                         <div style="grid-column: 1 / -1;">
                             <label for="productImage">Product Image</label>
-                            <input type="file" id="productImage" accept="image/*">
-                            <div id="productImagePreviewWrap" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
-                                <img id="productImagePreview" alt="Product preview" style="width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid #d5e2d9;">
-                                <button type="button" id="clearProductImage" style="padding: 6px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #d5e2d9; background: #fff; cursor: pointer;">Remove Image</button>
+                            <input type="file"
+                                   id="productImage"
+                                   accept="image/*">
+
+                            <div id="productImagePreviewWrap"
+                                 style="margin-top:10px;display:none;align-items:center;gap:12px;">
+
+                                <img id="productImagePreview"
+                                     alt="Product preview"
+                                     style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #d5e2d9;">
+
+                                <button type="button"
+                                        id="clearProductImage"
+                                        style="padding:6px 12px;font-size:12px;border-radius:8px;border:1px solid #d5e2d9;background:#fff;cursor:pointer;">
+                                    Remove Image
+                                </button>
                             </div>
                         </div>
+
                     </div>
 
-                    <button class="primary-button" type="submit" id="saveButton">
+                    <button class="primary-button"
+                            type="submit"
+                            id="saveButton">
                         <i data-lucide="save"></i>
                         Save Product
                     </button>
 
-                    <button type="button" id="cancelEditButton" hidden>
+                    <button type="button"
+                            id="cancelEditButton"
+                            hidden>
                         <i data-lucide="x"></i>
                         Cancel Edit
                     </button>
@@ -510,6 +592,7 @@
     </main>
 
     <script src="products.js?v=7"></script>
+
     <script>
         if (window.lucide) {
             lucide.createIcons();
