@@ -27,7 +27,9 @@ const productIdFilter =
         : null;
 
 function showMessage(text) {
-    if (message) message.textContent = text;
+    if (message) {
+        message.textContent = text;
+    }
 }
 
 function updateSummary(data) {
@@ -67,7 +69,6 @@ function showFilterNotice() {
 
     const notice = document.createElement("div");
     notice.id = "inventoryFilterNotice";
-
     notice.style.margin = "12px 0";
     notice.style.padding = "12px";
     notice.style.background = "#eaf5ed";
@@ -78,30 +79,25 @@ function showFilterNotice() {
         : `Showing inventory for Product ID ${productIdFilter}. `;
 
     const link = document.createElement("a");
-
     link.href = "inventory.html";
     link.textContent = "View all inventory";
 
-    // ORANGE LINK COLOR
     link.style.setProperty("color", "#E67E22", "important");
     link.style.setProperty("font-weight", "700", "important");
     link.style.setProperty("text-decoration", "none", "important");
     link.style.setProperty("cursor", "pointer", "important");
 
-    // HOVER COLOR
     link.addEventListener("mouseenter", () => {
         link.style.setProperty("color", "#D35400", "important");
         link.style.setProperty("text-decoration", "underline", "important");
     });
 
-    // NORMAL COLOR
     link.addEventListener("mouseleave", () => {
         link.style.setProperty("color", "#E67E22", "important");
         link.style.setProperty("text-decoration", "none", "important");
     });
 
     notice.appendChild(link);
-
     inventoryTable.closest("table")?.before(notice);
 }
 
@@ -117,7 +113,6 @@ async function loadInventory() {
     }
 
     try {
-        // CHECK ADMIN SESSION
         const { data: sessionData, error: sessionError } =
             await client.auth.getSession();
 
@@ -145,7 +140,6 @@ async function loadInventory() {
 
         showMessage("Admin verified. Loading inventory records...");
 
-        // LOAD INVENTORY
         const {
             data: inventoryData,
             error: inventoryError,
@@ -170,7 +164,6 @@ async function loadInventory() {
         console.log("Inventory exact count:", count);
         console.log("Inventory data:", allData);
 
-        // LOAD PRODUCT NAMES
         const { data: products, error: productError } =
             await client
                 .from("product")
@@ -189,7 +182,6 @@ async function loadInventory() {
 
         updateSummary(allData);
 
-        // APPLY FILTERS
         let filteredData = allData;
 
         if (lowStockFilter) {
@@ -207,7 +199,6 @@ async function loadInventory() {
 
         showFilterNotice();
 
-        // NO RECORDS
         if (filteredData.length === 0) {
             inventoryTable.innerHTML =
                 '<tr><td colspan="6">No matching inventory records found.</td></tr>';
@@ -221,7 +212,6 @@ async function loadInventory() {
             return;
         }
 
-        // DISPLAY INVENTORY
         inventoryTable.innerHTML = "";
 
         filteredData.forEach(item => {
@@ -274,7 +264,6 @@ async function loadInventory() {
             '<tr><td colspan="6">Unable to load inventory. Check the message above.</td></tr>';
 
         updateSummary([]);
-
         showMessage(error.message || "An unexpected error occurred.");
 
     } finally {
@@ -285,23 +274,18 @@ async function loadInventory() {
     }
 }
 
-// REFRESH BUTTON
 if (refreshButton) {
     refreshButton.addEventListener("click", loadInventory);
 }
 
-// SIGN OUT
 const logoutLink = document.getElementById("logoutLink");
 
 if (logoutLink) {
     logoutLink.addEventListener("click", async event => {
         event.preventDefault();
-
         await client.auth.signOut();
-
         window.location.href = "index.html";
     });
 }
 
-// INITIAL LOAD
 loadInventory();
